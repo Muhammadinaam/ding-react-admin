@@ -15,6 +15,7 @@ type FilterContextValue = {
   filters: FilterDefinition[];
   values: Record<string, unknown>;
   setFilterValue: (source: string, value: unknown) => void;
+  clearFilters: () => void;
   /** Default debounce for `TextFilter` controls on this list (ms). */
   textFilterDebounceMs: number;
 };
@@ -25,11 +26,13 @@ export function FilterContextProvider({
   children,
   values,
   setFilterValue,
+  clearFilters,
   textFilterDebounceMs = DEFAULT_TEXT_FILTER_DEBOUNCE_MS,
 }: {
   children: ReactNode;
   values: Record<string, unknown>;
   setFilterValue: (source: string, value: unknown) => void;
+  clearFilters: () => void;
   textFilterDebounceMs?: number;
 }) {
   const [filters, setFilters] = useState<FilterDefinition[]>([]);
@@ -53,10 +56,11 @@ export function FilterContextProvider({
       filters,
       values,
       setFilterValue,
+      clearFilters,
       registerFilter,
       textFilterDebounceMs,
     }),
-    [filters, values, setFilterValue, registerFilter, textFilterDebounceMs],
+    [filters, values, setFilterValue, clearFilters, registerFilter, textFilterDebounceMs],
   );
 
   return (

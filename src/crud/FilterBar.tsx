@@ -1,13 +1,15 @@
-import { Space, Typography } from "antd";
+import { Button, Space, Typography } from "antd";
 import type { ReactNode } from "react";
 import { useFilterContext } from "./context/FilterContext";
+import { hasFilterValue } from "./utils/listFilterStorage";
 
 function FilterBarUI() {
   const ctx = useFilterContext();
   if (!ctx || ctx.filters.length === 0) return null;
+  const filtered = Object.values(ctx.values).some(hasFilterValue);
 
   return (
-    <Space wrap size="middle" style={{ marginBottom: 16 }}>
+    <Space wrap size="middle" style={{ marginBottom: 16 }} align="end">
       {ctx.filters.map((f) => (
         <Space key={f.key} orientation="vertical" size={2}>
           {f.label ? (
@@ -21,6 +23,11 @@ function FilterBarUI() {
           })}
         </Space>
       ))}
+      {filtered ? (
+        <Button type="link" onClick={ctx.clearFilters} style={{ paddingInline: 0 }}>
+          Clear filters
+        </Button>
+      ) : null}
     </Space>
   );
 }

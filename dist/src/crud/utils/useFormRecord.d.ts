@@ -1,4 +1,5 @@
 import { MessageInstance } from 'antd/es/message/interface';
+import { HookAPI as ModalHookAPI } from 'antd/es/modal/useModal';
 import { MutableRefObject } from 'react';
 import { DataProvider } from '../../data/dataProviderTypes';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
@@ -28,6 +29,7 @@ type SubmitOptions<T extends FieldValues & {
     isNew: boolean;
     form: UseFormReturn<T>;
     message: MessageInstance;
+    modal: ModalHookAPI;
     payloadFieldsRef: MutableRefObject<Set<string>>;
     inlineRegistryRef: MutableRefObject<Map<string, InlineFieldRegistration>>;
     setGlobalErrors: (errors: string[]) => void;
@@ -36,7 +38,7 @@ type SubmitOptions<T extends FieldValues & {
 /** Save: `buildFormPayload` → clean inline rows → one `create` or `update`. */
 export declare function useFormRecordSave<T extends FieldValues & {
     id?: unknown;
-}>({ dp, resource, id, isNew, form, message, payloadFieldsRef, inlineRegistryRef, setGlobalErrors, onSuccess, }: SubmitOptions<T>): {
+}>({ dp, resource, id, isNew, form, message, modal, payloadFieldsRef, inlineRegistryRef, setGlobalErrors, onSuccess, }: SubmitOptions<T>): {
     onSubmit: (values: T) => Promise<void>;
     saving: boolean;
 };

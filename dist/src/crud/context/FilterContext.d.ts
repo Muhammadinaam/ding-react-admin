@@ -5,13 +5,15 @@ type FilterContextValue = {
     filters: FilterDefinition[];
     values: Record<string, unknown>;
     setFilterValue: (source: string, value: unknown) => void;
+    clearFilters: () => void;
     /** Default debounce for `TextFilter` controls on this list (ms). */
     textFilterDebounceMs: number;
 };
-export declare function FilterContextProvider({ children, values, setFilterValue, textFilterDebounceMs, }: {
+export declare function FilterContextProvider({ children, values, setFilterValue, clearFilters, textFilterDebounceMs, }: {
     children: ReactNode;
     values: Record<string, unknown>;
     setFilterValue: (source: string, value: unknown) => void;
+    clearFilters: () => void;
     textFilterDebounceMs?: number;
 }): import("react/jsx-runtime").JSX.Element;
 export declare function useFilterContext(): FilterContextValue | null;

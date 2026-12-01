@@ -9,6 +9,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -17,7 +18,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useDataProvider } from "../context/DataProvider";
 import { usePermissions } from "../context/PermissionsProvider";
 import type { ResourcePermissions } from "../permissions/resourcePermissions";
@@ -34,6 +35,11 @@ import type {
   ResourceListRowActionsHelpers,
 } from "./types";
 import { useListQueryState } from "./utils/useListQueryState";
+import {
+  compactFilters,
+  readListFilters,
+  writeListFilters,
+} from "./utils/listFilterStorage";
 import { useAbortableEffect } from "./utils/useAbortableEffect";
 import { isAbortError } from "../data/abortError";
 import "./resourceListTable.css";
@@ -765,6 +771,7 @@ export function ResourceList({
   permissions,
 }: ResourceListProps) {
   const [queryState, queryActions] = useListQueryState(staticFilter);
+  const { pathname } = useLocation();
 
   const filterValues = useMemo(() => {
     if (!syncQueryParams) return staticFilter ?? {};
@@ -778,12 +785,38 @@ export function ResourceList({
 
   const setFilterValue = useCallback(
     (source: string, value: unknown) => {
-      if (syncQueryParams) {
-        queryActions.setFilter(source, value);
+      if (!syncQueryParams) return;
+      const next = { ...filterValues };
+      if (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0)) {
+        delete next[source];
+      } else {
+        next[source] = value;
       }
+      writeListFilters(pathname, compactFilters(next));
+      queryActions.setFilter(source, value);
     },
-    [syncQueryParams, queryActions],
+    [syncQueryParams, queryActions, filterValues, pathname],
   );
+
+  const clearFilters = useCallback(() => {
+    if (!syncQueryParams) return;
+    writeListFilters(pathname, {});
+    queryActions.setFilters({});
+  }, [syncQueryParams, queryActions, pathname]);
+
+  useEffect(() => {
+    if (!syncQueryParams) return;
+    if (Object.keys(compactFilters(filterValues)).length > 0) {
+      writeListFilters(pathname, compactFilters(filterValues));
+      return;
+    }
+    const stored = readListFilters(pathname);
+    if (stored && Object.keys(compactFilters(stored)).length > 0) {
+      queryActions.setFilters(compactFilters(stored));
+    }
+    // Reapply only when this list URL is opened, not when the user clears filters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [syncQueryParams, pathname]);
 
   const listCtx = useMemo(
     (): ResourceListContextValue => ({ filterValues, setFilterValue }),
@@ -795,6 +828,7 @@ export function ResourceList({
       <FilterContextProvider
         values={filterValues}
         setFilterValue={setFilterValue}
+        clearFilters={clearFilters}
         textFilterDebounceMs={textFilterDebounceMs}
       >
         <ListContextProvider

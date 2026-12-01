@@ -53,7 +53,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
   const isNew = id === "new" || !id;
   const recordId = isNew ? undefined : id;
   const dp = useDataProvider();
-  const { message } = App.useApp();
+  const { message, modal } = App.useApp();
   const payloadFieldsRef = useRef(new Set<string>());
   const inlineRegistryRef = useRef(new Map<string, InlineFieldRegistration>());
   const [globalErrors, setGlobalErrors] = useState<string[]>([]);
@@ -80,6 +80,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
     isNew,
     form,
     message,
+    modal,
     payloadFieldsRef,
     inlineRegistryRef,
     setGlobalErrors,

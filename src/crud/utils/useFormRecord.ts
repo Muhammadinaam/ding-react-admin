@@ -1,4 +1,5 @@
 import type { MessageInstance } from "antd/es/message/interface";
+import type { HookAPI as ModalHookAPI } from "antd/es/modal/useModal";
 import {
   useCallback,
   useState,
@@ -88,6 +89,7 @@ type SubmitOptions<T extends FieldValues & { id?: unknown }> = {
   isNew: boolean;
   form: UseFormReturn<T>;
   message: MessageInstance;
+  modal: ModalHookAPI;
   payloadFieldsRef: MutableRefObject<Set<string>>;
   inlineRegistryRef: MutableRefObject<Map<string, InlineFieldRegistration>>;
   setGlobalErrors: (errors: string[]) => void;
@@ -102,6 +104,7 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
   isNew,
   form,
   message,
+  modal,
   payloadFieldsRef,
   inlineRegistryRef,
   setGlobalErrors,
@@ -122,19 +125,29 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
         );
 
         let saved: T;
+        let title: string;
         if (isNew) {
           const res = await dp.create(resource, body);
           saved = res.data as T;
-          message.success("Created");
+          title = "Created";
         } else if (id) {
           const res = await dp.update(resource, { id, data: body });
           saved = res.data as T;
-          message.success("Updated");
+          title = "Updated";
         } else {
           return;
         }
 
-        onSuccess?.(saved);
+        modal.success({
+          title,
+          okText: "OK",
+          closable: false,
+          maskClosable: false,
+          keyboard: false,
+          onOk: () => {
+            onSuccess?.(saved);
+          },
+        });
       } catch (e) {
         const { handled, globalErrors } = await applyApiErrorsToForm(
           dp,
@@ -168,6 +181,7 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
       isNew,
       form,
       message,
+      modal,
       payloadFieldsRef,
       inlineRegistryRef,
       setGlobalErrors,
