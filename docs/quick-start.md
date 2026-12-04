@@ -15,7 +15,7 @@ Providers are composed explicitly — nothing is hidden except theme inside `<Ad
 | **`AuthProvider`** | Yes | Login, logout, guards, `useAuth` |
 | **`DataProvider`** | Yes, when using CRUD | `ResourceList`, `ResourceForm`, reference fields |
 | **`PermissionsProvider`** | Yes, when using CRUD | `usePermissions`, `useCan` in lists/forms |
-| **`AppThemeProvider`** | Optional — `AdminApp` includes it | Theme/density; only wrap yourself if you skip `AdminApp` |
+| **`AppThemeProvider`** | Optional — `AdminApp` includes it | Theme/density, plus `direction` / `locale` / `labels` for translations and RTL; only wrap yourself if you skip `AdminApp` |
 | **`AntdApp`** (from `antd`) | Optional | Global Ant Design message/modal context |
 
 List/form **internal** contexts (`ListContext`, `FilterContext`, `FormProvider` from react-hook-form inside `ResourceForm`, etc.) are created by CRUD components — you do not wrap those.
@@ -110,6 +110,7 @@ createRoot(document.getElementById("root")!).render(
 - **`PermissionsProvider`** — wire `can(action, resource?)` to your roles/ACL; return `true` until you need gating.
 - **`routes`** — the full route list. Login uses **`access: "guest"`**; app pages default to **`protected`**. See [routing.md](routing.md).
 - **`access: "public"`** — optional top-level pages without auth (signup, etc.).
+- **`direction` / `locale` / `labels`** — optional; translate the built-in text and switch to right-to-left (e.g. Arabic). See [i18n.md](i18n.md).
 
 **Auth only** (no CRUD yet)? Drop `DataProvider` and `PermissionsProvider` — keep `AuthProvider` around `AdminApp`.
 

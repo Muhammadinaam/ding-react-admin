@@ -57,6 +57,8 @@ function YourShell() {
 }
 ```
 
+To translate the shell or switch to right-to-left, pass `direction`, `locale` and `labels` to `AppThemeProvider`. See [i18n.md](i18n.md).
+
 You can skip `AdminLayout` entirely (no sidebar/top bar), add custom signup routes, etc. For CRUD, wrap **`DataProvider`** and **`PermissionsProvider`** inside **`AuthProvider`** — see [data-permissions.md](data-permissions.md) and the [playground](../examples/playground/src/main.tsx). For declarative guest/public/protected routes without hand-writing guards, see [routing.md](routing.md) (`AdminApp` / `createAdminRouter`).
 
 [← Back to README](../README.md)

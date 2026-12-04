@@ -8,6 +8,8 @@ Shared UI for guest/public auth screens:
 
 ![Login page](../assets/login.png)
 
+The login page's built-in text (title, description, field labels, button, "Don't have an account?") comes from the `labels` passed to `AppThemeProvider` / `AdminApp`, so it can be translated. Props such as `title` still override it. See [i18n.md](i18n.md).
+
 ## Custom login fields
 
 Add fields with **`extraFields`** on **`LoginPage`**, or build your own page with **`AuthPageLayout`**. Read extra keys in your **`AuthAdapter.login`** implementation:
