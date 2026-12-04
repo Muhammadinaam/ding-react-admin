@@ -24,8 +24,11 @@ export type ApplyApiErrorsOptions = {
 };
 
 /** Client-side and API validation both use this. Details stay on the form. */
-export function warnToFixFormErrors(message: { warning: (content: string) => void }) {
-  message.warning("Please fix the errors below.");
+export function warnToFixFormErrors(
+  message: { warning: (content: string) => void },
+  text = "Please fix the errors below.",
+) {
+  message.warning(text);
 }
 
 function toMessages(value: string | string[] | undefined): string[] {

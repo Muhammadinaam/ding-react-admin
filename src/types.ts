@@ -1,4 +1,5 @@
-import type { MenuProps } from "antd";
+import type { ConfigProviderProps, MenuProps } from "antd";
+import type { AdminLabels } from "./i18n/labels";
 import type { ReactElement, ReactNode } from "react";
 
 export type ThemeMode = "light" | "dark" | "system";
@@ -64,6 +65,12 @@ export type AppThemeProviderProps = {
   modeStorageKey?: string;
   /** localStorage key for density. Default `ding-react-admin-theme-density`. */
   densityStorageKey?: string;
+  /** Text direction for Ant Design and the shell. Default `ltr`. */
+  direction?: "ltr" | "rtl";
+  /** Ant Design locale (e.g. `arEG` from `antd/locale/ar_EG`) for built-in component text. */
+  locale?: ConfigProviderProps["locale"];
+  /** Overrides for this package's built-in text; missing keys stay English. */
+  labels?: Partial<AdminLabels>;
 };
 
 export type NavMenuItemDivider = "none" | "full" | "inset";
@@ -166,4 +173,10 @@ export type AdminAppProps = {
   theme?: Partial<
     Pick<AppThemeProviderProps, "modeStorageKey" | "densityStorageKey">
   >;
+  /** Text direction. Default `ltr`. */
+  direction?: AppThemeProviderProps["direction"];
+  /** Ant Design locale for built-in component text. */
+  locale?: AppThemeProviderProps["locale"];
+  /** Overrides for this package's built-in text. */
+  labels?: AppThemeProviderProps["labels"];
 };

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import type { BaseSourceProps } from "../types";
 import { columnDataIndex } from "../utils/columnDataIndex";
 import { useRegisterColumn } from "../context/ListContext";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 
 export type BooleanColumnProps = BaseSourceProps & {
   sortable?: boolean;
@@ -12,6 +13,7 @@ export function BooleanColumn({
   label,
   sortable = true,
 }: BooleanColumnProps) {
+  const { labels } = useAdminLabels();
   const def = useMemo(
     () => ({
       key: source,
@@ -23,10 +25,10 @@ export function BooleanColumn({
         dataIndex: columnDataIndex(source),
         key: source,
         sorter: sortable ? true : undefined,
-        render: (v: boolean) => (v ? "Yes" : "No"),
+        render: (v: boolean) => (v ? labels.yes : labels.no),
       }),
     }),
-    [source, label, sortable],
+    [source, label, sortable, labels],
   );
   useRegisterColumn(def);
   return null;

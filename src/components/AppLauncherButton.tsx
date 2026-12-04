@@ -1,6 +1,7 @@
 import { AppstoreOutlined } from "@ant-design/icons";
 import { Button } from "antd";
 import { useNavigate } from "react-router-dom";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export type AppLauncherButtonProps = {
   hubPath?: string;
@@ -10,10 +11,11 @@ export type AppLauncherButtonProps = {
 
 export function AppLauncherButton({
   hubPath = "/",
-  label = "Apps",
+  label,
   onClick,
 }: AppLauncherButtonProps) {
   const navigate = useNavigate();
+  const { labels } = useAdminLabels();
 
   return (
     <Button
@@ -27,7 +29,7 @@ export function AppLauncherButton({
         navigate(hubPath);
       }}
     >
-      {label}
+      {label ?? labels.apps}
     </Button>
   );
 }

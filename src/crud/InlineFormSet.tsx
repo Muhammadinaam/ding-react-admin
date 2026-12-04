@@ -11,6 +11,7 @@ import { getFormValue } from "./utils/getFormValue";
 import { setFormValue } from "./utils/setFormValue";
 import { useRegisterInlineField } from "./context/InlineFieldsRegistry";
 import { useRegisterPayloadField } from "./context/PayloadFieldsContext";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export type InlineFormSetLayout = "tabular" | "stacked";
 
@@ -63,6 +64,7 @@ export function InlineFormSet({
   columns,
   defaultRow,
 }: InlineFormSetProps) {
+  const { labels } = useAdminLabels();
   const sources = useMemo(
     () => columns.map((col) => col.source),
     [columns],
@@ -94,7 +96,7 @@ export function InlineFormSet({
 
   return (
     <div style={{ marginTop: 24 }}>
-      <Typography.Title level={5}>{label ?? "Related items"}</Typography.Title>
+      <Typography.Title level={5}>{label ?? labels.relatedItems}</Typography.Title>
       <Table
         size="small"
         pagination={false}
@@ -113,14 +115,14 @@ export function InlineFormSet({
                 size="small"
                 onClick={() => remove(index)}
               >
-                Remove
+                {labels.remove}
               </Button>
             ),
           },
         ]}
       />
       <Button type="dashed" style={{ marginTop: 8 }} onClick={appendEmpty}>
-        Add row
+        {labels.addRow}
       </Button>
     </div>
   );
@@ -138,6 +140,7 @@ export function InlineFormSetStacked({
   footer,
   defaultRow,
 }: InlineFormSetStackedProps) {
+  const { labels, t } = useAdminLabels();
   const { fields, remove, appendEmpty } = useInlineRows(field, sources, defaultRow);
 
   useRegisterPayloadField(field);
@@ -145,7 +148,7 @@ export function InlineFormSetStacked({
 
   return (
     <div style={{ marginTop: 24 }}>
-      <Typography.Title level={5}>{label ?? "Related items"}</Typography.Title>
+      <Typography.Title level={5}>{label ?? labels.relatedItems}</Typography.Title>
       <Space orientation="vertical" size="middle" style={{ width: "100%" }}>
         {fields.map((rowField, index) => {
           const rowContext = {
@@ -157,7 +160,7 @@ export function InlineFormSetStacked({
           <Card
             key={rowField.rowKey}
             size="small"
-            title={getCardTitle?.(rowContext) ?? `Item ${index + 1}`}
+            title={getCardTitle?.(rowContext) ?? t("itemNumber", { number: index + 1 })}
             extra={
               <Button
                 type="link"
@@ -165,7 +168,7 @@ export function InlineFormSetStacked({
                 size="small"
                 onClick={() => remove(index)}
               >
-                Remove
+                {labels.remove}
               </Button>
             }
           >
@@ -175,7 +178,7 @@ export function InlineFormSetStacked({
         })}
       </Space>
       <Button type="dashed" style={{ marginTop: 8 }} onClick={appendEmpty}>
-        Add item
+        {labels.addItem}
       </Button>
       {footer}
     </div>

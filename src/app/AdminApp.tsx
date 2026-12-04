@@ -14,6 +14,9 @@ export function AdminApp({
   authRedirects,
   layoutProps,
   theme: themeKeys,
+  direction,
+  locale,
+  labels,
 }: AdminAppProps) {
   const router = useMemo(
     () =>
@@ -27,7 +30,7 @@ export function AdminApp({
   );
 
   return (
-    <AppThemeProvider {...themeKeys}>
+    <AppThemeProvider {...themeKeys} direction={direction} locale={locale} labels={labels}>
       <RouterProvider router={router} />
     </AppThemeProvider>
   );

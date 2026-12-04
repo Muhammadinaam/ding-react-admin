@@ -22,6 +22,18 @@ export {
   AppThemeProvider,
   useThemeMode,
 } from "./context/AppThemeProvider";
+export {
+  AdminLocaleProvider,
+  useAdminLabels,
+  useIsRtl,
+  type AdminLocaleProviderProps,
+} from "./i18n/AdminLocaleProvider";
+export {
+  defaultAdminLabels,
+  formatLabel,
+  type AdminLabels,
+  type AdminLabelKey,
+} from "./i18n/labels";
 export type {
   CreateResult,
   DataProvider as DataProviderContract,

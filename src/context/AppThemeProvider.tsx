@@ -6,6 +6,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { AdminLocaleProvider } from "../i18n/AdminLocaleProvider";
 import type {
   AppThemeProviderProps,
   ThemeDensity,
@@ -56,6 +57,9 @@ export function AppThemeProvider({
   children,
   modeStorageKey = DEFAULT_MODE_KEY,
   densityStorageKey = DEFAULT_DENSITY_KEY,
+  direction,
+  locale,
+  labels,
 }: AppThemeProviderProps) {
   const [mode, setModeState] = useState<ThemeMode>(() =>
     readStoredMode(modeStorageKey),
@@ -115,7 +119,9 @@ export function AppThemeProvider({
 
   return (
     <ThemeContext.Provider value={value}>
-      <ConfigProvider theme={configTheme}>{children}</ConfigProvider>
+      <ConfigProvider theme={configTheme} direction={direction} locale={locale}>
+        <AdminLocaleProvider labels={labels}>{children}</AdminLocaleProvider>
+      </ConfigProvider>
     </ThemeContext.Provider>
   );
 }

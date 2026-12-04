@@ -3,6 +3,7 @@ import { Button, Space, Typography } from "antd";
 import { useRef } from "react";
 import type { FieldSourceProps, FieldRules } from "../types";
 import { FieldWrapper } from "./FieldWrapper";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 import {
   getUploadFileName,
   hasUploadValue,
@@ -33,6 +34,7 @@ function FileFieldInput({
   accept?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { labels } = useAdminLabels();
   const fileName = getUploadFileName(value);
   const existingUrl = typeof value === "string" && value.length > 0 ? value : undefined;
   const showClear = clearable && hasUploadValue(value);
@@ -57,7 +59,7 @@ function FileFieldInput({
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
         >
-          Choose file
+          {labels.chooseFile}
         </Button>
         {showClear ? (
           <Button
@@ -68,7 +70,7 @@ function FileFieldInput({
               if (inputRef.current) inputRef.current.value = "";
             }}
           >
-            Clear
+            {labels.clear}
           </Button>
         ) : null}
       </Space>

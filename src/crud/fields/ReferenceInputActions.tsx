@@ -7,6 +7,7 @@ import {
   type ResourcePermissions,
 } from "../../permissions/resourcePermissions";
 import { ResourceFormModal } from "../ResourceFormModal";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 
 export type ReferenceInputActionsProps = {
   reference?: string;
@@ -33,8 +34,10 @@ export function ReferenceInputActions({
   onCreated,
   onUpdated,
 }: ReferenceInputActionsProps) {
+  const { labels, t } = useAdminLabels();
   const can = usePermissions();
   const title = referenceTitle ?? reference;
+  const recordTitle = title ?? labels.record;
 
   const canAdd =
     Boolean(reference && referenceForm) &&
@@ -54,23 +57,23 @@ export function ReferenceInputActions({
     <>
       <Space size={4}>
         {canAdd ? (
-          <Tooltip title={`Add ${title ?? "record"}`}>
+          <Tooltip title={t("addRecord", { title: String(recordTitle) })}>
             <Button
               type="default"
               icon={<PlusOutlined />}
               disabled={disabled}
-              aria-label={`Add ${title ?? "record"}`}
+              aria-label={t("addRecord", { title: String(recordTitle) })}
               onClick={() => setEditId("new")}
             />
           </Tooltip>
         ) : null}
         {canEdit ? (
-          <Tooltip title={`Edit ${title ?? "record"}`}>
+          <Tooltip title={t("editRecord", { title: String(recordTitle) })}>
             <Button
               type="default"
               icon={<EditOutlined />}
               disabled={disabled}
-              aria-label={`Edit ${title ?? "record"}`}
+              aria-label={t("editRecord", { title: String(recordTitle) })}
               onClick={() => setEditId(String(selectedId))}
             />
           </Tooltip>

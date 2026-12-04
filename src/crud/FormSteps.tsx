@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useFormContext, useFormState } from "react-hook-form";
 import { FormSectionSourcesProvider } from "./context/FormSectionContext";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 import {
   sectionHasError,
   useActivateFirstErrorSection,
@@ -54,6 +55,7 @@ export function FormSteps({
   type,
   status,
 }: FormStepsProps) {
+  const { labels } = useAdminLabels();
   const steps = useMemo(
     () => Children.toArray(children).filter(isFormStep),
     [children],
@@ -119,14 +121,14 @@ export function FormSteps({
       {showNavigation && steps.length > 1 ? (
         <Space style={{ marginTop: 16, ...navigationStyle }}>
           <Button disabled={current === 0} onClick={() => setCurrent((s) => s - 1)}>
-            Previous
+            {labels.previous}
           </Button>
           <Button
             type="primary"
             disabled={current === lastIndex}
             onClick={() => setCurrent((s) => s + 1)}
           >
-            Next
+            {labels.next}
           </Button>
         </Space>
       ) : null}

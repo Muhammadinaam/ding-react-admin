@@ -2,9 +2,11 @@ import { SettingOutlined } from "@ant-design/icons";
 import { Button, Grid, Popover, Space, theme } from "antd";
 import { DensitySwitch } from "./DensitySwitch";
 import { ThemeSwitch } from "./ThemeSwitch";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export function ThemeToolbar() {
   const { token } = theme.useToken();
+  const { labels } = useAdminLabels();
   const screens = Grid.useBreakpoint();
   const placement = screens.lg ? "bottomRight" : "bottom";
 
@@ -27,7 +29,7 @@ export function ThemeToolbar() {
       <Button
         type="default"
         icon={<SettingOutlined />}
-        aria-label="Display and theme settings"
+        aria-label={labels.displaySettings}
       />
     </Popover>
   );

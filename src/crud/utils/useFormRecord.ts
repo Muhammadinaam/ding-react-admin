@@ -16,6 +16,7 @@ import type { InlineFieldRegistration } from "../context/InlineFieldsRegistry";
 import { buildResourceFormSubmitBody } from "./buildResourceFormSubmitBody";
 import { applyApiErrorsToForm, warnToFixFormErrors } from "./formErrors";
 import { useAbortableEffect } from "./useAbortableEffect";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 
 type LoadOptions<T extends FieldValues> = {
   dp: DataProvider;
@@ -41,6 +42,7 @@ export function useFormRecordLoad<T extends FieldValues>({
   enabled = true,
 }: LoadOptions<T>) {
   const [loading, setLoading] = useState(!isNew);
+  const { labels } = useAdminLabels();
   const [formVersion, setFormVersion] = useState(0);
 
   const load = useCallback(
@@ -62,13 +64,13 @@ export function useFormRecordLoad<T extends FieldValues>({
         setFormVersion((v) => v + 1);
       } catch (e) {
         if (!isAbortError(e)) {
-          message.error(e instanceof Error ? e.message : "Load failed");
+          message.error(e instanceof Error ? e.message : labels.loadFailed);
         }
       } finally {
         if (!signal?.aborted) setLoading(false);
       }
     },
-    [dp, resource, id, isNew, form, message, defaultValues],
+    [dp, resource, id, isNew, form, message, defaultValues, labels],
   );
 
   useAbortableEffect(
@@ -111,6 +113,7 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
   onSuccess,
 }: SubmitOptions<T>) {
   const [saving, setSaving] = useState(false);
+  const { labels } = useAdminLabels();
 
   const onSubmit = useCallback(
     async (values: T) => {
@@ -129,18 +132,18 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
         if (isNew) {
           const res = await dp.create(resource, body);
           saved = res.data as T;
-          title = "Created";
+          title = labels.created;
         } else if (id) {
           const res = await dp.update(resource, { id, data: body });
           saved = res.data as T;
-          title = "Updated";
+          title = labels.updated;
         } else {
           return;
         }
 
         modal.success({
           title,
-          okText: "OK",
+          okText: labels.ok,
           closable: false,
           maskClosable: false,
           keyboard: false,
@@ -165,10 +168,10 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
         );
         if (handled) {
           setGlobalErrors(globalErrors);
-          warnToFixFormErrors(message);
+          warnToFixFormErrors(message, labels.fixErrorsBelow);
         } else {
           setGlobalErrors([]);
-          message.error(e instanceof Error ? e.message : "Save failed");
+          message.error(e instanceof Error ? e.message : labels.saveFailed);
         }
       } finally {
         setSaving(false);
@@ -186,6 +189,7 @@ export function useFormRecordSave<T extends FieldValues & { id?: unknown }>({
       inlineRegistryRef,
       setGlobalErrors,
       onSuccess,
+      labels,
     ],
   );
 

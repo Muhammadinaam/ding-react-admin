@@ -1,6 +1,7 @@
 import { Tooltip } from "antd";
 import type { ReactNode } from "react";
 import "./navMenu.css";
+import { useIsRtl } from "../i18n/AdminLocaleProvider";
 
 export type NavMenuLabelProps = {
   label: ReactNode;
@@ -9,6 +10,7 @@ export type NavMenuLabelProps = {
 };
 
 export function NavMenuLabel({ label, title }: NavMenuLabelProps) {
+  const isRtl = useIsRtl();
   if (!title) {
     return <span className="ding-admin-menu-label">{label}</span>;
   }
@@ -16,7 +18,7 @@ export function NavMenuLabel({ label, title }: NavMenuLabelProps) {
   return (
     <Tooltip
       title={title}
-      placement="right"
+      placement={isRtl ? "left" : "right"}
       mouseEnterDelay={0}
       destroyOnHidden
     >

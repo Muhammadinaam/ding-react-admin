@@ -1,6 +1,7 @@
 import { Button, Select, Space, Typography } from "antd";
 import { useCallback, useMemo, useState } from "react";
 import type { ResourceListBulkAction } from "./types";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export type ListActionsBarProps = {
   selectedCount: number;
@@ -30,6 +31,7 @@ export function ListActionsBar({
   selectedIds,
   running = false,
 }: ListActionsBarProps) {
+  const { labels, t } = useAdminLabels();
   const [actionKey, setActionKey] = useState<string | undefined>();
 
   const options = useMemo(
@@ -56,11 +58,11 @@ export function ListActionsBar({
       align="center"
     >
       <Typography.Text type="secondary">
-        {selectedCount} of {total} selected
+        {t("selectedOfTotal", { selected: selectedCount, total })}
       </Typography.Text>
       {selectedCount > 0 ? (
         <Button type="link" size="small" onClick={onClearSelection} style={{ padding: 0 }}>
-          Clear selection
+          {labels.clearSelection}
         </Button>
       ) : null}
       {showSelectAllMatching ? (
@@ -72,7 +74,7 @@ export function ListActionsBar({
             onClick={onSelectAllMatching}
             style={{ padding: 0 }}
           >
-            Select all {total} items matching filter
+            {t("selectAllMatching", { total })}
           </Button>
         </>
       ) : null}
@@ -80,12 +82,12 @@ export function ListActionsBar({
         <>
           <Typography.Text type="secondary">·</Typography.Text>
           <Typography.Text type="success">
-            All {total} items selected
+            {t("allSelected", { total })}
           </Typography.Text>
         </>
       ) : null}
       <Select
-        placeholder="Action"
+        placeholder={labels.actionPlaceholder}
         style={{ minWidth: 200 }}
         options={options}
         value={actionKey}
@@ -99,7 +101,7 @@ export function ListActionsBar({
         disabled={!actionKey || selectedCount === 0 || running}
         loading={running}
       >
-        Go
+        {labels.go}
       </Button>
     </Space>
   );

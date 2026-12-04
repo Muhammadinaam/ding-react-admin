@@ -4,6 +4,8 @@ export { AuthProvider, createSessionStorageAuthAdapter, useAuth, type AuthProvid
 export { DataProvider, useDataProvider, type DataProviderProps, } from './context/DataProvider';
 export { PermissionsProvider, createPermissionsChecker, useCan, usePermissions, type PermissionsProviderProps, } from './context/PermissionsProvider';
 export { AppThemeProvider, useThemeMode, } from './context/AppThemeProvider';
+export { AdminLocaleProvider, useAdminLabels, useIsRtl, type AdminLocaleProviderProps, } from './i18n/AdminLocaleProvider';
+export { defaultAdminLabels, formatLabel, type AdminLabels, type AdminLabelKey, } from './i18n/labels';
 export type { CreateResult, DataProvider as DataProviderContract, DeleteResult, GetListParams, GetListResult, GetOneParams, GetOneResult, Identifier, PaginationParams, SortOrder, SortSpec, UpdateParams, UpdateResult, FormMutation, FormMutationBody, FormValidationErrors, ParseFormError, ParseFormErrorContext, } from './data/dataProviderTypes';
 export { combineResourceHandlers } from './data/resourceHandlers';
 export { isAbortError } from './data/abortError';

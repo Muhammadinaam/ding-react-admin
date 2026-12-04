@@ -1,4 +1,4 @@
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import { Card, Space, Typography, theme } from "antd";
 import { type FieldValues } from "react-hook-form";
 import { useEffect, type ReactNode } from "react";
@@ -7,6 +7,7 @@ import { usePermissions } from "../context/PermissionsProvider";
 import type { ResourcePermissions } from "../permissions/resourcePermissions";
 import { checkResourcePermission } from "../permissions/resourcePermissions";
 import { ResourceRecordForm } from "./ResourceRecordForm";
+import { useAdminLabels, useIsRtl } from "../i18n/AdminLocaleProvider";
 
 export type ResourceFormProps<T extends FieldValues> = {
   resource: string;
@@ -33,6 +34,8 @@ export function ResourceForm<T extends FieldValues & { id?: unknown }>({
   stayOnPage,
   permissions,
 }: ResourceFormProps<T>) {
+  const { labels } = useAdminLabels();
+  const isRtl = useIsRtl();
   const { id } = useParams();
   const isNew = id === "new" || !id;
   const can = usePermissions();
@@ -56,7 +59,7 @@ export function ResourceForm<T extends FieldValues & { id?: unknown }>({
       title={
         <Space>
           <Link to={listPath} style={{ color: token.colorText }}>
-            <ArrowLeftOutlined /> Back
+            {isRtl ? <ArrowRightOutlined /> : <ArrowLeftOutlined />} {labels.back}
           </Link>
           <Typography.Title level={5} style={{ margin: 0 }}>
             {title}

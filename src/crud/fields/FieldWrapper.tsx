@@ -9,6 +9,7 @@ import {
 } from "../context/PayloadFieldsContext";
 import { shouldRegisterSourceInPayload } from "../utils/shouldRegisterSourceInPayload";
 import { isSourceHidden, useHiddenSources } from "../HiddenSources";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 
 export type FieldWrapperProps = {
   /** Logical field name — used for submit payload tracking on top-level fields. */
@@ -54,6 +55,7 @@ export function FieldWrapper({
   const meta = useFormMetaOptional();
   const fieldLabel = hideLabel ? undefined : (label ?? source);
   const requiredMessage = label ?? source;
+  const { t } = useAdminLabels();
 
   // Nested parent fields (`source="address.city"`) register; inline cells
   // (`name="lines.0.label"`, `source="label"`) do not — those go through the inline array.
@@ -75,7 +77,7 @@ export function FieldWrapper({
       name={fieldName}
       control={control}
       rules={{
-        required: required ? `${requiredMessage} is required` : false,
+        required: required ? t("fieldRequired", { field: String(requiredMessage) }) : false,
         ...rules,
       }}
       render={({ field, fieldState }) => (

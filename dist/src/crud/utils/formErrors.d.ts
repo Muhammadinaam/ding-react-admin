@@ -12,7 +12,7 @@ export type ApplyApiErrorsOptions = {
 /** Client-side and API validation both use this. Details stay on the form. */
 export declare function warnToFixFormErrors(message: {
     warning: (content: string) => void;
-}): void;
+}, text?: string): void;
 /** Top-level `source` or inline cell path such as `lines.0.quantity`. */
 export declare function isKnownFormFieldPath(path: string, payloadFields: Set<string>, inlineRegistry: Map<string, InlineFieldRegistration>): boolean;
 export declare function partitionFormErrors(parsed: FormValidationErrors, payloadFields: Set<string>, inlineRegistry: Map<string, InlineFieldRegistration>): {

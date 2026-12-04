@@ -55,6 +55,7 @@ For CRUD pages, add `DataProvider` and `PermissionsProvider` — see [Getting st
 - **Permissions** — gate list/form actions and nav items per resource (`useCan`, `usePermissions`)
 - **Auth & routing** — `AuthProvider`, login page, `Protected` / `GuestOnly` route guards
 - **Theme & density** — light/dark mode and compact/comfortable layout switches
+- **Translations & RTL** — override built-in text via `labels`, plus `direction="rtl"` and Ant Design locales (e.g. Arabic)
 - **Validation errors** — map API responses to field errors (Django REST, .NET, Node helpers included)
 - **Data layer** — `DataProvider` contract plus REST and in-memory handler factories
 - **Uploads** — image/file fields with `FormData` submit support
@@ -239,6 +240,7 @@ Use **`createSessionStorageAuthAdapter`** for demos; replace with an adapter tha
 | Composition (your own router) | [docs/composition.md](docs/composition.md) |
 | Odoo-style app hub (`AppHub`, `AppLauncherButton`, `hideSider`, cross-app menu search) | [docs/app-hub.md](docs/app-hub.md) |
 | `createAdminRouter` shortcut | [docs/admin-router.md](docs/admin-router.md) |
+| **Translations & RTL** (Arabic etc.) | [docs/i18n.md](docs/i18n.md) |
 | Developing next to your app (Vite) | [docs/developing.md](docs/developing.md) |
 
 ## License

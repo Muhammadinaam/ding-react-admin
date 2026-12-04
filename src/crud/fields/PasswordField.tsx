@@ -2,6 +2,7 @@ import { Input } from "antd";
 import { useWatch } from "react-hook-form";
 import type { FieldSourceProps, FieldRules } from "../types";
 import { FieldWrapper } from "./FieldWrapper";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 
 export type PasswordFieldProps = FieldSourceProps & {
   name?: string;
@@ -54,12 +55,13 @@ export function PasswordField({
   required,
   rules,
   confirmSource,
-  confirmLabel = "Confirm password",
+  confirmLabel,
   autoComplete = "new-password",
   hideLabel,
   hidden,
 }: PasswordFieldProps) {
   const password = useWatch({ name: name ?? source, disabled: !confirmSource });
+  const { labels } = useAdminLabels();
 
   if (!confirmSource) {
     return (
@@ -90,13 +92,13 @@ export function PasswordField({
       />
       <PasswordInputField
         source={confirmSource}
-        label={confirmLabel}
+        label={confirmLabel ?? labels.confirmPassword}
         required={required}
         autoComplete={autoComplete}
         hideLabel={hideLabel}
         rules={{
           validate: (value: string) =>
-            !password || value === password || "Passwords do not match",
+            !password || value === password || labels.passwordsDoNotMatch,
         }}
         hidden={hidden}
       />

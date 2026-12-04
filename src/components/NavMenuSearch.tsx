@@ -1,6 +1,7 @@
 import { SearchOutlined } from "@ant-design/icons";
 import { ConfigProvider, Input, theme } from "antd";
 import type { ChangeEvent } from "react";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export type NavMenuSearchProps = {
   value: string;
@@ -13,10 +14,12 @@ export type NavMenuSearchProps = {
 export function NavMenuSearch({
   value,
   onChange,
-  placeholder = "Search menu…",
+  placeholder: placeholderProp,
   variant = "on-dark",
 }: NavMenuSearchProps) {
   const { token } = theme.useToken();
+  const { labels } = useAdminLabels();
+  const placeholder = placeholderProp ?? labels.searchMenu;
   const onDark = variant === "on-dark";
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {

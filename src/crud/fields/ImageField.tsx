@@ -3,6 +3,7 @@ import { Button, Image, Space } from "antd";
 import { useRef } from "react";
 import type { FieldSourceProps, FieldRules } from "../types";
 import { FieldWrapper } from "./FieldWrapper";
+import { useAdminLabels } from "../../i18n/AdminLocaleProvider";
 import { hasUploadValue, type UploadFieldValue } from "./uploadFieldUtils";
 import { useUploadPreviewUrl } from "./useUploadPreviewUrl";
 
@@ -34,6 +35,7 @@ function ImageFieldInput({
   previewWidth?: number;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { labels } = useAdminLabels();
   const previewUrl = useUploadPreviewUrl(value);
   const showClear = clearable && hasUploadValue(value);
 
@@ -52,7 +54,7 @@ function ImageFieldInput({
           disabled={disabled}
           onClick={() => inputRef.current?.click()}
         >
-          Choose image
+          {labels.chooseImage}
         </Button>
         {showClear ? (
           <Button
@@ -63,7 +65,7 @@ function ImageFieldInput({
               if (inputRef.current) inputRef.current.value = "";
             }}
           >
-            Clear
+            {labels.clear}
           </Button>
         ) : null}
       </Space>

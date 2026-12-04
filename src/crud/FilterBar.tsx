@@ -2,9 +2,11 @@ import { Button, Space, Typography } from "antd";
 import type { ReactNode } from "react";
 import { useFilterContext } from "./context/FilterContext";
 import { hasFilterValue } from "./utils/listFilterStorage";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 function FilterBarUI() {
   const ctx = useFilterContext();
+  const { labels } = useAdminLabels();
   if (!ctx || ctx.filters.length === 0) return null;
   const filtered = Object.values(ctx.values).some(hasFilterValue);
 
@@ -25,7 +27,7 @@ function FilterBarUI() {
       ))}
       {filtered ? (
         <Button type="link" onClick={ctx.clearFilters} style={{ paddingInline: 0 }}>
-          Clear filters
+          {labels.clearFilters}
         </Button>
       ) : null}
     </Space>

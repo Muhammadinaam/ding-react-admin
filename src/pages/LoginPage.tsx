@@ -4,10 +4,11 @@ import { AuthAlternateLink } from "../components/AuthAlternateLink";
 import { useAuth } from "../context/AuthProvider";
 import { AuthPageLayout } from "../layouts/AuthPageLayout";
 import type { LoginPageProps } from "../types";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export function LoginPage({
-  title = "Sign in",
-  description = "Use any username and password to continue.",
+  title: titleProp,
+  description: descriptionProp,
   logo,
   brand,
   extraFields,
@@ -17,6 +18,10 @@ export function LoginPage({
   footer,
 }: LoginPageProps) {
   const { login } = useAuth();
+  const { labels } = useAdminLabels();
+  const title = titleProp ?? labels.signIn;
+  // `null`/"" hides the description; only `undefined` falls back to the default text.
+  const description = descriptionProp === undefined ? labels.loginDescription : descriptionProp;
   const navigate = useNavigate();
   const brandNode = brand ?? logo;
 
@@ -24,7 +29,7 @@ export function LoginPage({
     footer ??
     (alternateAuth ? (
       <AuthAlternateLink
-        prompt={alternateAuth.prompt ?? "Don't have an account?"}
+        prompt={alternateAuth.prompt ?? labels.noAccountPrompt}
         linkText={alternateAuth.linkText}
         to={alternateAuth.to}
       />
@@ -55,22 +60,22 @@ export function LoginPage({
         >
           <Form.Item
             name="username"
-            label="Username"
-            rules={[{ required: true, message: "Required" }]}
+            label={labels.username}
+            rules={[{ required: true, message: labels.required }]}
           >
             <Input autoComplete="username" />
           </Form.Item>
           <Form.Item
             name="password"
-            label="Password"
-            rules={[{ required: true, message: "Required" }]}
+            label={labels.password}
+            rules={[{ required: true, message: labels.required }]}
           >
             <Input.Password autoComplete="current-password" />
           </Form.Item>
           {extraFields}
           <Form.Item style={{ marginBottom: 0 }}>
             <Button type="primary" htmlType="submit" block>
-              Log in
+              {labels.logIn}
             </Button>
           </Form.Item>
         </Form>

@@ -16,6 +16,7 @@ import {
 } from "./context/InlineFieldsRegistry";
 import { FormGlobalErrorsAlert } from "./FormGlobalErrorsAlert";
 import { warnToFixFormErrors } from "./utils/formErrors";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 import { useFormRecordLoad, useFormRecordSave } from "./utils/useFormRecord";
 
 export type ResourceRecordFormProps<T extends FieldValues & { id?: unknown }> = {
@@ -50,6 +51,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
   onSuccess,
   loadingMode = "overlay",
 }: ResourceRecordFormProps<T>) {
+  const { labels } = useAdminLabels();
   const isNew = id === "new" || !id;
   const recordId = isNew ? undefined : id;
   const dp = useDataProvider();
@@ -91,13 +93,13 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
 
   const handleFinish = () => {
     void form.handleSubmit(onSubmit, () => {
-      warnToFixFormErrors(message);
+      warnToFixFormErrors(message, labels.fixErrorsBelow);
     })();
   };
 
   const cancelButton = (
     <Button disabled={busy} onClick={cancelHref ? undefined : onCancel}>
-      Cancel
+      {labels.cancel}
     </Button>
   );
 
@@ -143,7 +145,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
                       loading={saving}
                       disabled={busy || !canSave}
                     >
-                      Save
+                      {labels.save}
                     </Button>
                     {cancelHref ? (
                       <Link to={cancelHref}>{cancelButton}</Link>

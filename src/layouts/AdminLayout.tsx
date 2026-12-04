@@ -31,6 +31,7 @@ import {
 import { navItemsToAntdItems } from "./navMenuItems";
 import { filterNavByPermission } from "../permissions/resourcePermissions";
 import type { AdminLayoutProps, NavItem, NavMenuItemDivider } from "../types";
+import { useAdminLabels, useIsRtl } from "../i18n/AdminLocaleProvider";
 import "../components/navMenu.css";
 
 const LIGHT_SIDEBAR_BG = "#001529";
@@ -180,6 +181,7 @@ function NavMenu({
   wrapLabels,
   itemDivider,
 }: NavMenuProps) {
+  const isRtl = useIsRtl();
   return (
     <Menu
       className={navMenuClassName({ wrapLabels, itemDivider })}
@@ -187,7 +189,7 @@ function NavMenu({
       theme="dark"
       inlineCollapsed={inlineCollapsed}
       selectedKeys={selectedKeys}
-      tooltip={{ placement: "right", mouseEnterDelay: 0 }}
+      tooltip={{ placement: isRtl ? "left" : "right", mouseEnterDelay: 0 }}
       {...(!inlineCollapsed && openKeys !== undefined && onOpenChange
         ? { openKeys, onOpenChange }
         : {})}
@@ -200,8 +202,8 @@ function NavMenu({
 
 export function AdminLayout({
   navItems,
-  brand = "Admin",
-  collapsedBrand = "A",
+  brand: brandProp,
+  collapsedBrand: collapsedBrandProp,
   mobileDrawerTitle,
   headerExtras,
   userMenuItems,
@@ -214,6 +216,10 @@ export function AdminLayout({
 }: AdminLayoutProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { labels } = useAdminLabels();
+  const isRtl = useIsRtl();
+  const brand = brandProp ?? labels.brand;
+  const collapsedBrand = collapsedBrandProp ?? labels.collapsedBrand;
   const { resolved } = useThemeMode();
   const isAppDark = resolved === "dark";
   const { logout, userLabel } = useAuth();
@@ -333,11 +339,11 @@ export function AdminLayout({
       {
         key: "logout",
         icon: <LogoutOutlined />,
-        label: "Log out",
+        label: labels.logOut,
         danger: true,
       },
     ],
-    [],
+    [labels],
   );
 
   const resolvedUserItems = userMenuItems ?? defaultUserMenuItems;
@@ -439,7 +445,7 @@ export function AdminLayout({
               {drawerTitle}
             </Typography.Text>
           }
-          placement="left"
+          placement={isRtl ? "right" : "left"}
           size={280}
           onClose={() => setMobileNavOpen(false)}
           open={mobileNavOpen}
@@ -505,7 +511,7 @@ export function AdminLayout({
               type="text"
               icon={<MenuOutlined />}
               onClick={() => setMobileNavOpen(true)}
-              aria-label="Open navigation"
+              aria-label={labels.openNavigation}
             />
           )}
           <div style={{ flex: 1, minWidth: 0 }} />
@@ -527,7 +533,7 @@ export function AdminLayout({
                 maxWidth: isMobile ? 44 : undefined,
                 paddingInline: isMobile ? token.paddingXS : undefined,
               }}
-              aria-label="Account menu"
+              aria-label={labels.accountMenu}
             >
               <Avatar size="small" icon={<UserOutlined />} />
               {!isMobile && (

@@ -8,6 +8,7 @@ import {
 import type { FlatNavItem } from "../layouts/navFilter";
 import type { NavItem } from "../types";
 import { NavMenuSearch } from "./NavMenuSearch";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 
 export type AppHubProps = {
   apps: NavItem[];
@@ -28,7 +29,7 @@ export function AppHub({
   menuItems,
   onAppClick,
   onMenuClick,
-  menuSearchPlaceholder = "Search menus across apps…",
+  menuSearchPlaceholder,
   className,
   maxWidth = 960,
   loading = false,
@@ -36,6 +37,7 @@ export function AppHub({
   const navigate = useNavigate();
   const { token } = theme.useToken();
   const [query, setQuery] = useState("");
+  const { labels } = useAdminLabels();
 
   const handleAppClick = (app: NavItem) => {
     if (onAppClick) {
@@ -78,7 +80,7 @@ export function AppHub({
           <NavMenuSearch
             value={query}
             onChange={setQuery}
-            placeholder={menuSearchPlaceholder}
+            placeholder={menuSearchPlaceholder ?? labels.searchMenusAcrossApps}
             variant="app"
           />
         </div>
@@ -92,7 +94,7 @@ export function AppHub({
         <List
           bordered
           dataSource={menuResults}
-          locale={{ emptyText: "No menus match your search." }}
+          locale={{ emptyText: labels.noMenusMatch }}
           style={{ background: token.colorBgContainer, borderRadius: token.borderRadiusLG }}
           renderItem={(item) => {
             const Icon = item.Icon;

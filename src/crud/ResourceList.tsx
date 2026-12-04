@@ -42,6 +42,7 @@ import {
 } from "./utils/listFilterStorage";
 import { useAbortableEffect } from "./utils/useAbortableEffect";
 import { isAbortError } from "../data/abortError";
+import { useAdminLabels } from "../i18n/AdminLocaleProvider";
 import "./resourceListTable.css";
 
 type ResourceListContextValue = {
@@ -190,6 +191,7 @@ function ResourceListTable<T extends Record<string, unknown>>({
   const dp = useDataProvider();
   const can = usePermissions();
   const { message, modal } = App.useApp();
+  const { labels, t } = useAdminLabels();
   const { token } = theme.useToken();
   const { columns, sortOrders, sortPriorities } = useListContext();
   const tableWrapRef = useRef<HTMLDivElement>(null);
@@ -227,16 +229,15 @@ function ResourceListTable<T extends Record<string, unknown>>({
     if (bulkDelete && canDelete) {
       built.push({
         key: "__delete",
-        label: "Delete selected",
-        confirm: (ids) =>
-          `Delete ${ids.length} selected item(s)? This cannot be undone.`,
+        label: labels.deleteSelected,
+        confirm: (ids) => t("confirmDeleteSelected", { count: ids.length }),
         execute: async (ids, { reload, clearSelection: clear }) => {
           await Promise.all(
             ids.map((id) => dp.delete(resource, id as string | number)),
           );
           clear();
           reload();
-          message.success(`Deleted ${ids.length} item(s)`);
+          message.success(t("deletedCount", { count: ids.length }));
         },
       });
     }
@@ -249,6 +250,8 @@ function ResourceListTable<T extends Record<string, unknown>>({
     dp,
     resource,
     message,
+    labels,
+    t,
   ]);
 
   const showBulkActions = availableBulkActions.length > 0;
@@ -361,11 +364,11 @@ function ResourceListTable<T extends Record<string, unknown>>({
         new Set(res.data.map((row) => row.id as string | number)),
       );
     } catch (e) {
-      message.error(e instanceof Error ? e.message : "Load failed");
+      message.error(e instanceof Error ? e.message : labels.loadFailed);
     } finally {
       setBulkRunning(false);
     }
-  }, [dp, resource, total, queryState.sort, queryState.filter, message]);
+  }, [dp, resource, total, queryState.sort, queryState.filter, message, labels]);
 
   const handleTableSortChange = useCallback(
     (sorter: SorterResult<T> | SorterResult<T>[]) => {
@@ -424,13 +427,13 @@ function ResourceListTable<T extends Record<string, unknown>>({
         setTotal(res.total);
       } catch (e) {
         if (!isAbortError(e)) {
-          message.error(e instanceof Error ? e.message : "Load failed");
+          message.error(e instanceof Error ? e.message : labels.loadFailed);
         }
       } finally {
         if (!signal?.aborted) setLoading(false);
       }
     },
-    [dp, resource, listParams, message],
+    [dp, resource, listParams, message, labels],
   );
 
   useAbortableEffect((signal) => load(signal), [load]);
@@ -466,12 +469,12 @@ function ResourceListTable<T extends Record<string, unknown>>({
       try {
         await action.execute(ids, bulkActionHelpers);
       } catch (e) {
-        message.error(e instanceof Error ? e.message : "Action failed");
+        message.error(e instanceof Error ? e.message : labels.actionFailed);
       } finally {
         setBulkRunning(false);
       }
     },
-    [bulkActionHelpers, modal, message],
+    [bulkActionHelpers, modal, message, labels],
   );
 
   const handleDelete = useCallback(
@@ -479,7 +482,7 @@ function ResourceListTable<T extends Record<string, unknown>>({
       if (!canDelete) return;
       const confirmed = await new Promise<boolean>((resolve) => {
         modal.confirm({
-          title: "Delete this item? This cannot be undone.",
+          title: labels.confirmDeleteOne,
           okType: "danger",
           onOk: () => resolve(true),
           onCancel: () => resolve(false),
@@ -488,13 +491,13 @@ function ResourceListTable<T extends Record<string, unknown>>({
       if (!confirmed) return;
       try {
         await dp.delete(resource, row.id as string | number);
-        message.success("Deleted");
+        message.success(labels.deleted);
         void load();
       } catch (e) {
-        message.error(e instanceof Error ? e.message : "Delete failed");
+        message.error(e instanceof Error ? e.message : labels.deleteFailed);
       }
     },
-    [canDelete, dp, resource, load, message, modal],
+    [canDelete, dp, resource, load, message, modal, labels],
   );
 
   const tableColumns = useMemo((): ColumnsType<T> => {
@@ -565,13 +568,13 @@ function ResourceListTable<T extends Record<string, unknown>>({
     };
 
     const action: ColumnsType<T>[number] = {
-      title: "Actions",
+      title: labels.actions,
       key: "__actions",
       width: editMode === "both" ? 200 : 160,
       render: (_, row) => (
         <Space size="small" wrap>
           {showEdit ? (
-            <Link to={`${pathPrefix}/${String(row.id)}`}>Edit</Link>
+            <Link to={`${pathPrefix}/${String(row.id)}`}>{labels.edit}</Link>
           ) : null}
           {showQuickEdit ? (
             <Button
@@ -582,7 +585,7 @@ function ResourceListTable<T extends Record<string, unknown>>({
                 queryActions.openEditModal(row.id as string | number)
               }
             >
-              {editMode === "both" ? "Quick edit" : "Edit"}
+              {editMode === "both" ? labels.quickEdit : labels.edit}
             </Button>
           ) : null}
           {showDelete ? (
@@ -593,7 +596,7 @@ function ResourceListTable<T extends Record<string, unknown>>({
               onClick={() => void handleDelete(row)}
               style={{ padding: 0 }}
             >
-              Delete
+              {labels.delete}
             </Button>
           ) : null}
           {rowActions?.(row, rowHelpers)}
@@ -620,6 +623,7 @@ function ResourceListTable<T extends Record<string, unknown>>({
     queryActions,
     rowActions,
     load,
+    labels,
   ]);
 
   const handlePaginationChange = useCallback(
@@ -657,19 +661,19 @@ function ResourceListTable<T extends Record<string, unknown>>({
                   <>
                     {editMode === "both" ? (
                       <Link to={createHref}>
-                        <Button>New page</Button>
+                        <Button>{labels.newPage}</Button>
                       </Link>
                     ) : null}
                     <Button
                       type="primary"
                       onClick={() => queryActions.openCreateModal()}
                     >
-                      New
+                      {labels.new}
                     </Button>
                   </>
                 ) : (
                   <Link to={createHref}>
-                    <Button type="primary">New</Button>
+                    <Button type="primary">{labels.new}</Button>
                   </Link>
                 )
               ) : null}

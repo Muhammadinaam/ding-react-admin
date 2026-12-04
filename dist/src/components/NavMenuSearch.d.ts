@@ -5,5 +5,5 @@ export type NavMenuSearchProps = {
     /** Lighter styling for the classic dark navy sidebar. */
     variant?: "on-dark" | "app";
 };
-export declare function NavMenuSearch({ value, onChange, placeholder, variant, }: NavMenuSearchProps): import("react/jsx-runtime").JSX.Element;
+export declare function NavMenuSearch({ value, onChange, placeholder: placeholderProp, variant, }: NavMenuSearchProps): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=NavMenuSearch.d.ts.map
