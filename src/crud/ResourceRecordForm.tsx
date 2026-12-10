@@ -2,6 +2,7 @@ import { App, Button, Form, Space, Spin } from "antd";
 import {
   FormProvider,
   useForm,
+  useWatch,
   type DefaultValues,
   type FieldValues,
 } from "react-hook-form";
@@ -33,6 +34,11 @@ export type ResourceRecordFormProps<T extends FieldValues & { id?: unknown }> = 
   onSuccess?: (record: T) => void;
   /** overlay: dim form + spinner; replace: show spinner instead of form. */
   loadingMode?: "overlay" | "replace";
+  /**
+   * Read-only for these values (e.g. a posted document): Save is hidden and
+   * Cancel reads Back. Checked as the values change, so it follows a reset.
+   */
+  readOnly?: (values: T) => boolean;
 };
 
 /**
@@ -50,6 +56,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
   cancelHref,
   onSuccess,
   loadingMode = "overlay",
+  readOnly,
 }: ResourceRecordFormProps<T>) {
   const { labels } = useAdminLabels();
   const isNew = id === "new" || !id;
@@ -89,6 +96,9 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
     onSuccess,
   });
 
+  const watched = useWatch({ control: form.control, disabled: !readOnly }) as T | undefined;
+  const locked = !isNew && Boolean(readOnly?.(watched ?? form.getValues()));
+
   const busy = loading || saving;
   // Edit forms: nothing to save until a field changes. Create forms stay enabled
   // so Save can save defaults or show validation errors.
@@ -102,7 +112,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
 
   const cancelButton = (
     <Button disabled={busy} onClick={cancelHref ? undefined : onCancel}>
-      {labels.cancel}
+      {locked ? labels.back : labels.cancel}
     </Button>
   );
 
@@ -142,14 +152,16 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
                 {children}
                 <Form.Item style={{ marginTop: 16, marginBottom: 0 }}>
                   <Space>
-                    <Button
-                      type="primary"
-                      htmlType="submit"
-                      loading={saving}
-                      disabled={busy || !canSave || unchanged}
-                    >
-                      {labels.save}
-                    </Button>
+                    {locked ? null : (
+                      <Button
+                        type="primary"
+                        htmlType="submit"
+                        loading={saving}
+                        disabled={busy || !canSave || unchanged}
+                      >
+                        {labels.save}
+                      </Button>
+                    )}
                     {cancelHref ? (
                       <Link to={cancelHref}>{cancelButton}</Link>
                     ) : (

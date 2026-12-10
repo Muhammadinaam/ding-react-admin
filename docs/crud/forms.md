@@ -23,6 +23,21 @@ export function ProductFormPage() {
 
 The card header shows a back arrow (tooltip "Back to {title}") and a breadcrumb: `title` linking to `listPath`, then **New** or **Edit**. On edit forms, **Save** stays disabled until a field changes. Create forms keep **Save** enabled, so saving with defaults works and empty required fields show their errors.
 
+## Read-only records
+
+Pass **`readOnly`** to show a record that can no longer be changed, such as a posted invoice. It gets the form values and is checked again whenever they change, so it follows a reset after a status change. While it returns `true` on an edit form, **Save** is hidden and **Cancel** reads **Back**.
+
+```tsx
+<ResourceForm
+  resource="invoices"
+  title="Invoice"
+  listPath="/invoices"
+  readOnly={(values) => values.status === "POSTED"}
+>
+  …
+</ResourceForm>
+```
+
 ## Password fields
 
 Use **`PasswordField`** for a single write-only password input. Pass **`confirmSource`** for a Django-admin-style password + confirm pair (registers both sources for submit):

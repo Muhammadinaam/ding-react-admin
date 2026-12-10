@@ -2164,46 +2164,49 @@ function Xr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, modal: s
 }
 //#endregion
 //#region src/crud/ResourceRecordForm.tsx
-function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0, canSave: o = !0, onCancel: s, cancelHref: c, onSuccess: l, loadingMode: p = "overlay" }) {
-	let { labels: m } = Z(), h = t === "new" || !t, g = h ? void 0 : t, _ = nn(), { message: v, modal: y } = S.useApp(), b = u(/* @__PURE__ */ new Set()), x = u(/* @__PURE__ */ new Map()), [C, w] = d([]), E = Me({ defaultValues: i }), { loading: D, formVersion: O } = Yr({
-		dp: _,
+function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0, canSave: o = !0, onCancel: s, cancelHref: c, onSuccess: l, loadingMode: p = "overlay", readOnly: m }) {
+	let { labels: h } = Z(), g = t === "new" || !t, _ = g ? void 0 : t, v = nn(), { message: y, modal: b } = S.useApp(), x = u(/* @__PURE__ */ new Set()), C = u(/* @__PURE__ */ new Map()), [w, E] = d([]), D = Me({ defaultValues: i }), { loading: O, formVersion: k } = Yr({
+		dp: v,
 		resource: e,
-		id: g,
-		isNew: h,
-		form: E,
-		message: v,
+		id: _,
+		isNew: g,
+		form: D,
+		message: y,
 		defaultValues: i,
 		enabled: a
-	}), { onSubmit: k, saving: A } = Xr({
-		dp: _,
+	}), { onSubmit: A, saving: j } = Xr({
+		dp: v,
 		resource: e,
-		id: g,
-		isNew: h,
-		form: E,
-		message: v,
-		modal: y,
-		payloadFieldsRef: b,
-		inlineRegistryRef: x,
-		setGlobalErrors: w,
+		id: _,
+		isNew: g,
+		form: D,
+		message: y,
+		modal: b,
+		payloadFieldsRef: x,
+		inlineRegistryRef: C,
+		setGlobalErrors: E,
 		onSuccess: l
-	}), j = D || A, M = !h && !E.formState.isDirty, P = () => {
-		E.handleSubmit(k, () => {
-			Dr(v, m.fixErrorsBelow);
+	}), M = Fe({
+		control: D.control,
+		disabled: !m
+	}), P = !g && !!m?.(M ?? D.getValues()), F = O || j, I = !g && !D.formState.isDirty, ee = () => {
+		D.handleSubmit(A, () => {
+			Dr(y, h.fixErrorsBelow);
 		})();
-	}, F = /* @__PURE__ */ J(T, {
-		disabled: j,
+	}, L = /* @__PURE__ */ J(T, {
+		disabled: F,
 		onClick: c ? void 0 : s,
-		children: m.cancel
-	}), I = /* @__PURE__ */ J(fr, {
+		children: P ? h.back : h.cancel
+	}), R = /* @__PURE__ */ J(fr, {
 		resource: e,
-		isNew: h,
+		isNew: g,
 		children: /* @__PURE__ */ J(vr, {
-			fieldsRef: b,
+			fieldsRef: x,
 			children: /* @__PURE__ */ J(Cr, {
-				registryRef: x,
+				registryRef: C,
 				children: /* @__PURE__ */ Y("div", {
 					style: { position: "relative" },
-					children: [j && p === "overlay" ? /* @__PURE__ */ J("div", {
+					children: [F && p === "overlay" ? /* @__PURE__ */ J("div", {
 						style: {
 							position: "absolute",
 							inset: 0,
@@ -2214,33 +2217,33 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 						},
 						children: /* @__PURE__ */ J(U, {})
 					}) : null, /* @__PURE__ */ n(Ae, {
-						...E,
-						key: O
+						...D,
+						key: k
 					}, /* @__PURE__ */ Y(N, {
 						layout: "vertical",
-						onFinish: P,
+						onFinish: ee,
 						style: p === "overlay" ? {
-							opacity: j ? .4 : 1,
-							pointerEvents: j ? "none" : void 0
+							opacity: F ? .4 : 1,
+							pointerEvents: F ? "none" : void 0
 						} : void 0,
 						children: [
-							/* @__PURE__ */ J(Er, { errors: C }),
+							/* @__PURE__ */ J(Er, { errors: w }),
 							r,
 							/* @__PURE__ */ J(N.Item, {
 								style: {
 									marginTop: 16,
 									marginBottom: 0
 								},
-								children: /* @__PURE__ */ Y(H, { children: [/* @__PURE__ */ J(T, {
+								children: /* @__PURE__ */ Y(H, { children: [P ? null : /* @__PURE__ */ J(T, {
 									type: "primary",
 									htmlType: "submit",
-									loading: A,
-									disabled: j || !o || M,
-									children: m.save
+									loading: j,
+									disabled: F || !o || I,
+									children: h.save
 								}), c ? /* @__PURE__ */ J(f, {
 									to: c,
-									children: F
-								}) : F] })
+									children: L
+								}) : L] })
 							})
 						]
 					}))]
@@ -2248,7 +2251,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 			})
 		})
 	});
-	return D && !A && p === "replace" ? /* @__PURE__ */ J(U, {}) : I;
+	return O && !j && p === "replace" ? /* @__PURE__ */ J(U, {}) : R;
 }
 //#endregion
 //#region src/crud/ResourceFormModal.tsx
@@ -2992,42 +2995,43 @@ function yi({ children: e }) {
 }
 //#endregion
 //#region src/crud/ResourceForm.tsx
-function bi({ resource: e, title: t, listPath: n, children: r, defaultValues: i, onSaved: a, stayOnPage: o, permissions: c }) {
-	let { labels: l, t: u } = Z(), d = Xe(), { id: p } = y(), m = p === "new" || !p, h = yt(), g = v();
+function bi({ resource: e, title: t, listPath: n, children: r, defaultValues: i, onSaved: a, stayOnPage: o, permissions: c, readOnly: l }) {
+	let { labels: u, t: d } = Z(), p = Xe(), { id: m } = y(), h = m === "new" || !m, g = yt(), _ = v();
 	s(() => {
-		c && (At(h, c, m ? "add" : "change") || g(n, { replace: !0 }));
+		c && (At(g, c, h ? "add" : "change") || _(n, { replace: !0 }));
 	}, [
 		c,
-		m,
 		h,
 		g,
+		_,
 		n
 	]);
-	let _ = c ? At(h, c, m ? "add" : "change") : !0;
+	let b = c ? At(g, c, h ? "add" : "change") : !0;
 	return /* @__PURE__ */ J(E, {
 		title: /* @__PURE__ */ Y(H, { children: [/* @__PURE__ */ J(W, {
-			title: u("backTo", { title: t }),
+			title: d("backTo", { title: t }),
 			children: /* @__PURE__ */ J(f, {
 				to: n,
-				"aria-label": u("backTo", { title: t }),
+				"aria-label": d("backTo", { title: t }),
 				children: /* @__PURE__ */ J(T, {
 					type: "text",
-					icon: J(d ? fe : de, {})
+					icon: J(p ? fe : de, {})
 				})
 			})
 		}), /* @__PURE__ */ J(w, { items: [{ title: /* @__PURE__ */ J(f, {
 			to: n,
 			children: t
-		}) }, { title: m ? l.new : l.edit }] })] }),
+		}) }, { title: h ? u.new : u.edit }] })] }),
 		children: /* @__PURE__ */ J(Zr, {
 			resource: e,
-			id: p,
+			id: m,
 			defaultValues: i,
-			canSave: _,
+			canSave: b,
 			cancelHref: n,
-			onCancel: () => g(n),
+			readOnly: l,
+			onCancel: () => _(n),
 			onSuccess: (e) => {
-				a?.(e), o || g(n);
+				a?.(e), o || _(n);
 			},
 			children: r
 		})

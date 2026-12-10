@@ -19,6 +19,8 @@ export type ResourceFormProps<T extends FieldValues> = {
   stayOnPage?: boolean;
   /** Permission strings for create vs edit. Omit to allow all (demos only). */
   permissions?: Pick<ResourcePermissions, "add" | "change">;
+  /** Read-only for these values (e.g. a posted document): no Save, Cancel reads Back. */
+  readOnly?: (values: T) => boolean;
 };
 
 /**
@@ -33,6 +35,7 @@ export function ResourceForm<T extends FieldValues & { id?: unknown }>({
   onSaved,
   stayOnPage,
   permissions,
+  readOnly,
 }: ResourceFormProps<T>) {
   const { labels, t } = useAdminLabels();
   const isRtl = useIsRtl();
@@ -80,6 +83,7 @@ export function ResourceForm<T extends FieldValues & { id?: unknown }>({
         defaultValues={defaultValues}
         canSave={canSave}
         cancelHref={listPath}
+        readOnly={readOnly}
         onCancel={() => navigate(listPath)}
         onSuccess={(saved) => {
           onSaved?.(saved);

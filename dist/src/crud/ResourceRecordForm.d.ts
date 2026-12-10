@@ -16,6 +16,11 @@ export type ResourceRecordFormProps<T extends FieldValues & {
     onSuccess?: (record: T) => void;
     /** overlay: dim form + spinner; replace: show spinner instead of form. */
     loadingMode?: "overlay" | "replace";
+    /**
+     * Read-only for these values (e.g. a posted document): Save is hidden and
+     * Cancel reads Back. Checked as the values change, so it follows a reset.
+     */
+    readOnly?: (values: T) => boolean;
 };
 /**
  * Shared create/edit form — load record, save, field providers, and actions.
@@ -23,5 +28,5 @@ export type ResourceRecordFormProps<T extends FieldValues & {
  */
 export declare function ResourceRecordForm<T extends FieldValues & {
     id?: unknown;
-}>({ resource, id, children, defaultValues, enabled, canSave, onCancel, cancelHref, onSuccess, loadingMode, }: ResourceRecordFormProps<T>): import("react/jsx-runtime").JSX.Element;
+}>({ resource, id, children, defaultValues, enabled, canSave, onCancel, cancelHref, onSuccess, loadingMode, readOnly, }: ResourceRecordFormProps<T>): import("react/jsx-runtime").JSX.Element;
 //# sourceMappingURL=ResourceRecordForm.d.ts.map
