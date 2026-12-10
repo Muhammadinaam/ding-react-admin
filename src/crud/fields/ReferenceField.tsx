@@ -93,7 +93,7 @@ function ReferenceFieldSelect({
   const active = dropdownOpen || Boolean(searchText);
   const selectValue = valueAsId(value, optionValue);
 
-  const { options, loading, selectedLoading, optionForValue, reload } =
+  const { options, loading, selectedLoading, optionForValue, upsertOption } =
     useChoices(
       choices,
       reference,
@@ -124,19 +124,18 @@ function ReferenceFieldSelect({
     [options],
   );
 
+  // The modal's save response is the full record: show its label right away.
+  const recordOption = (record: Record<string, unknown>): ChoiceOption => ({
+    label: resolveOptionLabel(record, optionLabel),
+    value: record[optionValue],
+    record,
+  });
+
   const applyRecord = (record: Record<string, unknown>) => {
-    const id = record[optionValue];
-    onChange(id);
-    onValueChange?.(
-      id,
-      {
-        label: resolveOptionLabel(record, optionLabel),
-        value: id,
-        record,
-      },
-      { name: fieldName },
-    );
-    void reload();
+    const option = recordOption(record);
+    upsertOption(option);
+    onChange(option.value);
+    onValueChange?.(option.value, option, { name: fieldName });
   };
 
   const select = (
@@ -181,7 +180,7 @@ function ReferenceFieldSelect({
         selectedId={selectValue}
         disabled={selectState.disabled}
         onCreated={applyRecord}
-        onUpdated={() => void reload()}
+        onUpdated={(record) => upsertOption(recordOption(record))}
       />
     </div>
   );

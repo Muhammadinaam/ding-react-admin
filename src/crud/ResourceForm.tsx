@@ -1,5 +1,5 @@
 import { ArrowLeftOutlined, ArrowRightOutlined } from "@ant-design/icons";
-import { Card, Space, Typography, theme } from "antd";
+import { Breadcrumb, Button, Card, Space, Tooltip } from "antd";
 import { type FieldValues } from "react-hook-form";
 import { useEffect, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -34,13 +34,12 @@ export function ResourceForm<T extends FieldValues & { id?: unknown }>({
   stayOnPage,
   permissions,
 }: ResourceFormProps<T>) {
-  const { labels } = useAdminLabels();
+  const { labels, t } = useAdminLabels();
   const isRtl = useIsRtl();
   const { id } = useParams();
   const isNew = id === "new" || !id;
   const can = usePermissions();
   const navigate = useNavigate();
-  const { token } = theme.useToken();
 
   useEffect(() => {
     if (!permissions) return;
@@ -58,12 +57,20 @@ export function ResourceForm<T extends FieldValues & { id?: unknown }>({
     <Card
       title={
         <Space>
-          <Link to={listPath} style={{ color: token.colorText }}>
-            {isRtl ? <ArrowRightOutlined /> : <ArrowLeftOutlined />} {labels.back}
-          </Link>
-          <Typography.Title level={5} style={{ margin: 0 }}>
-            {title}
-          </Typography.Title>
+          <Tooltip title={t("backTo", { title })}>
+            <Link to={listPath} aria-label={t("backTo", { title })}>
+              <Button
+                type="text"
+                icon={isRtl ? <ArrowRightOutlined /> : <ArrowLeftOutlined />}
+              />
+            </Link>
+          </Tooltip>
+          <Breadcrumb
+            items={[
+              { title: <Link to={listPath}>{title}</Link> },
+              { title: isNew ? labels.new : labels.edit },
+            ]}
+          />
         </Space>
       }
     >

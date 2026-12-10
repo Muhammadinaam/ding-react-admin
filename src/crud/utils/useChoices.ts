@@ -414,6 +414,11 @@ export function useChoices(
     [options],
   );
 
+  /** Add or replace one option, e.g. a record just created or edited in a modal. */
+  const upsertOption = useCallback((option: ChoiceOption) => {
+    setOptions((prev) => mergeOptions(prev, [option]));
+  }, []);
+
   return {
     options,
     loading,
@@ -422,5 +427,6 @@ export function useChoices(
     labelsForValues,
     optionForValue,
     reload: load,
+    upsertOption,
   };
 }

@@ -38,5 +38,6 @@ export declare function useChoices(loader: ChoicesLoader | undefined, reference:
     labelsForValues: (values: unknown[]) => string;
     optionForValue: (value: unknown) => ChoiceOption | undefined;
     reload: () => Promise<void>;
+    upsertOption: (option: ChoiceOption) => void;
 };
 //# sourceMappingURL=useChoices.d.ts.map

@@ -84,11 +84,9 @@ export function ReferenceInputActions({
           resource={reference}
           editId={editId}
           onClose={closeModal}
-          title={
-            editId === "new"
-              ? `New ${title ?? reference}`
-              : `Edit ${title ?? reference}`
-          }
+          title={t(editId === "new" ? "addRecord" : "editRecord", {
+            title: String(recordTitle),
+          })}
           permissions={referencePermissions}
           defaultValues={editId === "new" ? referenceDefaultValues : undefined}
           width={referenceModalWidth}

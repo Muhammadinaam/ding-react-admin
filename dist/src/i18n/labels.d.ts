@@ -51,6 +51,7 @@ export declare const defaultAdminLabels: {
     yes: string;
     no: string;
     back: string;
+    backTo: string;
     save: string;
     cancel: string;
     ok: string;

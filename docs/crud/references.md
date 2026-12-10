@@ -248,6 +248,8 @@ const { options, loading } = useChoices(
 );
 ```
 
+It also returns `upsertOption(option)`, which adds or replaces one option without a request. Use it when you already have the record, for example from a create or edit modal's save response. The reference fields do this after **+** and **edit**, so the select shows the new label straight away instead of the id.
+
 Helpers for custom selects live in `src/crud/utils/choiceSelectionUtils.ts` (`valueAsId`, `recordsToOptions`, …).
 
 [← CRUD overview](overview.md) · [← README](../../README.md)

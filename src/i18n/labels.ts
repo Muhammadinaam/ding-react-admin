@@ -58,6 +58,7 @@ export const defaultAdminLabels = {
 
   // Form
   back: "Back",
+  backTo: "Back to {title}",
   save: "Save",
   cancel: "Cancel",
   ok: "OK",

@@ -1,7 +1,7 @@
 import { Select } from "antd";
 import { useMemo, useState } from "react";
 import type { FieldSourceProps, FieldRules, ReferenceProps } from "../types";
-import { valuesAsIds } from "../utils/choiceSelectionUtils";
+import { resolveOptionLabel, valuesAsIds } from "../utils/choiceSelectionUtils";
 import { resolveLabelSourcePath } from "../utils/resolveLabelSourcePath";
 import { useFormPathValue } from "../utils/useFormPathValue";
 import { referenceSelectDropdownProps } from "../utils/referenceSelectDropdownProps";
@@ -73,7 +73,7 @@ function ReferenceManyFieldSelect({
   const active = dropdownOpen || Boolean(searchText);
   const selectValue = valuesAsIds(value, optionValue);
 
-  const { options, loading, selectedLoading, reload } = useChoices(
+  const { options, loading, selectedLoading, upsertOption } = useChoices(
     choices,
     reference,
     optionLabel,
@@ -140,14 +140,15 @@ function ReferenceManyFieldSelect({
         referenceModalWidth={referenceModalWidth}
         disabled={selectState.disabled}
         onCreated={(record) => {
+          // The modal's save response is the full record: show its label right away.
           const id = record[optionValue];
+          upsertOption({
+            label: resolveOptionLabel(record, optionLabel),
+            value: id,
+            record,
+          });
           const current = Array.isArray(selectValue) ? selectValue : [];
-          if (current.some((v) => v === id)) {
-            void reload();
-            return;
-          }
-          onChange([...current, id]);
-          void reload();
+          if (!current.some((v) => v === id)) onChange([...current, id]);
         }}
       />
     </div>

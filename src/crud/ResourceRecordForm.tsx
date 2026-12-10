@@ -90,6 +90,9 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
   });
 
   const busy = loading || saving;
+  // Edit forms: nothing to save until a field changes. Create forms stay enabled
+  // so Save can save defaults or show validation errors.
+  const unchanged = !isNew && !form.formState.isDirty;
 
   const handleFinish = () => {
     void form.handleSubmit(onSubmit, () => {
@@ -143,7 +146,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
                       type="primary"
                       htmlType="submit"
                       loading={saving}
-                      disabled={busy || !canSave}
+                      disabled={busy || !canSave || unchanged}
                     >
                       {labels.save}
                     </Button>

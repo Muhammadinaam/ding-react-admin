@@ -59,6 +59,7 @@ export declare function useAdminLabels(): {
         yes: string;
         no: string;
         back: string;
+        backTo: string;
         save: string;
         cancel: string;
         ok: string;
