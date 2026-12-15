@@ -1,6 +1,6 @@
 import { Children as e, createContext as t, createElement as n, forwardRef as r, isValidElement as i, useCallback as a, useContext as o, useEffect as s, useLayoutEffect as c, useMemo as l, useRef as u, useState as d } from "react";
 import { Link as f, Navigate as p, Outlet as m, RouterProvider as h, createBrowserRouter as g, useLocation as _, useNavigate as v, useParams as y, useSearchParams as b } from "react-router-dom";
-import { Alert as x, App as S, Avatar as C, Breadcrumb as w, Button as T, Card as E, Col as D, ConfigProvider as O, DatePicker as k, Drawer as A, Dropdown as j, Flex as M, Form as N, Grid as P, Image as F, Input as I, InputNumber as L, Layout as R, List as z, Menu as B, Modal as V, Pagination as ee, Popover as te, Row as ne, Segmented as re, Select as ie, Space as H, Spin as U, Steps as ae, Switch as oe, Table as se, Tabs as ce, TimePicker as le, Tooltip as W, Typography as G, theme as K } from "antd";
+import { Alert as x, App as S, Avatar as C, Breadcrumb as w, Button as T, Card as E, Col as D, ConfigProvider as O, DatePicker as k, Drawer as A, Dropdown as ee, Flex as j, Form as M, Grid as N, Image as P, Input as F, InputNumber as I, Layout as L, List as R, Menu as z, Modal as B, Pagination as te, Popover as ne, Row as re, Segmented as ie, Select as V, Space as H, Spin as U, Steps as ae, Switch as oe, Table as se, Tabs as ce, TimePicker as le, Tooltip as W, Typography as G, theme as K } from "antd";
 import { Fragment as q, jsx as J, jsxs as Y } from "react/jsx-runtime";
 import { AppstoreOutlined as ue, ArrowLeftOutlined as de, ArrowRightOutlined as fe, CaretDownOutlined as pe, CaretUpOutlined as me, ColumnHeightOutlined as he, DeleteOutlined as ge, DesktopOutlined as _e, EditOutlined as ve, LayoutOutlined as ye, LogoutOutlined as be, MenuOutlined as xe, MoonOutlined as Se, PaperClipOutlined as Ce, PlusOutlined as we, SearchOutlined as Te, SettingOutlined as X, SunOutlined as Ee, UploadOutlined as De, UserOutlined as Oe } from "@ant-design/icons";
 import { Controller as ke, FormProvider as Ae, useFieldArray as je, useForm as Me, useFormContext as Ne, useFormState as Pe, useWatch as Fe } from "react-hook-form";
@@ -191,7 +191,7 @@ function it() {
 //#region src/components/DensitySwitch.tsx
 function at() {
 	let { density: e, setDensity: t } = it(), { labels: n } = Z();
-	return /* @__PURE__ */ J(re, {
+	return /* @__PURE__ */ J(ie, {
 		size: "small",
 		value: e,
 		options: [{
@@ -210,7 +210,7 @@ function at() {
 //#region src/components/ThemeSwitch.tsx
 function ot() {
 	let { mode: e, setMode: t } = it(), { labels: n } = Z();
-	return /* @__PURE__ */ J(re, {
+	return /* @__PURE__ */ J(ie, {
 		size: "small",
 		value: e,
 		options: [
@@ -237,8 +237,8 @@ function ot() {
 //#region src/components/ThemeToolbar.tsx
 function st() {
 	let { token: e } = K.useToken(), { labels: t } = Z();
-	return /* @__PURE__ */ J(te, {
-		placement: P.useBreakpoint().lg ? "bottomRight" : "bottom",
+	return /* @__PURE__ */ J(ne, {
+		placement: N.useBreakpoint().lg ? "bottomRight" : "bottom",
 		trigger: "click",
 		content: /* @__PURE__ */ Y(H, {
 			orientation: "vertical",
@@ -269,7 +269,7 @@ function ct({ value: e, onChange: t, placeholder: n, variant: r = "on-dark" }) {
 		},
 		children: /* @__PURE__ */ J(O, {
 			theme: s ? { token: { colorTextPlaceholder: "rgba(255, 255, 255, 0.45)" } } : void 0,
-			children: /* @__PURE__ */ J(I, {
+			children: /* @__PURE__ */ J(F, {
 				allowClear: !0,
 				size: "small",
 				value: e,
@@ -502,7 +502,7 @@ function Pt(e) {
 	}
 }
 function Ft() {
-	return P.useBreakpoint().lg !== !0;
+	return N.useBreakpoint().lg !== !0;
 }
 function It(e) {
 	let t = /* @__PURE__ */ new Set();
@@ -553,7 +553,7 @@ function zt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, on
 }
 function Bt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, onOpenChange: i, onNavigate: a, wrapLabels: o, itemDivider: s }) {
 	let c = Xe();
-	return /* @__PURE__ */ J(B, {
+	return /* @__PURE__ */ J(z, {
 		className: Rt({
 			wrapLabels: o,
 			itemDivider: s
@@ -579,37 +579,37 @@ function Bt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, on
 	});
 }
 function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, headerExtras: i, userMenuItems: o, onUserMenuClick: c, loginPath: f = "/login", siderCollapsedStorageKey: p = Nt, navSearch: h = !0, navMenu: g, hideSider: y = !1 }) {
-	let b = v(), x = _(), { labels: S } = Z(), w = Xe(), E = t ?? S.brand, D = n ?? S.collapsedBrand, { resolved: O } = it(), k = O === "dark", { logout: M, userLabel: N } = mt(), P = yt(), [F, I] = d(() => Pt(p)), [L, z] = d(!1), B = Ft(), { token: V } = K.useToken(), ee = u(null), [te, ne] = d(""), re = h !== !1, ie = typeof h == "object" ? h.placeholder : void 0, H = g?.wrapLabels !== !1, U = g?.itemDivider ?? "inset", ae = r ?? E, oe = () => {
-		M(), b(f, { replace: !0 });
+	let b = v(), x = _(), { labels: S } = Z(), w = Xe(), E = t ?? S.brand, D = n ?? S.collapsedBrand, { resolved: O } = it(), k = O === "dark", { logout: j, userLabel: M } = mt(), N = yt(), [P, F] = d(() => Pt(p)), [I, R] = d(!1), z = Ft(), { token: B } = K.useToken(), te = u(null), [ne, re] = d(""), ie = h !== !1, V = typeof h == "object" ? h.placeholder : void 0, H = g?.wrapLabels !== !1, U = g?.itemDivider ?? "inset", ae = r ?? E, oe = () => {
+		j(), b(f, { replace: !0 });
 	}, se = a((e) => {
-		I(e);
+		F(e);
 		try {
 			localStorage.setItem(p, e ? "1" : "0");
 		} catch {}
 	}, [p]);
 	s(() => {
-		B || z(!1);
-	}, [B]), s(() => {
-		z(!1);
+		z || R(!1);
+	}, [z]), s(() => {
+		R(!1);
 	}, [x.pathname]), s(() => {
-		ee.current?.scrollTo({
+		te.current?.scrollTo({
 			top: 0,
 			left: 0
 		});
 	}, [x.pathname]), s(() => {
-		F && ne("");
-	}, [F]);
-	let ce = l(() => jt(e, P), [e, P]), le = te.trim(), W = le.length > 0, q = l(() => W ? Ct(ce, le) : ce, [
+		P && re("");
+	}, [P]);
+	let ce = l(() => jt(e, N), [e, N]), le = ne.trim(), W = le.length > 0, q = l(() => W ? Ct(ce, le) : ce, [
 		ce,
 		le,
 		W
 	]), ue = l(() => It(q), [q]), de = l(() => kt(q, {
-		showLabelTooltip: !F && !H,
-		wrapLabels: H && !F,
-		collapsed: F
+		showLabelTooltip: !P && !H,
+		wrapLabels: H && !P,
+		collapsed: P
 	}), [
 		q,
-		F,
+		P,
 		H
 	]), fe = l(() => Dt(q), [q]), pe = l(() => Lt(ce, x.pathname), [ce, x.pathname]), [me, he] = d(() => Lt(ce, x.pathname));
 	s(() => {
@@ -618,7 +618,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 	let ge = a((e) => {
 		he(e);
 	}, []), _e = W ? fe : me, ve = a((e) => {
-		ne(e);
+		re(e);
 	}, []), ye = l(() => [{
 		key: "logout",
 		icon: /* @__PURE__ */ J(be, {}),
@@ -630,27 +630,27 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 			return;
 		}
 		e.key === "logout" && oe();
-	}, we = k ? V.colorBgContainer : Mt, Te = k ? "default" : "on-dark", X = k ? "app" : "on-dark", Ee = [x.pathname], De = (e) => {
-		ue.has(e) && (b(e), B && z(!1));
+	}, we = k ? B.colorBgContainer : Mt, Te = k ? "default" : "on-dark", X = k ? "app" : "on-dark", Ee = [x.pathname], De = (e) => {
+		ue.has(e) && (b(e), z && R(!1));
 	};
-	return /* @__PURE__ */ Y(R, {
+	return /* @__PURE__ */ Y(L, {
 		style: {
 			height: "100vh",
 			width: "100%",
 			overflow: "hidden",
-			background: V.colorBgLayout
+			background: B.colorBgLayout
 		},
 		children: [
-			!y && !B && /* @__PURE__ */ J(R.Sider, {
+			!y && !z && /* @__PURE__ */ J(L.Sider, {
 				collapsible: !0,
-				collapsed: F,
+				collapsed: P,
 				onCollapse: se,
 				collapsedWidth: 64,
 				style: {
 					background: we,
 					height: "100vh",
 					overflow: "hidden",
-					borderInlineEnd: k ? `1px solid ${V.colorSplit}` : void 0
+					borderInlineEnd: k ? `1px solid ${B.colorSplit}` : void 0
 				},
 				children: /* @__PURE__ */ Y("div", {
 					style: {
@@ -670,20 +670,20 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 						},
 						children: /* @__PURE__ */ J(G.Text, {
 							strong: !0,
-							style: { color: V.colorTextLightSolid },
-							children: F ? D : E
+							style: { color: B.colorTextLightSolid },
+							children: P ? D : E
 						})
 					}), /* @__PURE__ */ J(zt, {
 						menuItems: de,
 						selectedKeys: Ee,
-						inlineCollapsed: F,
+						inlineCollapsed: P,
 						openKeys: _e,
 						onOpenChange: ge,
 						onNavigate: De,
-						navQuery: te,
+						navQuery: ne,
 						onNavQueryChange: ve,
-						showNavSearch: re,
-						navSearchPlaceholder: ie,
+						showNavSearch: ie,
+						navSearchPlaceholder: V,
 						scrollVariant: Te,
 						searchVariant: X,
 						wrapLabels: H,
@@ -691,20 +691,20 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 					})]
 				})
 			}),
-			!y && B && /* @__PURE__ */ J(A, {
+			!y && z && /* @__PURE__ */ J(A, {
 				title: /* @__PURE__ */ J(G.Text, {
 					strong: !0,
-					style: { color: V.colorTextLightSolid },
+					style: { color: B.colorTextLightSolid },
 					children: ae
 				}),
 				placement: w ? "right" : "left",
 				size: 280,
-				onClose: () => z(!1),
-				open: L,
+				onClose: () => R(!1),
+				open: I,
 				styles: {
 					header: {
 						background: we,
-						borderBottom: `1px solid ${V.colorSplit}`
+						borderBottom: `1px solid ${B.colorSplit}`
 					},
 					body: {
 						padding: 0,
@@ -726,10 +726,10 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 						openKeys: _e,
 						onOpenChange: ge,
 						onNavigate: De,
-						navQuery: te,
+						navQuery: ne,
 						onNavQueryChange: ve,
-						showNavSearch: re,
-						navSearchPlaceholder: ie,
+						showNavSearch: ie,
+						navSearchPlaceholder: V,
 						scrollVariant: Te,
 						searchVariant: X,
 						wrapLabels: H,
@@ -737,7 +737,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 					})
 				})
 			}),
-			/* @__PURE__ */ Y(R, {
+			/* @__PURE__ */ Y(L, {
 				style: {
 					minWidth: 0,
 					flex: 1,
@@ -746,21 +746,21 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 					display: "flex",
 					flexDirection: "column"
 				},
-				children: [/* @__PURE__ */ Y(R.Header, {
+				children: [/* @__PURE__ */ Y(L.Header, {
 					style: {
-						background: V.colorBgContainer,
-						paddingInline: V.paddingLG,
+						background: B.colorBgContainer,
+						paddingInline: B.paddingLG,
 						display: "flex",
 						alignItems: "center",
-						gap: V.marginSM,
+						gap: B.marginSM,
 						lineHeight: "normal",
 						flexShrink: 0
 					},
 					children: [
-						!y && B && /* @__PURE__ */ J(T, {
+						!y && z && /* @__PURE__ */ J(T, {
 							type: "text",
 							icon: /* @__PURE__ */ J(xe, {}),
-							onClick: () => z(!0),
+							onClick: () => R(!0),
 							"aria-label": S.openNavigation
 						}),
 						/* @__PURE__ */ J("div", { style: {
@@ -769,7 +769,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 						} }),
 						i,
 						/* @__PURE__ */ J(st, {}),
-						/* @__PURE__ */ J(j, {
+						/* @__PURE__ */ J(ee, {
 							menu: {
 								items: Se,
 								onClick: Ce
@@ -780,24 +780,24 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 								style: {
 									display: "inline-flex",
 									alignItems: "center",
-									gap: V.marginXS,
-									maxWidth: B ? 44 : void 0,
-									paddingInline: B ? V.paddingXS : void 0
+									gap: B.marginXS,
+									maxWidth: z ? 44 : void 0,
+									paddingInline: z ? B.paddingXS : void 0
 								},
 								"aria-label": S.accountMenu,
 								children: [/* @__PURE__ */ J(C, {
 									size: "small",
 									icon: /* @__PURE__ */ J(Oe, {})
-								}), !B && /* @__PURE__ */ J(G.Text, {
+								}), !z && /* @__PURE__ */ J(G.Text, {
 									type: "secondary",
 									ellipsis: !0,
 									style: { maxWidth: 160 },
-									children: N
+									children: M
 								})]
 							})
 						})
 					]
-				}), /* @__PURE__ */ J(R.Content, {
+				}), /* @__PURE__ */ J(L.Content, {
 					style: {
 						minWidth: 0,
 						flex: 1,
@@ -806,9 +806,9 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 						flexDirection: "column"
 					},
 					children: /* @__PURE__ */ J(lt, {
-						ref: ee,
+						ref: te,
 						style: {
-							margin: B ? V.marginSM : V.marginLG,
+							margin: z ? B.marginSM : B.marginLG,
 							flex: 1,
 							minHeight: 0,
 							overflow: "auto"
@@ -1321,7 +1321,7 @@ function Un({ prompt: e, linkText: t, to: n }) {
 //#region src/layouts/AuthPageLayout.tsx
 function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 	let { token: i } = K.useToken();
-	return /* @__PURE__ */ Y(M, {
+	return /* @__PURE__ */ Y(j, {
 		vertical: !0,
 		align: "stretch",
 		style: {
@@ -1332,7 +1332,7 @@ function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 			background: i.colorBgLayout
 		},
 		children: [
-			r ? /* @__PURE__ */ J(M, {
+			r ? /* @__PURE__ */ J(j, {
 				justify: "flex-end",
 				style: {
 					flexShrink: 0,
@@ -1357,7 +1357,7 @@ function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 					width: "100%",
 					background: i.colorBgLayout
 				},
-				children: /* @__PURE__ */ Y(M, {
+				children: /* @__PURE__ */ Y(j, {
 					vertical: !0,
 					align: "center",
 					justify: "flex-start",
@@ -1401,7 +1401,7 @@ function Gn({ title: e, description: t, logo: n, brand: r, extraFields: i, showT
 				type: "secondary",
 				style: { marginTop: 0 },
 				children: f
-			}) : null, /* @__PURE__ */ Y(N, {
+			}) : null, /* @__PURE__ */ Y(M, {
 				layout: "vertical",
 				onFinish: async (e) => {
 					await l({
@@ -1411,26 +1411,26 @@ function Gn({ title: e, description: t, logo: n, brand: r, extraFields: i, showT
 					}), p(o, { replace: !0 });
 				},
 				children: [
-					/* @__PURE__ */ J(N.Item, {
+					/* @__PURE__ */ J(M.Item, {
 						name: "username",
 						label: u.username,
 						rules: [{
 							required: !0,
 							message: u.required
 						}],
-						children: /* @__PURE__ */ J(I, { autoComplete: "username" })
+						children: /* @__PURE__ */ J(F, { autoComplete: "username" })
 					}),
-					/* @__PURE__ */ J(N.Item, {
+					/* @__PURE__ */ J(M.Item, {
 						name: "password",
 						label: u.password,
 						rules: [{
 							required: !0,
 							message: u.required
 						}],
-						children: /* @__PURE__ */ J(I.Password, { autoComplete: "current-password" })
+						children: /* @__PURE__ */ J(F.Password, { autoComplete: "current-password" })
 					}),
 					i,
-					/* @__PURE__ */ J(N.Item, {
+					/* @__PURE__ */ J(M.Item, {
 						style: { marginBottom: 0 },
 						children: /* @__PURE__ */ J(T, {
 							type: "primary",
@@ -1495,7 +1495,7 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 				padding: u.paddingXL
 			},
 			children: /* @__PURE__ */ J(U, { size: "large" })
-		}) : b ? /* @__PURE__ */ J(z, {
+		}) : b ? /* @__PURE__ */ J(R, {
 			bordered: !0,
 			dataSource: y,
 			locale: { emptyText: m.noMenusMatch },
@@ -1505,10 +1505,10 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 			},
 			renderItem: (e) => {
 				let t = e.Icon;
-				return /* @__PURE__ */ J(z.Item, {
+				return /* @__PURE__ */ J(R.Item, {
 					style: { cursor: "pointer" },
 					onClick: () => g(e),
-					children: /* @__PURE__ */ J(z.Item.Meta, {
+					children: /* @__PURE__ */ J(R.Item.Meta, {
 						avatar: t ? /* @__PURE__ */ J("span", {
 							style: {
 								fontSize: 20,
@@ -1521,7 +1521,7 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 					})
 				});
 			}
-		}) : /* @__PURE__ */ J(ne, {
+		}) : /* @__PURE__ */ J(re, {
 			gutter: [16, 16],
 			justify: "center",
 			children: e.map((e) => {
@@ -1682,7 +1682,7 @@ function ar({ value: e, onChange: t, placeholder: n, debounceMs: r }) {
 		r,
 		t,
 		e
-	]), /* @__PURE__ */ J(I, {
+	]), /* @__PURE__ */ J(F, {
 		allowClear: !0,
 		placeholder: n,
 		value: i,
@@ -1715,32 +1715,34 @@ function or({ source: e, label: t, placeholder: n, debounceMs: r }) {
 //#endregion
 //#region src/crud/context/FilterContext.tsx
 var sr = t(null);
-function cr({ children: e, values: t, setFilterValue: n, clearFilters: r, textFilterDebounceMs: i = 300 }) {
-	let [o, s] = d([]), c = a((e) => (s((t) => {
+function cr({ children: e, values: t, setFilterValue: n, setFilterValues: r, clearFilters: i, textFilterDebounceMs: o = 300 }) {
+	let [s, c] = d([]), u = a((e) => (c((t) => {
 		let n = t.findIndex((t) => t.key === e.key);
 		if (n < 0) return [...t, e];
 		if (t[n] === e) return t;
 		let r = [...t];
 		return r[n] = e, r;
 	}), () => {
-		s((t) => t.filter((t) => t.key !== e.key));
-	}), []), u = l(() => ({
-		filters: o,
+		c((t) => t.filter((t) => t.key !== e.key));
+	}), []), f = l(() => ({
+		filters: s,
 		values: t,
 		setFilterValue: n,
-		clearFilters: r,
-		registerFilter: c,
-		textFilterDebounceMs: i
+		setFilterValues: r,
+		clearFilters: i,
+		registerFilter: u,
+		textFilterDebounceMs: o
 	}), [
-		o,
+		s,
 		t,
 		n,
 		r,
-		c,
-		i
+		i,
+		u,
+		o
 	]);
 	return /* @__PURE__ */ J(sr.Provider, {
-		value: u,
+		value: f,
 		children: e
 	});
 }
@@ -2174,7 +2176,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 		message: y,
 		defaultValues: i,
 		enabled: a
-	}), { onSubmit: A, saving: j } = Xr({
+	}), { onSubmit: A, saving: ee } = Xr({
 		dp: v,
 		resource: e,
 		id: _,
@@ -2186,18 +2188,18 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 		inlineRegistryRef: C,
 		setGlobalErrors: E,
 		onSuccess: l
-	}), M = Fe({
+	}), j = Fe({
 		control: D.control,
 		disabled: !m
-	}), P = !g && !!m?.(M ?? D.getValues()), F = O || j, I = !g && !D.formState.isDirty, L = () => {
+	}), N = !g && !!m?.(j ?? D.getValues()), P = O || ee, F = !g && !D.formState.isDirty, I = () => {
 		D.handleSubmit(A, () => {
 			Dr(y, h.fixErrorsBelow);
 		})();
-	}, R = /* @__PURE__ */ J(T, {
-		disabled: F,
+	}, L = /* @__PURE__ */ J(T, {
+		disabled: P,
 		onClick: c ? void 0 : s,
-		children: P ? h.back : h.cancel
-	}), z = /* @__PURE__ */ J(fr, {
+		children: N ? h.back : h.cancel
+	}), R = /* @__PURE__ */ J(fr, {
 		resource: e,
 		isNew: g,
 		children: /* @__PURE__ */ J(vr, {
@@ -2206,7 +2208,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 				registryRef: C,
 				children: /* @__PURE__ */ Y("div", {
 					style: { position: "relative" },
-					children: [F && p === "overlay" ? /* @__PURE__ */ J("div", {
+					children: [P && p === "overlay" ? /* @__PURE__ */ J("div", {
 						style: {
 							position: "absolute",
 							inset: 0,
@@ -2219,31 +2221,31 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 					}) : null, /* @__PURE__ */ n(Ae, {
 						...D,
 						key: k
-					}, /* @__PURE__ */ Y(N, {
+					}, /* @__PURE__ */ Y(M, {
 						layout: "vertical",
-						onFinish: L,
+						onFinish: I,
 						style: p === "overlay" ? {
-							opacity: F ? .4 : 1,
-							pointerEvents: F ? "none" : void 0
+							opacity: P ? .4 : 1,
+							pointerEvents: P ? "none" : void 0
 						} : void 0,
 						children: [
 							/* @__PURE__ */ J(Er, { errors: w }),
 							r,
-							/* @__PURE__ */ J(N.Item, {
+							/* @__PURE__ */ J(M.Item, {
 								style: {
 									marginTop: 16,
 									marginBottom: 0
 								},
-								children: /* @__PURE__ */ Y(H, { children: [P ? null : /* @__PURE__ */ J(T, {
+								children: /* @__PURE__ */ Y(H, { children: [N ? null : /* @__PURE__ */ J(T, {
 									type: "primary",
 									htmlType: "submit",
-									loading: j,
-									disabled: F || !o || I,
+									loading: ee,
+									disabled: P || !o || F,
 									children: h.save
 								}), c ? /* @__PURE__ */ J(f, {
 									to: c,
-									children: R
-								}) : R] })
+									children: L
+								}) : L] })
 							})
 						]
 					}))]
@@ -2251,13 +2253,13 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 			})
 		})
 	});
-	return O && !j && p === "replace" ? /* @__PURE__ */ J(U, {}) : z;
+	return O && !ee && p === "replace" ? /* @__PURE__ */ J(U, {}) : R;
 }
 //#endregion
 //#region src/crud/ResourceFormModal.tsx
 function Qr({ resource: e, editId: t, onClose: n, children: r, title: i, permissions: a, defaultValues: o, width: s = 560, onSuccess: c }) {
 	let l = t === "new", u = t != null, d = yt(), f = i ?? (l ? `New ${e}` : `Edit ${e}`), p = a ? At(d, a, l ? "add" : "change") : !0;
-	return /* @__PURE__ */ J(V, {
+	return /* @__PURE__ */ J(B, {
 		open: u,
 		title: f,
 		onCancel: n,
@@ -2335,7 +2337,7 @@ function $r({ selectedCount: e, total: t, allPageSelected: n, allMatchingSelecte
 				type: "success",
 				children: m("allSelected", { total: t })
 			})] }) : null,
-			/* @__PURE__ */ J(ie, {
+			/* @__PURE__ */ J(V, {
 				placeholder: p.actionPlaceholder,
 				style: { minWidth: 200 },
 				options: _,
@@ -2394,7 +2396,16 @@ function ai(e) {
 			let n = new URLSearchParams(t);
 			return e(n), n;
 		}, { replace: !0 });
-	}, [n]);
+	}, [n]), o = a((e) => {
+		i((t) => {
+			for (let [n, r] of Object.entries(e)) {
+				t.delete(n);
+				let e = ii(r);
+				e != null && t.set(n, e);
+			}
+			t.delete("page");
+		});
+	}, [i]);
 	return [r, l(() => ({
 		setPage: (e) => {
 			i((t) => {
@@ -2427,13 +2438,8 @@ function ai(e) {
 				a && t.set("sort", a);
 			});
 		},
-		setFilter: (e, t) => {
-			i((n) => {
-				n.delete(e);
-				let r = ii(t);
-				r != null && n.set(e, r), n.delete("page");
-			});
-		},
+		setFilter: (e, t) => o({ [e]: t }),
+		patchFilters: o,
 		setFilters: (e) => {
 			i((t) => {
 				for (let e of [...t.keys()]) ei.has(e) || t.delete(e);
@@ -2459,7 +2465,7 @@ function ai(e) {
 				e.delete("create"), e.delete("edit");
 			});
 		}
-	}), [i])];
+	}), [i, o])];
 }
 //#endregion
 //#region src/crud/utils/listFilterStorage.ts
@@ -2526,8 +2532,8 @@ function hi(e, t) {
 	}, ...r];
 }
 function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "page", formChildren: o, actions: s, rowActions: p, headerExtra: m, bulkActions: h, bulkDelete: g = !0, bulkActionsEnabled: _ = !0, permissions: v, queryState: y, queryActions: b }) {
-	let x = nn(), C = yt(), { message: w, modal: D } = S.useApp(), { labels: O, t: k } = Z(), { token: A } = K.useToken(), { columns: j, sortOrders: M, sortPriorities: N } = er(), P = u(null), [F, I] = d(), [L, R] = d(!1), [z, B] = d([]), [V, te] = d(0), [ne, re] = d(() => /* @__PURE__ */ new Set()), [ie, U] = d(!1), ae = r ?? `${n}/new`, oe = At(C, v, "add"), ce = At(C, v, "change"), le = At(C, v, "delete"), W = ce && (i === "page" || i === "both") && s?.edit !== !1, ue = ce && (i === "modal" || i === "both") && s?.quickEdit !== !1, de = le && s?.delete !== !1, fe = W || ue || de || p, he = a(() => {
-		re(/* @__PURE__ */ new Set());
+	let x = nn(), C = yt(), { message: w, modal: D } = S.useApp(), { labels: O, t: k } = Z(), { token: A } = K.useToken(), { columns: ee, sortOrders: j, sortPriorities: M } = er(), N = u(null), [P, F] = d(), [I, L] = d(!1), [R, z] = d([]), [B, ne] = d(0), [re, ie] = d(() => /* @__PURE__ */ new Set()), [V, U] = d(!1), ae = r ?? `${n}/new`, oe = At(C, v, "add"), ce = At(C, v, "change"), le = At(C, v, "delete"), W = ce && (i === "page" || i === "both") && s?.edit !== !1, ue = ce && (i === "modal" || i === "both") && s?.quickEdit !== !1, de = le && s?.delete !== !1, fe = W || ue || de || p, he = a(() => {
+		ie(/* @__PURE__ */ new Set());
 	}, []), ge = l(() => {
 		if (!_) return [];
 		let t = [];
@@ -2549,16 +2555,16 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		w,
 		O,
 		k
-	]), _e = ge.length > 0, ve = ne.size;
+	]), _e = ge.length > 0, ve = re.size;
 	c(() => {
-		let e = P.current;
+		let e = N.current;
 		if (!e) return;
 		let t = e.closest(".ding-admin-scroll");
 		t?.classList.add("ding-admin-resource-list-scroll");
 		let n = () => {
 			if (e.clientHeight <= 0) return;
 			let t = e.querySelector(".ding-admin-resource-list-pagination"), n = e.querySelector(".ant-table-header"), r = t?.offsetHeight ?? 0, i = t ? parseFloat(getComputedStyle(t).marginTop) + parseFloat(getComputedStyle(t).marginBottom) : 0, a = n?.offsetHeight ?? 0, o = e.querySelector(".ant-table-body"), s = o && o.scrollWidth > o.clientWidth ? o.offsetHeight - o.clientHeight : 0, c = Math.max(120, Math.floor(e.clientHeight - a - r - i - s - 8));
-			I((e) => e === c ? e : c);
+			F((e) => e === c ? e : c);
 		};
 		n();
 		let r = new ResizeObserver(() => n());
@@ -2568,29 +2574,29 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 	}, [
 		_e,
 		ve,
-		V,
-		L
+		B,
+		I
 	]);
-	let ye = z.length > 0 && z.every((e) => ne.has(e.id)), be = V > 0 && ve >= V, xe = l(() => z.filter((e) => ne.has(e.id)).map((e) => e.id), [z, ne]), Se = a((e) => {
-		re((t) => {
-			let n = new Set(t), r = z.map((e) => e.id);
+	let ye = R.length > 0 && R.every((e) => re.has(e.id)), be = B > 0 && ve >= B, xe = l(() => R.filter((e) => re.has(e.id)).map((e) => e.id), [R, re]), Se = a((e) => {
+		ie((t) => {
+			let n = new Set(t), r = R.map((e) => e.id);
 			for (let t of r) e.includes(t) || n.delete(t);
 			for (let t of e) n.add(t);
 			return n;
 		});
-	}, [z]), Ce = a(async () => {
-		if (!(V <= 0)) {
+	}, [R]), Ce = a(async () => {
+		if (!(B <= 0)) {
 			U(!0);
 			try {
 				let t = y.sort.length === 0 ? void 0 : y.sort.length === 1 ? y.sort[0] : y.sort, n = await x.getList(e, {
 					pagination: {
 						page: 1,
-						perPage: V
+						perPage: B
 					},
 					sort: t,
 					filter: y.filter
 				});
-				re(new Set(n.data.map((e) => e.id)));
+				ie(new Set(n.data.map((e) => e.id)));
 			} catch (e) {
 				w.error(e instanceof Error ? e.message : O.loadFailed);
 			} finally {
@@ -2600,7 +2606,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 	}, [
 		x,
 		e,
-		V,
+		B,
 		y.sort,
 		y.filter,
 		w,
@@ -2637,18 +2643,18 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			filter: y.filter
 		};
 	}, [y]), X = a(async (t) => {
-		R(!0);
+		L(!0);
 		try {
 			let n = await x.getList(e, {
 				...Te,
 				signal: t
 			});
 			if (t?.aborted) return;
-			B(n.data), te(n.total);
+			z(n.data), ne(n.total);
 		} catch (e) {
 			sn(e) || w.error(e instanceof Error ? e.message : O.loadFailed);
 		} finally {
-			t?.aborted || R(!1);
+			t?.aborted || L(!1);
 		}
 	}, [
 		x,
@@ -2708,10 +2714,10 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		D,
 		O
 	]), ke = l(() => {
-		let e = j.map((e) => {
+		let e = ee.map((e) => {
 			let t = e.buildColumn();
 			if (e.sortable) {
-				let n = M.get(e.source), r = N.get(e.source), i = n === "ASC" ? "ascend" : n === "DESC" ? "descend" : void 0, a = i == null ? void 0 : /* @__PURE__ */ Y("span", {
+				let n = j.get(e.source), r = M.get(e.source), i = n === "ASC" ? "ascend" : n === "DESC" ? "descend" : void 0, a = i == null ? void 0 : /* @__PURE__ */ Y("span", {
 					style: {
 						display: "inline-flex",
 						alignItems: "center",
@@ -2786,7 +2792,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			openEditModal: b.openEditModal
 		});
 	}, [
-		j,
+		ee,
 		fe,
 		W,
 		ue,
@@ -2794,8 +2800,8 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		i,
 		n,
 		Oe,
+		j,
 		M,
-		N,
 		b,
 		p,
 		X,
@@ -2833,17 +2839,17 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		}) : null] }) : null,
 		children: [_e ? /* @__PURE__ */ J($r, {
 			selectedCount: ve,
-			total: V,
+			total: B,
 			allPageSelected: ye,
 			allMatchingSelected: be,
 			onSelectAllMatching: () => void Ce(),
 			onClearSelection: he,
 			actions: ge,
 			onExecute: De,
-			selectedIds: [...ne],
-			running: ie || L
+			selectedIds: [...re],
+			running: V || I
 		}) : null, /* @__PURE__ */ Y("div", {
-			ref: P,
+			ref: N,
 			className: "ding-admin-resource-list-table",
 			style: {
 				"--ding-scroll-thumb": A.colorTextQuaternary,
@@ -2851,12 +2857,12 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			},
 			children: [/* @__PURE__ */ J(se, {
 				rowKey: "id",
-				loading: L,
+				loading: I,
 				columns: ke,
-				dataSource: z,
+				dataSource: R,
 				scroll: {
 					x: "max-content",
-					...F ? { y: F } : {}
+					...P ? { y: P } : {}
 				},
 				rowSelection: _e ? {
 					selectedRowKeys: xe,
@@ -2869,10 +2875,10 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 				}
 			}), /* @__PURE__ */ J("div", {
 				className: "ding-admin-resource-list-pagination",
-				children: /* @__PURE__ */ J(ee, {
+				children: /* @__PURE__ */ J(te, {
 					current: y.page,
 					pageSize: y.perPage,
-					total: V,
+					total: B,
 					showSizeChanger: !0,
 					onChange: Ae
 				})
@@ -2897,16 +2903,17 @@ function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 		x.filter,
 		i,
 		u
-	]), T = a((e, t) => {
-		if (!u) return;
-		let n = { ...w };
-		t == null || t === "" || Array.isArray(t) && t.length === 0 ? delete n[e] : n[e] = t, li(C, di(n)), S.setFilter(e, t);
+	]), T = a((e) => {
+		u && (li(C, di({
+			...w,
+			...e
+		})), S.patchFilters(e));
 	}, [
 		u,
 		S,
 		w,
 		C
-	]), E = a(() => {
+	]), E = a((e, t) => T({ [e]: t }), [T]), D = a(() => {
 		u && (li(C, {}), S.setFilters({}));
 	}, [
 		u,
@@ -2922,16 +2929,17 @@ function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 		let e = ci(C);
 		e && Object.keys(di(e)).length > 0 && S.setFilters(di(e));
 	}, [u, C]);
-	let D = l(() => ({
+	let O = l(() => ({
 		filterValues: w,
-		setFilterValue: T
-	}), [w, T]);
+		setFilterValue: E
+	}), [w, E]);
 	return /* @__PURE__ */ J(fi.Provider, {
-		value: D,
+		value: O,
 		children: /* @__PURE__ */ J(cr, {
 			values: w,
-			setFilterValue: T,
-			clearFilters: E,
+			setFilterValue: E,
+			setFilterValues: T,
+			clearFilters: D,
 			textFilterDebounceMs: o,
 			children: /* @__PURE__ */ J($n, {
 				toggleSort: S.toggleSort,
@@ -3341,7 +3349,7 @@ function $({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, 
 			required: r ? h("fieldRequired", { field: String(m) }) : !1,
 			...i
 		},
-		render: ({ field: e, fieldState: t }) => /* @__PURE__ */ J(N.Item, {
+		render: ({ field: e, fieldState: t }) => /* @__PURE__ */ J(M.Item, {
 			label: p,
 			validateStatus: t.error ? "error" : void 0,
 			help: t.error?.message,
@@ -3368,7 +3376,7 @@ function Bi({ source: e, name: t, label: n, required: r, rules: i, placeholder: 
 		rules: i,
 		hideLabel: s,
 		hidden: c,
-		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(I, {
+		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(F, {
 			value: e,
 			onChange: (e) => t(e.target.value),
 			onBlur: n,
@@ -3389,7 +3397,7 @@ function Vi({ source: e, name: t, label: n, required: r, rules: i, placeholder: 
 		rules: i,
 		hideLabel: s,
 		hidden: c,
-		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(I.TextArea, {
+		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(F.TextArea, {
 			value: e,
 			onChange: (e) => t(e.target.value),
 			onBlur: n,
@@ -3414,7 +3422,7 @@ function Hi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: 
 		rules: i,
 		hideLabel: l,
 		hidden: u,
-		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(L, {
+		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(I, {
 			value: e,
 			onChange: (e) => t(e),
 			onBlur: n,
@@ -3687,7 +3695,7 @@ function ea({ source: e, name: t, label: n, required: r, rules: i, choices: a, m
 		rules: i,
 		hideLabel: s,
 		hidden: c,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(ie, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(V, {
 			value: e,
 			onChange: (e) => t(e ?? null),
 			options: a,
@@ -3709,7 +3717,7 @@ function ta({ source: e, name: t, label: n, required: r, rules: i, autoComplete:
 		rules: i,
 		hideLabel: o,
 		hidden: s,
-		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(I.Password, {
+		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(F.Password, {
 			value: e,
 			onChange: (e) => t(e.target.value),
 			onBlur: n,
@@ -3919,37 +3927,37 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 		h,
 		n,
 		r
-	]), T = u(/* @__PURE__ */ new Map()), E = l(() => (T.current = fa(C, g, T.current), pa(C, T.current)), [C, g]), D = l(() => ua(w, E), [w, E]), O = !!(x && (!f || p || Array.isArray(x))), [k, A] = d(() => D.length ? D : !S || c || f || !y ? [] : Ca.get(S) ?? []), [j, M] = d(() => O ? !y || !S || c ? !!x : !Ca.has(S) : !1), [N, P] = d(() => !!(_ && t && da(C, D).length)), F = u(k);
-	F.current = k;
-	let I = u(C);
-	I.current = C;
-	let L = u(0);
+	]), T = u(/* @__PURE__ */ new Map()), E = l(() => (T.current = fa(C, g, T.current), pa(C, T.current)), [C, g]), D = l(() => ua(w, E), [w, E]), O = !!(x && (!f || p || Array.isArray(x))), [k, A] = d(() => D.length ? D : !S || c || f || !y ? [] : Ca.get(S) ?? []), [ee, j] = d(() => O ? !y || !S || c ? !!x : !Ca.has(S) : !1), [M, N] = d(() => !!(_ && t && da(C, D).length)), P = u(k);
+	P.current = k;
+	let F = u(C);
+	F.current = C;
+	let I = u(0);
 	s(() => {
 		D.length && A((e) => ua(e, D));
 	}, [D]);
-	let R = a(async () => {
-		let e = ++L.current, t = () => e === L.current;
+	let L = a(async () => {
+		let e = ++I.current, t = () => e === I.current;
 		if (!x || !O) {
-			!x && t() && A(D), t() && M(!1);
+			!x && t() && A(D), t() && j(!1);
 			return;
 		}
 		if (y) {
 			let e = Ta(x, c), t = Ca.get(e);
 			if (t && !c) {
-				A((e) => ua(ma(e, I.current, D), t)), M(!1);
+				A((e) => ua(ma(e, F.current, D), t)), j(!1);
 				return;
 			}
 		}
-		M(!0), f && A((e) => ma(e, I.current, D));
+		j(!0), f && A((e) => ma(e, F.current, D));
 		try {
 			let e = await Da(x, b, n, r, c, y);
 			if (!t()) return;
-			A((t) => ua(ma(t, I.current, D), e));
+			A((t) => ua(ma(t, F.current, D), e));
 		} catch {
 			if (!t()) return;
-			!C.length && !D.length ? A([]) : f && A((e) => ma(e, I.current, D));
+			!C.length && !D.length ? A([]) : f && A((e) => ma(e, F.current, D));
 		} finally {
-			t() && M(!1);
+			t() && j(!1);
 		}
 	}, [
 		x,
@@ -3964,9 +3972,9 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 		D
 	]);
 	s(() => {
-		R();
-	}, [R]), s(() => {
-		f && !p && !i && (A((e) => ma(e, C, D)), M(!1));
+		L();
+	}, [L]), s(() => {
+		f && !p && !i && (A((e) => ma(e, C, D)), j(!1));
 	}, [
 		f,
 		p,
@@ -3975,16 +3983,16 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 		C
 	]), s(() => {
 		if (!_ || !t || !C.length) {
-			P(!1);
+			N(!1);
 			return;
 		}
-		let e = da(C, ua(D, F.current));
+		let e = da(C, ua(D, P.current));
 		if (!e.length) {
-			P(!1);
+			N(!1);
 			return;
 		}
 		let i = !1;
-		return P(!0), (async () => {
+		return N(!0), (async () => {
 			let a = [];
 			for (let i of e) try {
 				let e = (await b.getOne(t, i)).data;
@@ -4002,7 +4010,7 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 			i || (a.length && A((e) => {
 				let t = a.filter((t) => !e.some((e) => e.value === t.value));
 				return t.length ? ua(e, t) : e;
-			}), P(!1));
+			}), N(!1));
 		})(), () => {
 			i = !0;
 		};
@@ -4015,15 +4023,15 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 		C,
 		D
 	]);
-	let z = a((e) => k.find((t) => t.value === e)?.label ?? String(e ?? "—"), [k]);
+	let R = a((e) => k.find((t) => t.value === e)?.label ?? String(e ?? "—"), [k]);
 	return {
 		options: k,
-		loading: j,
-		selectedLoading: N,
-		labelForValue: z,
-		labelsForValues: a((e) => e?.length ? e.map((e) => z(e)).join(", ") : "—", [z]),
+		loading: ee,
+		selectedLoading: M,
+		labelForValue: R,
+		labelsForValues: a((e) => e?.length ? e.map((e) => R(e)).join(", ") : "—", [R]),
 		optionForValue: a((e) => k.find((t) => t.value === e), [k]),
-		reload: R,
+		reload: L,
 		upsertOption: a((e) => {
 			A((t) => ua(t, [e]));
 		}, [])
@@ -4072,36 +4080,36 @@ function ka({ reference: e, referenceForm: t, referencePermissions: n, reference
 //#endregion
 //#region src/crud/fields/ReferenceField.tsx
 function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, disabled: a, inputStyle: o, onValueChange: s, lazy: c = !0, fetchSelected: u = !0, value: f, onChange: p, fieldName: m, selectedRecords: h, selectedLabels: g, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
-	let [T, E] = d(), [D, O] = d(!1), k = D || !!T, A = ia(f, r), { options: j, loading: M, selectedLoading: N, optionForValue: P, upsertOption: F } = Oa(t, e, n, r, i ? T : void 0, {
+	let [T, E] = d(), [D, O] = d(!1), k = D || !!T, A = ia(f, r), { options: ee, loading: j, selectedLoading: M, optionForValue: N, upsertOption: P } = Oa(t, e, n, r, i ? T : void 0, {
 		lazy: c,
 		active: k,
 		selectedValues: f,
 		selectedRecords: h,
 		selectedLabels: g,
 		fetchSelected: u
-	}), I = ya(M, N, a), L = l(() => j.map((e) => ({
+	}), F = ya(j, M, a), I = l(() => ee.map((e) => ({
 		label: e.label,
 		value: e.value
-	})), [j]), R = (e) => ({
+	})), [ee]), L = (e) => ({
 		label: ca(e, n),
 		value: e[r],
 		record: e
-	}), z = (e) => {
-		let t = R(e);
-		F(t), p(t.value), s?.(t.value, t, { name: m });
-	}, B = /* @__PURE__ */ J(ie, {
+	}), R = (e) => {
+		let t = L(e);
+		P(t), p(t.value), s?.(t.value, t, { name: m });
+	}, z = /* @__PURE__ */ J(V, {
 		..._a({
 			popupMatchSelectWidth: C,
 			popupMinWidth: w
 		}),
-		value: ba(N, A, void 0),
+		value: ba(M, A, void 0),
 		onChange: (e) => {
 			let t = e ?? null;
-			p(t), s?.(t, P(e), { name: m });
+			p(t), s?.(t, N(e), { name: m });
 		},
-		options: L,
-		loading: I.loading,
-		notFoundContent: va(I.loading),
+		options: I,
+		loading: F.loading,
+		notFoundContent: va(F.loading),
 		showSearch: i,
 		filterOption: i ? !1 : void 0,
 		onSearch: i ? E : void 0,
@@ -4109,7 +4117,7 @@ function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 			O(e), e || E(void 0);
 		},
 		allowClear: !0,
-		disabled: I.disabled,
+		disabled: F.disabled,
 		optionFilterProp: "label",
 		style: {
 			width: "100%",
@@ -4129,7 +4137,7 @@ function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				flex: 1,
 				minWidth: 0
 			},
-			children: B
+			children: z
 		}), /* @__PURE__ */ J(ka, {
 			reference: e,
 			referenceForm: _,
@@ -4138,11 +4146,11 @@ function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 			referenceDefaultValues: b,
 			referenceModalWidth: x,
 			selectedId: A,
-			disabled: I.disabled,
-			onCreated: z,
-			onUpdated: (e) => F(R(e))
+			disabled: F.disabled,
+			onCreated: R,
+			onUpdated: (e) => P(L(e))
 		})]
-	}) : B;
+	}) : z;
 }
 function ja({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, disabled: u, hideLabel: d, hidden: f, inputStyle: p, onValueChange: m, lazy: h = !0, recordSource: g, labelSource: _, fetchSelected: v = !0, referenceForm: y, referencePermissions: b, referenceTitle: x, referenceDefaultValues: S, referenceModalWidth: C, referenceActions: w = !0, popupMatchSelectWidth: T, popupMinWidth: E }) {
 	let D = ga(g), O = ga(_ ? ha(_, t, e) : void 0);
@@ -4184,17 +4192,17 @@ function ja({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 //#endregion
 //#region src/crud/fields/ReferenceManyField.tsx
 function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, lazy: a = !0, fetchSelected: o = !0, value: s, onChange: c, disabled: u, selectedRecords: f, selectedLabels: p, referenceForm: m, referencePermissions: h, referenceTitle: g, referenceDefaultValues: _, referenceModalWidth: v, referenceActions: y = !0, popupMatchSelectWidth: b, popupMinWidth: x }) {
-	let [S, C] = d(), [w, T] = d(!1), E = w || !!S, D = aa(s, r), { options: O, loading: k, selectedLoading: A, upsertOption: j } = Oa(t, e, n, r, i ? S : void 0, {
+	let [S, C] = d(), [w, T] = d(!1), E = w || !!S, D = aa(s, r), { options: O, loading: k, selectedLoading: A, upsertOption: ee } = Oa(t, e, n, r, i ? S : void 0, {
 		lazy: a,
 		active: E,
 		selectedValues: s,
 		selectedRecords: f,
 		selectedLabels: p,
 		fetchSelected: o
-	}), M = ya(k, A, u), N = l(() => O.map((e) => ({
+	}), j = ya(k, A, u), M = l(() => O.map((e) => ({
 		label: e.label,
 		value: e.value
-	})), [O]), P = /* @__PURE__ */ J(ie, {
+	})), [O]), N = /* @__PURE__ */ J(V, {
 		..._a({
 			popupMatchSelectWidth: b,
 			popupMinWidth: x
@@ -4202,9 +4210,9 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 		mode: "multiple",
 		value: ba(A, D, []),
 		onChange: (e) => c(e ?? []),
-		options: N,
-		loading: M.loading,
-		notFoundContent: va(M.loading),
+		options: M,
+		loading: j.loading,
+		notFoundContent: va(j.loading),
 		showSearch: i,
 		filterOption: i ? !1 : void 0,
 		onSearch: i ? C : void 0,
@@ -4212,7 +4220,7 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 			T(e), e || C(void 0);
 		},
 		allowClear: !0,
-		disabled: M.disabled,
+		disabled: j.disabled,
 		optionFilterProp: "label",
 		style: { width: "100%" }
 	});
@@ -4228,7 +4236,7 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				flex: 1,
 				minWidth: 0
 			},
-			children: P
+			children: N
 		}), /* @__PURE__ */ J(ka, {
 			reference: e,
 			referenceForm: m,
@@ -4236,10 +4244,10 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 			referenceTitle: g,
 			referenceDefaultValues: _,
 			referenceModalWidth: v,
-			disabled: M.disabled,
+			disabled: j.disabled,
 			onCreated: (e) => {
 				let t = e[r];
-				j({
+				ee({
 					label: ca(e, n),
 					value: t,
 					record: e
@@ -4248,7 +4256,7 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				i.some((e) => e === t) || c([...i, t]);
 			}
 		})]
-	}) : P;
+	}) : N;
 }
 function Na({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, hideLabel: u, hidden: d, disabled: f, lazy: p = !0, recordSource: m, labelSource: h, fetchSelected: g = !0, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
 	let T = ga(m), E = ga(h ? ha(h, t, e) : void 0);
@@ -4319,7 +4327,7 @@ function La({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "ima
 		size: "middle",
 		style: { width: "100%" },
 		children: [
-			c ? /* @__PURE__ */ J(F, {
+			c ? /* @__PURE__ */ J(P, {
 				src: c,
 				alt: "",
 				style: {
@@ -4690,7 +4698,7 @@ function no({ source: e, label: t }) {
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: n, onChange: r }) => /* @__PURE__ */ J(L, {
+		render: ({ value: n, onChange: r }) => /* @__PURE__ */ J(I, {
 			placeholder: t ?? e,
 			value: n,
 			onChange: (e) => r(e ?? void 0),
@@ -4706,7 +4714,7 @@ function ro({ source: e, label: t }) {
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: r, onChange: i }) => /* @__PURE__ */ J(ie, {
+		render: ({ value: r, onChange: i }) => /* @__PURE__ */ J(V, {
 			allowClear: !0,
 			placeholder: t ?? e,
 			value: r,
@@ -4743,13 +4751,46 @@ function io({ source: e, label: t }) {
 	}), [e, t])), null;
 }
 //#endregion
+//#region src/crud/filters/DateRangeFilter.tsx
+var ao = (e) => e ? Ie(String(e)) : null;
+function oo({ fromSource: e, toSource: t, presets: n }) {
+	let r = lr();
+	return r ? /* @__PURE__ */ J(k.RangePicker, {
+		allowClear: !0,
+		allowEmpty: [!0, !0],
+		presets: n,
+		value: [ao(r.values[e]), ao(r.values[t])],
+		onChange: (n) => r.setFilterValues({
+			[e]: n?.[0]?.format("YYYY-MM-DD"),
+			[t]: n?.[1]?.format("YYYY-MM-DD")
+		})
+	}) : null;
+}
+function so({ fromSource: e, toSource: t, label: n, presets: r }) {
+	return ur(l(() => ({
+		key: e,
+		source: e,
+		label: n,
+		render: () => /* @__PURE__ */ J(oo, {
+			fromSource: e,
+			toSource: t,
+			presets: r
+		})
+	}), [
+		e,
+		t,
+		n,
+		r
+	])), null;
+}
+//#endregion
 //#region src/crud/filters/SelectFilter.tsx
-function ao({ source: e, label: t, choices: n, multiple: r }) {
+function co({ source: e, label: t, choices: n, multiple: r }) {
 	return ur(l(() => ({
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: i, onChange: a }) => /* @__PURE__ */ J(ie, {
+		render: ({ value: i, onChange: a }) => /* @__PURE__ */ J(V, {
 			allowClear: !0,
 			mode: r ? "multiple" : void 0,
 			placeholder: t ?? e,
@@ -4767,14 +4808,14 @@ function ao({ source: e, label: t, choices: n, multiple: r }) {
 }
 //#endregion
 //#region src/crud/filters/ReferenceFilter.tsx
-function oo({ source: e, label: t, reference: n, choices: r, optionLabel: i, optionValue: a, multiple: o, search: s, lazy: c = !0, fetchSelected: l = !0, popupMatchSelectWidth: u, popupMinWidth: f, value: p, onChange: m }) {
+function lo({ source: e, label: t, reference: n, choices: r, optionLabel: i, optionValue: a, multiple: o, search: s, lazy: c = !0, fetchSelected: l = !0, popupMatchSelectWidth: u, popupMinWidth: f, value: p, onChange: m }) {
 	let [h, g] = d(), [_, v] = d(!1), { options: y, loading: b, selectedLoading: x } = Oa(r, n, i, a, s ? h : void 0, {
 		lazy: c,
 		active: _ || !!h,
 		selectedValues: p,
 		fetchSelected: l
 	}), S = ya(b, x), C = p;
-	return /* @__PURE__ */ J(ie, {
+	return /* @__PURE__ */ J(V, {
 		..._a({
 			popupMatchSelectWidth: u,
 			popupMinWidth: f
@@ -4801,12 +4842,12 @@ function oo({ source: e, label: t, reference: n, choices: r, optionLabel: i, opt
 		style: { minWidth: 180 }
 	});
 }
-function so({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", multiple: o, search: s, lazy: c = !0, fetchSelected: u = !0, popupMatchSelectWidth: d, popupMinWidth: f }) {
+function uo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", multiple: o, search: s, lazy: c = !0, fetchSelected: u = !0, popupMatchSelectWidth: d, popupMinWidth: f }) {
 	return ur(l(() => ({
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: l, onChange: p }) => /* @__PURE__ */ J(oo, {
+		render: ({ value: l, onChange: p }) => /* @__PURE__ */ J(lo, {
 			source: e,
 			label: t,
 			reference: n,
@@ -4837,11 +4878,11 @@ function so({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 		f
 	])), null;
 }
-function co(e) {
-	return /* @__PURE__ */ J(so, {
+function fo(e) {
+	return /* @__PURE__ */ J(uo, {
 		...e,
 		multiple: !0
 	});
 }
 //#endregion
-export { $t as AdminApp, Vt as AdminLayout, Ye as AdminLocaleProvider, qn as AppHub, Jn as AppLauncherButton, rt as AppThemeProvider, Un as AuthAlternateLink, Wn as AuthPageLayout, pt as AuthProvider, Ga as BooleanColumn, Ui as BooleanField, ro as BooleanFilter, to as CustomColumn, rr as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, tn as DataProvider, Ya as DateColumn, Yi as DateField, io as DateFilter, Xi as DateTimeField, at as DensitySwitch, cn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ba as FileField, yi as FilterBar, Ii as FormStep, Ri as FormSteps, Ni as FormTab, Fi as FormTabs, Ht as Guard, Wt as GuestOnly, wi as HiddenSources, eo as ImageColumn, Ra as ImageField, Oi as InlineFormSet, ki as InlineFormSetStacked, Gn as LoginPage, Wa as NumberColumn, Hi as NumberField, no as NumberFilter, na as PasswordField, vt as PermissionsProvider, Kn as PlaceholderPage, Ut as Protected, Za as ReferenceColumn, ja as ReferenceField, so as ReferenceFilter, $a as ReferenceManyColumn, Na as ReferenceManyField, co as ReferenceManyFilter, Gt as RequirePermission, bi as ResourceForm, Qr as ResourceFormModal, _i as ResourceList, ea as SelectField, ao as SelectFilter, Vi as TextAreaField, Ha as TextColumn, Bi as TextField, or as TextFilter, ot as ThemeSwitch, st as ThemeToolbar, $i as TimeField, In as applyInMemoryListParams, Q as asStringMessages, Lr as buildFormPayload, Rr as buildInlineRowsPayload, qr as buildResourceFormSubmitBody, Va as columnDataIndex, on as combineResourceHandlers, Qt as createAdminRouter, Ln as createMemoryResourceHandlers, bt as createPermissionsChecker, Rn as createRestResourceHandlers, gt as createSessionStorageAuthAdapter, Ke as defaultAdminLabels, Xt as deriveAuthPaths, mn as describeNonStandardValidationBody, Tt as filterFlatNavItems, jt as filterNavByPermission, Ct as filterNavItems, Pn as filterRows, Sn as finalizeFormErrors, wt as flattenNavLeaves, xn as flattenNestedArrayErrors, qe as formatLabel, _n as getErrorBody, Fr as getFormValue, St as getNavItemLabel, Kt as getRouteAccess, jn as getRowById, zr as hasUploadValues, sn as isAbortError, Ti as nestedFieldPath, Tn as parseDjangoDRFFormErrors, En as parseDotNetFormErrors, Dn as parseNodeFormErrors, qt as partitionAdminRoutes, Kr as prepareFormSubmitBody, yn as resolveErrorBody, ha as resolveLabelSourcePath, Ir as setFormValue, Bn as toDjangoRestOrdering, Gr as toFormData, Hn as toJsonApiSort, Vn as toODataOrderBy, Jr as useAbortableEffect, Z as useAdminLabels, mt as useAuth, xt as useCan, Oa as useChoices, nn as useDataProvider, Xe as useIsRtl, ai as useListQueryState, yt as usePermissions, br as useRegisterPayloadField, xr as useRegisterSectionField, pi as useResourceListContext, it as useThemeMode };
+export { $t as AdminApp, Vt as AdminLayout, Ye as AdminLocaleProvider, qn as AppHub, Jn as AppLauncherButton, rt as AppThemeProvider, Un as AuthAlternateLink, Wn as AuthPageLayout, pt as AuthProvider, Ga as BooleanColumn, Ui as BooleanField, ro as BooleanFilter, to as CustomColumn, rr as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, tn as DataProvider, Ya as DateColumn, Yi as DateField, io as DateFilter, so as DateRangeFilter, Xi as DateTimeField, at as DensitySwitch, cn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ba as FileField, yi as FilterBar, Ii as FormStep, Ri as FormSteps, Ni as FormTab, Fi as FormTabs, Ht as Guard, Wt as GuestOnly, wi as HiddenSources, eo as ImageColumn, Ra as ImageField, Oi as InlineFormSet, ki as InlineFormSetStacked, Gn as LoginPage, Wa as NumberColumn, Hi as NumberField, no as NumberFilter, na as PasswordField, vt as PermissionsProvider, Kn as PlaceholderPage, Ut as Protected, Za as ReferenceColumn, ja as ReferenceField, uo as ReferenceFilter, $a as ReferenceManyColumn, Na as ReferenceManyField, fo as ReferenceManyFilter, Gt as RequirePermission, bi as ResourceForm, Qr as ResourceFormModal, _i as ResourceList, ea as SelectField, co as SelectFilter, Vi as TextAreaField, Ha as TextColumn, Bi as TextField, or as TextFilter, ot as ThemeSwitch, st as ThemeToolbar, $i as TimeField, In as applyInMemoryListParams, Q as asStringMessages, Lr as buildFormPayload, Rr as buildInlineRowsPayload, qr as buildResourceFormSubmitBody, Va as columnDataIndex, on as combineResourceHandlers, Qt as createAdminRouter, Ln as createMemoryResourceHandlers, bt as createPermissionsChecker, Rn as createRestResourceHandlers, gt as createSessionStorageAuthAdapter, Ke as defaultAdminLabels, Xt as deriveAuthPaths, mn as describeNonStandardValidationBody, Tt as filterFlatNavItems, jt as filterNavByPermission, Ct as filterNavItems, Pn as filterRows, Sn as finalizeFormErrors, wt as flattenNavLeaves, xn as flattenNestedArrayErrors, qe as formatLabel, _n as getErrorBody, Fr as getFormValue, St as getNavItemLabel, Kt as getRouteAccess, jn as getRowById, zr as hasUploadValues, sn as isAbortError, Ti as nestedFieldPath, Tn as parseDjangoDRFFormErrors, En as parseDotNetFormErrors, Dn as parseNodeFormErrors, qt as partitionAdminRoutes, Kr as prepareFormSubmitBody, yn as resolveErrorBody, ha as resolveLabelSourcePath, Ir as setFormValue, Bn as toDjangoRestOrdering, Gr as toFormData, Hn as toJsonApiSort, Vn as toODataOrderBy, Jr as useAbortableEffect, Z as useAdminLabels, mt as useAuth, xt as useCan, Oa as useChoices, nn as useDataProvider, Xe as useIsRtl, ai as useListQueryState, yt as usePermissions, br as useRegisterPayloadField, xr as useRegisterSectionField, pi as useResourceListContext, it as useThemeMode };

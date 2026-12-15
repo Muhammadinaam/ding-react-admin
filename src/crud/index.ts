@@ -58,6 +58,8 @@ export type { TextFilterProps } from "./filters/TextFilter";
 export { NumberFilter } from "./filters/NumberFilter";
 export { BooleanFilter } from "./filters/BooleanFilter";
 export { DateFilter } from "./filters/DateFilter";
+export { DateRangeFilter } from "./filters/DateRangeFilter";
+export type { DateRangeFilterProps, DateRangePreset } from "./filters/DateRangeFilter";
 export { SelectFilter } from "./filters/SelectFilter";
 export {
   ReferenceFilter,

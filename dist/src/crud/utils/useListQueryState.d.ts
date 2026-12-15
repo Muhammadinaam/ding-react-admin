@@ -13,6 +13,9 @@ export type ListQueryActions = {
     setSort: (sort: SortSpec[]) => void;
     toggleSort: (field: string) => void;
     setFilter: (source: string, value: unknown) => void;
+    /** Changes these filters and keeps the others. */
+    patchFilters: (changes: Record<string, unknown>) => void;
+    /** Replaces all filters. */
     setFilters: (filter: Record<string, unknown>) => void;
     openCreateModal: () => void;
     openEditModal: (id: string | number) => void;

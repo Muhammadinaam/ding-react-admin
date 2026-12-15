@@ -181,6 +181,7 @@ export {
   NumberFilter,
   BooleanFilter,
   DateFilter,
+  DateRangeFilter,
   SelectFilter,
   ReferenceFilter,
   ReferenceManyFilter,

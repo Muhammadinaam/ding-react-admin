@@ -787,19 +787,18 @@ export function ResourceList({
     return vals;
   }, [queryState.filter, staticFilter, syncQueryParams]);
 
-  const setFilterValue = useCallback(
-    (source: string, value: unknown) => {
+  const setFilterValues = useCallback(
+    (changes: Record<string, unknown>) => {
       if (!syncQueryParams) return;
-      const next = { ...filterValues };
-      if (value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0)) {
-        delete next[source];
-      } else {
-        next[source] = value;
-      }
-      writeListFilters(pathname, compactFilters(next));
-      queryActions.setFilter(source, value);
+      writeListFilters(pathname, compactFilters({ ...filterValues, ...changes }));
+      queryActions.patchFilters(changes);
     },
     [syncQueryParams, queryActions, filterValues, pathname],
+  );
+
+  const setFilterValue = useCallback(
+    (source: string, value: unknown) => setFilterValues({ [source]: value }),
+    [setFilterValues],
   );
 
   const clearFilters = useCallback(() => {
@@ -832,6 +831,7 @@ export function ResourceList({
       <FilterContextProvider
         values={filterValues}
         setFilterValue={setFilterValue}
+        setFilterValues={setFilterValues}
         clearFilters={clearFilters}
         textFilterDebounceMs={textFilterDebounceMs}
       >

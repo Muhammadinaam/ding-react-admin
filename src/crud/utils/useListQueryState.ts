@@ -45,6 +45,9 @@ export type ListQueryActions = {
   setSort: (sort: SortSpec[]) => void;
   toggleSort: (field: string) => void;
   setFilter: (source: string, value: unknown) => void;
+  /** Changes these filters and keeps the others. */
+  patchFilters: (changes: Record<string, unknown>) => void;
+  /** Replaces all filters. */
   setFilters: (filter: Record<string, unknown>) => void;
   openCreateModal: () => void;
   openEditModal: (id: string | number) => void;
@@ -104,6 +107,20 @@ export function useListQueryState(
     [setSearchParams],
   );
 
+  const patchFilters = useCallback(
+    (changes: Record<string, unknown>) => {
+      updateParams((p) => {
+        for (const [source, value] of Object.entries(changes)) {
+          p.delete(source);
+          const serialized = serializeFilterValue(value);
+          if (serialized != null) p.set(source, serialized);
+        }
+        p.delete("page");
+      });
+    },
+    [updateParams],
+  );
+
   const actions: ListQueryActions = useMemo(
     () => ({
       setPage: (page) => {
@@ -145,14 +162,8 @@ export function useListQueryState(
           if (serialized) p.set("sort", serialized);
         });
       },
-      setFilter: (source, value) => {
-        updateParams((p) => {
-          p.delete(source);
-          const serialized = serializeFilterValue(value);
-          if (serialized != null) p.set(source, serialized);
-          p.delete("page");
-        });
-      },
+      setFilter: (source, value) => patchFilters({ [source]: value }),
+      patchFilters,
       setFilters: (filter) => {
         updateParams((p) => {
           for (const key of [...p.keys()]) {
@@ -184,7 +195,7 @@ export function useListQueryState(
         });
       },
     }),
-    [updateParams],
+    [updateParams, patchFilters],
   );
 
   return [state, actions];
