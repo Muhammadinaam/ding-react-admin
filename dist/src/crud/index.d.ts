@@ -7,6 +7,7 @@ export { ResourceFormModal } from './ResourceFormModal';
 export type { ResourceFormModalProps } from './ResourceFormModal';
 export { HiddenSources } from './HiddenSources';
 export { InlineFormSet, InlineFormSetStacked } from './InlineFormSet';
+export { useFormMetaOptional } from './context/FormContext';
 export type { InlineFormSetProps, InlineFormSetStackedProps, InlineFormSetLayout, } from './InlineFormSet';
 export { FormTabs, FormTab } from './FormTabs';
 export type { FormTabsProps, FormTabProps } from './FormTabs';

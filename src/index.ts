@@ -150,6 +150,7 @@ export {
   HiddenSources,
   InlineFormSet,
   InlineFormSetStacked,
+  useFormMetaOptional,
   FormTabs,
   FormTab,
   FormSteps,

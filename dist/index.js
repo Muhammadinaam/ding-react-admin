@@ -2202,6 +2202,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 	}), R = /* @__PURE__ */ J(fr, {
 		resource: e,
 		isNew: g,
+		disabled: N,
 		children: /* @__PURE__ */ J(vr, {
 			fieldsRef: x,
 			children: /* @__PURE__ */ J(Cr, {
@@ -3070,7 +3071,7 @@ function Ti(e, t, n) {
 //#region src/crud/InlineFormSet.tsx
 function Ei(e, t) {
 	let n = {};
-	for (let r of e) Ir(n, r, t ? Fr(t, r) : void 0);
+	for (let r of e) Ir(n, r, (t ? Fr(t, r) : void 0) ?? null);
 	return n;
 }
 function Di(e, t, n) {
@@ -3086,9 +3087,9 @@ function Di(e, t, n) {
 	};
 }
 function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, defaultRow: a }) {
-	let { labels: o } = Z(), s = l(() => i.map((e) => e.source), [i]), { fields: c, remove: u, appendEmpty: d } = Di(e, s, a);
+	let { labels: o } = Z(), s = l(() => i.map((e) => e.source), [i]), { fields: c, remove: u, appendEmpty: d } = Di(e, s, a), f = !!pr()?.disabled;
 	br(e), Tr(e, s, n, r);
-	let f = l(() => i.map((t) => ({
+	let p = l(() => i.map((t) => ({
 		title: t.label ?? t.source,
 		key: t.source,
 		width: t.width,
@@ -3115,7 +3116,7 @@ function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 					...e,
 					key: e.rowKey
 				})),
-				columns: [...f, {
+				columns: f ? p : [...p, {
 					title: "",
 					key: "__remove",
 					width: 80,
@@ -3128,7 +3129,7 @@ function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 					})
 				}]
 			}),
-			/* @__PURE__ */ J(T, {
+			f ? null : /* @__PURE__ */ J(T, {
 				type: "dashed",
 				style: { marginTop: 8 },
 				onClick: d,
@@ -3138,7 +3139,7 @@ function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 	});
 }
 function ki({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, renderRow: a, getCardTitle: o, footer: s, defaultRow: c }) {
-	let { labels: l, t: u } = Z(), { fields: d, remove: f, appendEmpty: p } = Di(e, i, c);
+	let { labels: l, t: u } = Z(), { fields: d, remove: f, appendEmpty: p } = Di(e, i, c), m = !!pr()?.disabled;
 	return br(e), Tr(e, i, n, r), /* @__PURE__ */ Y("div", {
 		style: { marginTop: 24 },
 		children: [
@@ -3159,7 +3160,7 @@ function ki({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, r
 					return /* @__PURE__ */ J(E, {
 						size: "small",
 						title: o?.(r) ?? u("itemNumber", { number: n + 1 }),
-						extra: /* @__PURE__ */ J(T, {
+						extra: m ? null : /* @__PURE__ */ J(T, {
 							type: "link",
 							danger: !0,
 							size: "small",
@@ -3170,7 +3171,7 @@ function ki({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, r
 					}, t.rowKey);
 				})
 			}),
-			/* @__PURE__ */ J(T, {
+			m ? null : /* @__PURE__ */ J(T, {
 				type: "dashed",
 				style: { marginTop: 8 },
 				onClick: p,
@@ -4885,4 +4886,4 @@ function fo(e) {
 	});
 }
 //#endregion
-export { $t as AdminApp, Vt as AdminLayout, Ye as AdminLocaleProvider, qn as AppHub, Jn as AppLauncherButton, rt as AppThemeProvider, Un as AuthAlternateLink, Wn as AuthPageLayout, pt as AuthProvider, Ga as BooleanColumn, Ui as BooleanField, ro as BooleanFilter, to as CustomColumn, rr as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, tn as DataProvider, Ya as DateColumn, Yi as DateField, io as DateFilter, so as DateRangeFilter, Xi as DateTimeField, at as DensitySwitch, cn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ba as FileField, yi as FilterBar, Ii as FormStep, Ri as FormSteps, Ni as FormTab, Fi as FormTabs, Ht as Guard, Wt as GuestOnly, wi as HiddenSources, eo as ImageColumn, Ra as ImageField, Oi as InlineFormSet, ki as InlineFormSetStacked, Gn as LoginPage, Wa as NumberColumn, Hi as NumberField, no as NumberFilter, na as PasswordField, vt as PermissionsProvider, Kn as PlaceholderPage, Ut as Protected, Za as ReferenceColumn, ja as ReferenceField, uo as ReferenceFilter, $a as ReferenceManyColumn, Na as ReferenceManyField, fo as ReferenceManyFilter, Gt as RequirePermission, bi as ResourceForm, Qr as ResourceFormModal, _i as ResourceList, ea as SelectField, co as SelectFilter, Vi as TextAreaField, Ha as TextColumn, Bi as TextField, or as TextFilter, ot as ThemeSwitch, st as ThemeToolbar, $i as TimeField, In as applyInMemoryListParams, Q as asStringMessages, Lr as buildFormPayload, Rr as buildInlineRowsPayload, qr as buildResourceFormSubmitBody, Va as columnDataIndex, on as combineResourceHandlers, Qt as createAdminRouter, Ln as createMemoryResourceHandlers, bt as createPermissionsChecker, Rn as createRestResourceHandlers, gt as createSessionStorageAuthAdapter, Ke as defaultAdminLabels, Xt as deriveAuthPaths, mn as describeNonStandardValidationBody, Tt as filterFlatNavItems, jt as filterNavByPermission, Ct as filterNavItems, Pn as filterRows, Sn as finalizeFormErrors, wt as flattenNavLeaves, xn as flattenNestedArrayErrors, qe as formatLabel, _n as getErrorBody, Fr as getFormValue, St as getNavItemLabel, Kt as getRouteAccess, jn as getRowById, zr as hasUploadValues, sn as isAbortError, Ti as nestedFieldPath, Tn as parseDjangoDRFFormErrors, En as parseDotNetFormErrors, Dn as parseNodeFormErrors, qt as partitionAdminRoutes, Kr as prepareFormSubmitBody, yn as resolveErrorBody, ha as resolveLabelSourcePath, Ir as setFormValue, Bn as toDjangoRestOrdering, Gr as toFormData, Hn as toJsonApiSort, Vn as toODataOrderBy, Jr as useAbortableEffect, Z as useAdminLabels, mt as useAuth, xt as useCan, Oa as useChoices, nn as useDataProvider, Xe as useIsRtl, ai as useListQueryState, yt as usePermissions, br as useRegisterPayloadField, xr as useRegisterSectionField, pi as useResourceListContext, it as useThemeMode };
+export { $t as AdminApp, Vt as AdminLayout, Ye as AdminLocaleProvider, qn as AppHub, Jn as AppLauncherButton, rt as AppThemeProvider, Un as AuthAlternateLink, Wn as AuthPageLayout, pt as AuthProvider, Ga as BooleanColumn, Ui as BooleanField, ro as BooleanFilter, to as CustomColumn, rr as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, tn as DataProvider, Ya as DateColumn, Yi as DateField, io as DateFilter, so as DateRangeFilter, Xi as DateTimeField, at as DensitySwitch, cn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ba as FileField, yi as FilterBar, Ii as FormStep, Ri as FormSteps, Ni as FormTab, Fi as FormTabs, Ht as Guard, Wt as GuestOnly, wi as HiddenSources, eo as ImageColumn, Ra as ImageField, Oi as InlineFormSet, ki as InlineFormSetStacked, Gn as LoginPage, Wa as NumberColumn, Hi as NumberField, no as NumberFilter, na as PasswordField, vt as PermissionsProvider, Kn as PlaceholderPage, Ut as Protected, Za as ReferenceColumn, ja as ReferenceField, uo as ReferenceFilter, $a as ReferenceManyColumn, Na as ReferenceManyField, fo as ReferenceManyFilter, Gt as RequirePermission, bi as ResourceForm, Qr as ResourceFormModal, _i as ResourceList, ea as SelectField, co as SelectFilter, Vi as TextAreaField, Ha as TextColumn, Bi as TextField, or as TextFilter, ot as ThemeSwitch, st as ThemeToolbar, $i as TimeField, In as applyInMemoryListParams, Q as asStringMessages, Lr as buildFormPayload, Rr as buildInlineRowsPayload, qr as buildResourceFormSubmitBody, Va as columnDataIndex, on as combineResourceHandlers, Qt as createAdminRouter, Ln as createMemoryResourceHandlers, bt as createPermissionsChecker, Rn as createRestResourceHandlers, gt as createSessionStorageAuthAdapter, Ke as defaultAdminLabels, Xt as deriveAuthPaths, mn as describeNonStandardValidationBody, Tt as filterFlatNavItems, jt as filterNavByPermission, Ct as filterNavItems, Pn as filterRows, Sn as finalizeFormErrors, wt as flattenNavLeaves, xn as flattenNestedArrayErrors, qe as formatLabel, _n as getErrorBody, Fr as getFormValue, St as getNavItemLabel, Kt as getRouteAccess, jn as getRowById, zr as hasUploadValues, sn as isAbortError, Ti as nestedFieldPath, Tn as parseDjangoDRFFormErrors, En as parseDotNetFormErrors, Dn as parseNodeFormErrors, qt as partitionAdminRoutes, Kr as prepareFormSubmitBody, yn as resolveErrorBody, ha as resolveLabelSourcePath, Ir as setFormValue, Bn as toDjangoRestOrdering, Gr as toFormData, Hn as toJsonApiSort, Vn as toODataOrderBy, Jr as useAbortableEffect, Z as useAdminLabels, mt as useAuth, xt as useCan, Oa as useChoices, nn as useDataProvider, pr as useFormMetaOptional, Xe as useIsRtl, ai as useListQueryState, yt as usePermissions, br as useRegisterPayloadField, xr as useRegisterSectionField, pi as useResourceListContext, it as useThemeMode };

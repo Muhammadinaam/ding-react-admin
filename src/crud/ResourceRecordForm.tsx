@@ -117,7 +117,7 @@ export function ResourceRecordForm<T extends FieldValues & { id?: unknown }>({
   );
 
   const formContent = (
-    <FormMetaProvider resource={resource} isNew={isNew}>
+    <FormMetaProvider resource={resource} isNew={isNew} disabled={locked}>
       <PayloadFieldsProvider fieldsRef={payloadFieldsRef}>
         <InlineFieldsRegistryProvider registryRef={inlineRegistryRef}>
           <div style={{ position: "relative" }}>

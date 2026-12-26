@@ -12,6 +12,7 @@ import { setFormValue } from "./utils/setFormValue";
 import { useRegisterInlineField } from "./context/InlineFieldsRegistry";
 import { useRegisterPayloadField } from "./context/PayloadFieldsContext";
 import { useAdminLabels } from "../i18n/AdminLocaleProvider";
+import { useFormMetaOptional } from "./context/FormContext";
 
 export type InlineFormSetLayout = "tabular" | "stacked";
 
@@ -32,8 +33,10 @@ export type InlineFormSetStackedProps = InlineFormSetBaseProps & {
 function emptyRow(sources: string[], defaults?: Record<string, unknown>) {
   const row: Record<string, unknown> = {};
   for (const source of sources) {
+    // null, not undefined: react-hook-form shows the form's default value for an
+    // undefined field, which would bring back a removed row's values.
     const value = defaults ? getFormValue(defaults, source) : undefined;
-    setFormValue(row, source, value);
+    setFormValue(row, source, value ?? null);
   }
   return row;
 }
@@ -70,6 +73,7 @@ export function InlineFormSet({
     [columns],
   );
   const { fields, remove, appendEmpty } = useInlineRows(field, sources, defaultRow);
+  const readOnly = Boolean(useFormMetaOptional()?.disabled);
 
   useRegisterPayloadField(field);
   useRegisterInlineField(field, sources, payloadKey, transformRows);
@@ -102,7 +106,7 @@ export function InlineFormSet({
         pagination={false}
         scroll={{ x: "max-content" }}
         dataSource={fields.map((f) => ({ ...f, key: f.rowKey }))}
-        columns={[
+        columns={readOnly ? tableColumns : [
           ...tableColumns,
           {
             title: "",
@@ -121,9 +125,11 @@ export function InlineFormSet({
           },
         ]}
       />
-      <Button type="dashed" style={{ marginTop: 8 }} onClick={appendEmpty}>
-        {labels.addRow}
-      </Button>
+      {readOnly ? null : (
+        <Button type="dashed" style={{ marginTop: 8 }} onClick={appendEmpty}>
+          {labels.addRow}
+        </Button>
+      )}
     </div>
   );
 }
@@ -142,6 +148,7 @@ export function InlineFormSetStacked({
 }: InlineFormSetStackedProps) {
   const { labels, t } = useAdminLabels();
   const { fields, remove, appendEmpty } = useInlineRows(field, sources, defaultRow);
+  const readOnly = Boolean(useFormMetaOptional()?.disabled);
 
   useRegisterPayloadField(field);
   useRegisterInlineField(field, sources, payloadKey, transformRows);
@@ -161,7 +168,7 @@ export function InlineFormSetStacked({
             key={rowField.rowKey}
             size="small"
             title={getCardTitle?.(rowContext) ?? t("itemNumber", { number: index + 1 })}
-            extra={
+            extra={readOnly ? null : (
               <Button
                 type="link"
                 danger
@@ -170,16 +177,18 @@ export function InlineFormSetStacked({
               >
                 {labels.remove}
               </Button>
-            }
+            )}
           >
             {renderRow(rowContext)}
           </Card>
           );
         })}
       </Space>
-      <Button type="dashed" style={{ marginTop: 8 }} onClick={appendEmpty}>
-        {labels.addItem}
-      </Button>
+      {readOnly ? null : (
+        <Button type="dashed" style={{ marginTop: 8 }} onClick={appendEmpty}>
+          {labels.addItem}
+        </Button>
+      )}
       {footer}
     </div>
   );
