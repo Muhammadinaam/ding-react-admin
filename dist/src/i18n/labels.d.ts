@@ -20,6 +20,10 @@ export declare const defaultAdminLabels: {
     themeAuto: string;
     densityComfortable: string;
     densityCompact: string;
+    rememberFilters: string;
+    rememberMinute: string;
+    rememberHour: string;
+    rememberAlways: string;
     signIn: string;
     loginDescription: string;
     noAccountPrompt: string;

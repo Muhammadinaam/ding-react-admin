@@ -38,6 +38,7 @@ import { useListQueryState } from "./utils/useListQueryState";
 import {
   compactFilters,
   readListFilters,
+  touchListFilters,
   writeListFilters,
 } from "./utils/listFilterStorage";
 import { useAbortableEffect } from "./utils/useAbortableEffect";
@@ -819,6 +820,11 @@ export function ResourceList({
     }
     // Reapply only when this list URL is opened, not when the user clears filters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [syncQueryParams, pathname]);
+
+  useEffect(() => {
+    if (!syncQueryParams) return;
+    return () => touchListFilters(pathname);
   }, [syncQueryParams, pathname]);
 
   const listCtx = useMemo(

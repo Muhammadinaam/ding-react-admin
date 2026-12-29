@@ -26,7 +26,7 @@ export type { PermissionsChecker } from './context/PermissionsProvider';
 export { LoginPage } from './pages/LoginPage';
 export { PlaceholderPage } from './pages/PlaceholderPage';
 export { AuthPageLayout } from './layouts/AuthPageLayout';
-export { AppHub, AppLauncherButton, AuthAlternateLink, DensitySwitch, ThemeSwitch, ThemeToolbar, } from './components';
+export { AppHub, AppLauncherButton, AuthAlternateLink, DensitySwitch, FilterMemorySwitch, ThemeSwitch, ThemeToolbar, } from './components';
 export { Guard, GuestOnly, Protected, RequirePermission } from './router/guards';
 export { createAdminRouter } from './router/createAdminRouter';
 export { deriveAuthPaths, getRouteAccess, partitionAdminRoutes, } from './router/routeAccess';

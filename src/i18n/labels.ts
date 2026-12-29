@@ -21,6 +21,10 @@ export const defaultAdminLabels = {
   themeAuto: "Auto",
   densityComfortable: "Comfortable",
   densityCompact: "Compact",
+  rememberFilters: "Remember filters",
+  rememberMinute: "1 minute",
+  rememberHour: "1 hour",
+  rememberAlways: "Always",
 
   // Login
   signIn: "Sign in",

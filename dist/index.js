@@ -2,20 +2,20 @@ import { Children as e, createContext as t, createElement as n, forwardRef as r,
 import { Link as f, Navigate as p, Outlet as m, RouterProvider as h, createBrowserRouter as g, useLocation as _, useNavigate as v, useParams as y, useSearchParams as b } from "react-router-dom";
 import { Alert as x, App as S, Avatar as C, Breadcrumb as w, Button as T, Card as E, Col as D, ConfigProvider as O, DatePicker as k, Drawer as A, Dropdown as ee, Flex as j, Form as M, Grid as N, Image as P, Input as F, InputNumber as I, Layout as L, List as R, Menu as z, Modal as B, Pagination as te, Popover as ne, Row as re, Segmented as ie, Select as V, Space as H, Spin as U, Steps as ae, Switch as oe, Table as se, Tabs as ce, TimePicker as le, Tooltip as W, Typography as G, theme as K } from "antd";
 import { Fragment as q, jsx as J, jsxs as Y } from "react/jsx-runtime";
-import { AppstoreOutlined as ue, ArrowLeftOutlined as de, ArrowRightOutlined as fe, CaretDownOutlined as pe, CaretUpOutlined as me, ColumnHeightOutlined as he, DeleteOutlined as ge, DesktopOutlined as _e, EditOutlined as ve, LayoutOutlined as ye, LogoutOutlined as be, MenuOutlined as xe, MoonOutlined as Se, PaperClipOutlined as Ce, PlusOutlined as we, SearchOutlined as Te, SettingOutlined as X, SunOutlined as Ee, UploadOutlined as De, UserOutlined as Oe } from "@ant-design/icons";
-import { Controller as ke, FormProvider as Ae, useFieldArray as je, useForm as Me, useFormContext as Ne, useFormState as Pe, useWatch as Fe } from "react-hook-form";
-import Ie from "dayjs";
+import { AppstoreOutlined as ue, ArrowLeftOutlined as de, ArrowRightOutlined as fe, CaretDownOutlined as pe, CaretUpOutlined as me, ColumnHeightOutlined as he, DeleteOutlined as ge, DesktopOutlined as _e, EditOutlined as ve, FilterOutlined as ye, LayoutOutlined as be, LogoutOutlined as xe, MenuOutlined as Se, MoonOutlined as Ce, PaperClipOutlined as we, PlusOutlined as Te, SearchOutlined as X, SettingOutlined as Ee, SunOutlined as De, UploadOutlined as Oe, UserOutlined as ke } from "@ant-design/icons";
+import { Controller as Ae, FormProvider as je, useFieldArray as Me, useForm as Ne, useFormContext as Pe, useFormState as Fe, useWatch as Ie } from "react-hook-form";
+import Le from "dayjs";
 import './index.css';//#region \0rolldown/runtime.js
-var Le = Object.create, Re = Object.defineProperty, ze = Object.getOwnPropertyDescriptor, Be = Object.getOwnPropertyNames, Ve = Object.getPrototypeOf, He = Object.prototype.hasOwnProperty, Ue = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), We = (e, t, n, r) => {
-	if (t && typeof t == "object" || typeof t == "function") for (var i = Be(t), a = 0, o = i.length, s; a < o; a++) s = i[a], !He.call(e, s) && s !== n && Re(e, s, {
+var Re = Object.create, ze = Object.defineProperty, Be = Object.getOwnPropertyDescriptor, Ve = Object.getOwnPropertyNames, He = Object.getPrototypeOf, Ue = Object.prototype.hasOwnProperty, We = (e, t) => () => (t || (e((t = { exports: {} }).exports, t), e = null), t.exports), Ge = (e, t, n, r) => {
+	if (t && typeof t == "object" || typeof t == "function") for (var i = Ve(t), a = 0, o = i.length, s; a < o; a++) s = i[a], !Ue.call(e, s) && s !== n && ze(e, s, {
 		get: ((e) => t[e]).bind(null, s),
-		enumerable: !(r = ze(t, s)) || r.enumerable
+		enumerable: !(r = Be(t, s)) || r.enumerable
 	});
 	return e;
-}, Ge = (e, t, n) => (n = e == null ? {} : Le(Ve(e)), We(t || !e || !e.__esModule ? Re(n, "default", {
+}, Ke = (e, t, n) => (n = e == null ? {} : Re(He(e)), Ge(t || !e || !e.__esModule ? ze(n, "default", {
 	value: e,
 	enumerable: !0
-}) : n, e)), Ke = {
+}) : n, e)), qe = {
 	brand: "Admin",
 	collapsedBrand: "A",
 	logOut: "Log out",
@@ -31,6 +31,10 @@ var Le = Object.create, Re = Object.defineProperty, ze = Object.getOwnPropertyDe
 	themeAuto: "Auto",
 	densityComfortable: "Comfortable",
 	densityCompact: "Compact",
+	rememberFilters: "Remember filters",
+	rememberMinute: "1 minute",
+	rememberHour: "1 hour",
+	rememberAlways: "Always",
 	signIn: "Sign in",
 	loginDescription: "Use any username and password to continue.",
 	noAccountPrompt: "Don't have an account?",
@@ -88,56 +92,56 @@ var Le = Object.create, Re = Object.defineProperty, ze = Object.getOwnPropertyDe
 	editRecord: "Edit {title}",
 	record: "record"
 };
-function qe(e, t) {
+function Je(e, t) {
 	return t ? e.replace(/\{(\w+)\}/g, (e, n) => n in t ? String(t[n]) : e) : e;
 }
 //#endregion
 //#region src/i18n/AdminLocaleProvider.tsx
-var Je = t({ labels: Ke });
-function Ye({ children: e, labels: t }) {
+var Ye = t({ labels: qe });
+function Xe({ children: e, labels: t }) {
 	let n = t ? JSON.stringify(t) : "", r = l(() => ({ labels: {
-		...Ke,
+		...qe,
 		...n ? JSON.parse(n) : {}
 	} }), [n]);
-	return /* @__PURE__ */ J(Je.Provider, {
+	return /* @__PURE__ */ J(Ye.Provider, {
 		value: r,
 		children: e
 	});
 }
 function Z() {
-	let { labels: e } = o(Je);
+	let { labels: e } = o(Ye);
 	return {
 		labels: e,
-		t: a((t, n) => qe(e[t], n), [e])
+		t: a((t, n) => Je(e[t], n), [e])
 	};
 }
-function Xe() {
+function Ze() {
 	let { direction: e } = o(O.ConfigContext);
 	return e === "rtl";
 }
 //#endregion
 //#region src/context/AppThemeProvider.tsx
-var Ze = t(null);
-function Qe(e) {
+var Qe = t(null);
+function $e(e) {
 	try {
 		let t = localStorage.getItem(e);
 		if (t === "light" || t === "dark" || t === "system") return t;
 	} catch {}
 	return "system";
 }
-function $e() {
+function et() {
 	return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
-function et(e) {
+function tt(e) {
 	try {
 		let t = localStorage.getItem(e);
 		if (t === "comfortable" || t === "compact") return t;
 	} catch {}
 	return "compact";
 }
-var tt = "ding-react-admin-theme-mode", nt = "ding-react-admin-theme-density";
-function rt({ children: e, modeStorageKey: t = tt, densityStorageKey: n = nt, direction: r, locale: i, labels: a }) {
-	let [o, c] = d(() => Qe(t)), [u, f] = d(() => et(n)), [p, m] = d($e);
+var nt = "ding-react-admin-theme-mode", rt = "ding-react-admin-theme-density";
+function it({ children: e, modeStorageKey: t = nt, densityStorageKey: n = rt, direction: r, locale: i, labels: a }) {
+	let [o, c] = d(() => $e(t)), [u, f] = d(() => tt(n)), [p, m] = d(et);
 	s(() => {
 		if (o !== "system") return;
 		let e = window.matchMedia("(prefers-color-scheme: dark)"), t = () => m(e.matches);
@@ -169,35 +173,35 @@ function rt({ children: e, modeStorageKey: t = tt, densityStorageKey: n = nt, di
 		h,
 		g
 	]);
-	return /* @__PURE__ */ J(Ze.Provider, {
+	return /* @__PURE__ */ J(Qe.Provider, {
 		value: y,
 		children: /* @__PURE__ */ J(O, {
 			theme: v,
 			direction: r,
 			locale: i,
-			children: /* @__PURE__ */ J(Ye, {
+			children: /* @__PURE__ */ J(Xe, {
 				labels: a,
 				children: e
 			})
 		})
 	});
 }
-function it() {
-	let e = o(Ze);
+function at() {
+	let e = o(Qe);
 	if (!e) throw Error("useThemeMode must be used within AppThemeProvider");
 	return e;
 }
 //#endregion
 //#region src/components/DensitySwitch.tsx
-function at() {
-	let { density: e, setDensity: t } = it(), { labels: n } = Z();
+function ot() {
+	let { density: e, setDensity: t } = at(), { labels: n } = Z();
 	return /* @__PURE__ */ J(ie, {
 		size: "small",
 		value: e,
 		options: [{
 			label: n.densityComfortable,
 			value: "comfortable",
-			icon: /* @__PURE__ */ J(ye, {})
+			icon: /* @__PURE__ */ J(be, {})
 		}, {
 			label: n.densityCompact,
 			value: "compact",
@@ -207,9 +211,104 @@ function at() {
 	});
 }
 //#endregion
+//#region src/crud/utils/listFilterStorage.ts
+var st = "ding-list-filters:", ct = "ding-react-admin-filter-memory", lt = {
+	minute: 6e4,
+	hour: 36e5
+};
+function ut() {
+	try {
+		let e = localStorage.getItem(ct);
+		if (e === "minute" || e === "hour" || e === "always") return e;
+	} catch {}
+	return "minute";
+}
+function dt(e) {
+	try {
+		localStorage.setItem(ct, e);
+	} catch {}
+}
+function ft(e) {
+	return !!e && typeof e == "object" && !Array.isArray(e);
+}
+function pt(e) {
+	return `${st}${e}`;
+}
+function mt(e) {
+	try {
+		let t = localStorage.getItem(pt(e));
+		if (!t) return null;
+		let n = JSON.parse(t);
+		if (!ft(n)) return null;
+		let r = typeof n.savedAt == "number" && ft(n.filters), i = r ? n.savedAt : -Infinity, a = ut();
+		return a !== "always" && Date.now() - i > lt[a] ? (localStorage.removeItem(pt(e)), null) : r ? n.filters : n;
+	} catch {
+		return null;
+	}
+}
+function ht(e, t) {
+	try {
+		localStorage.setItem(pt(e), JSON.stringify({
+			savedAt: Date.now(),
+			filters: t
+		}));
+	} catch {}
+}
+function gt(e) {
+	try {
+		let t = JSON.parse(localStorage.getItem(pt(e)) ?? "null");
+		ft(t) && ft(t.filters) && ht(e, t.filters);
+	} catch {}
+}
+function _t(e) {
+	return e == null || e === "" ? !1 : Array.isArray(e) ? e.length > 0 : !0;
+}
+function vt(e) {
+	let t = {};
+	for (let [n, r] of Object.entries(e)) _t(r) && (t[n] = r);
+	return t;
+}
+//#endregion
+//#region src/components/FilterMemorySwitch.tsx
+function yt() {
+	let [e, t] = d(ut), { labels: n } = Z();
+	return /* @__PURE__ */ Y(H, {
+		orientation: "vertical",
+		size: 4,
+		children: [/* @__PURE__ */ Y(G.Text, {
+			type: "secondary",
+			children: [
+				/* @__PURE__ */ J(ye, {}),
+				" ",
+				n.rememberFilters
+			]
+		}), /* @__PURE__ */ J(ie, {
+			size: "small",
+			value: e,
+			options: [
+				{
+					label: n.rememberMinute,
+					value: "minute"
+				},
+				{
+					label: n.rememberHour,
+					value: "hour"
+				},
+				{
+					label: n.rememberAlways,
+					value: "always"
+				}
+			],
+			onChange: (e) => {
+				t(e), dt(e);
+			}
+		})]
+	});
+}
+//#endregion
 //#region src/components/ThemeSwitch.tsx
-function ot() {
-	let { mode: e, setMode: t } = it(), { labels: n } = Z();
+function bt() {
+	let { mode: e, setMode: t } = at(), { labels: n } = Z();
 	return /* @__PURE__ */ J(ie, {
 		size: "small",
 		value: e,
@@ -217,12 +316,12 @@ function ot() {
 			{
 				label: n.themeLight,
 				value: "light",
-				icon: /* @__PURE__ */ J(Ee, {})
+				icon: /* @__PURE__ */ J(De, {})
 			},
 			{
 				label: n.themeDark,
 				value: "dark",
-				icon: /* @__PURE__ */ J(Se, {})
+				icon: /* @__PURE__ */ J(Ce, {})
 			},
 			{
 				label: n.themeAuto,
@@ -235,7 +334,7 @@ function ot() {
 }
 //#endregion
 //#region src/components/ThemeToolbar.tsx
-function st() {
+function xt() {
 	let { token: e } = K.useToken(), { labels: t } = Z();
 	return /* @__PURE__ */ J(ne, {
 		placement: N.useBreakpoint().lg ? "bottomRight" : "bottom",
@@ -247,19 +346,23 @@ function st() {
 				minWidth: 240,
 				maxWidth: "min(92vw, 320px)"
 			},
-			children: [/* @__PURE__ */ J(ot, {}), /* @__PURE__ */ J(at, {})]
+			children: [
+				/* @__PURE__ */ J(bt, {}),
+				/* @__PURE__ */ J(ot, {}),
+				/* @__PURE__ */ J(yt, {})
+			]
 		}),
 		styles: { content: { padding: e.paddingSM } },
 		children: /* @__PURE__ */ J(T, {
 			type: "default",
-			icon: /* @__PURE__ */ J(X, {}),
+			icon: /* @__PURE__ */ J(Ee, {}),
 			"aria-label": t.displaySettings
 		})
 	});
 }
 //#endregion
 //#region src/components/NavMenuSearch.tsx
-function ct({ value: e, onChange: t, placeholder: n, variant: r = "on-dark" }) {
+function St({ value: e, onChange: t, placeholder: n, variant: r = "on-dark" }) {
 	let { token: i } = K.useToken(), { labels: a } = Z(), o = n ?? a.searchMenu, s = r === "on-dark";
 	return /* @__PURE__ */ J("div", {
 		style: {
@@ -277,7 +380,7 @@ function ct({ value: e, onChange: t, placeholder: n, variant: r = "on-dark" }) {
 					t(e.target.value);
 				},
 				placeholder: o,
-				prefix: /* @__PURE__ */ J(Te, { style: { color: s ? "rgba(255, 255, 255, 0.45)" : i.colorTextDescription } }),
+				prefix: /* @__PURE__ */ J(X, { style: { color: s ? "rgba(255, 255, 255, 0.45)" : i.colorTextDescription } }),
 				"aria-label": o,
 				styles: {
 					input: s ? { color: "rgba(255, 255, 255, 0.88)" } : void 0,
@@ -294,7 +397,7 @@ function ct({ value: e, onChange: t, placeholder: n, variant: r = "on-dark" }) {
 }
 //#endregion
 //#region src/components/ScrollableArea.tsx
-var lt = r(function({ children: e, className: t, style: n, variant: r = "default" }, i) {
+var Ct = r(function({ children: e, className: t, style: n, variant: r = "default" }, i) {
 	let { token: a } = K.useToken(), o = r === "on-dark" ? "rgba(255, 255, 255, 0.22)" : a.colorTextQuaternary, s = r === "on-dark" ? "rgba(255, 255, 255, 0.38)" : a.colorTextTertiary;
 	return /* @__PURE__ */ J("div", {
 		ref: i,
@@ -307,15 +410,15 @@ var lt = r(function({ children: e, className: t, style: n, variant: r = "default
 		},
 		children: e
 	});
-}), ut = t(null), dt = "User";
-function ft(e) {
-	return e.getUserLabel?.() ?? dt;
+}), wt = t(null), Tt = "User";
+function Et(e) {
+	return e.getUserLabel?.() ?? Tt;
 }
-function pt({ children: e, adapter: t }) {
-	let [n, r] = d(() => t.getToken()), [i, o] = d(() => ft(t)), s = a(async (e) => {
-		await t.login(e), r(t.getToken()), o(ft(t));
+function Dt({ children: e, adapter: t }) {
+	let [n, r] = d(() => t.getToken()), [i, o] = d(() => Et(t)), s = a(async (e) => {
+		await t.login(e), r(t.getToken()), o(Et(t));
 	}, [t]), c = a(() => {
-		t.logout(), r(t.getToken()), o(ft(t));
+		t.logout(), r(t.getToken()), o(Et(t));
 	}, [t]), u = l(() => ({
 		isAuthenticated: !!n,
 		userLabel: i,
@@ -327,18 +430,18 @@ function pt({ children: e, adapter: t }) {
 		s,
 		c
 	]);
-	return /* @__PURE__ */ J(ut.Provider, {
+	return /* @__PURE__ */ J(wt.Provider, {
 		value: u,
 		children: e
 	});
 }
-function mt() {
-	let e = o(ut);
+function Ot() {
+	let e = o(wt);
 	if (!e) throw Error("useAuth must be used within AuthProvider");
 	return e;
 }
-var ht = "ding-react-admin-auth";
-function gt(e = ht) {
+var kt = "ding-react-admin-auth";
+function At(e = kt) {
 	return {
 		async login({ username: t, password: n }) {
 			if (!t.trim() || !n) throw Error("Invalid credentials");
@@ -354,39 +457,39 @@ function gt(e = ht) {
 }
 //#endregion
 //#region src/context/PermissionsProvider.tsx
-var _t = t(null);
-function vt({ children: e, can: t }) {
+var jt = t(null);
+function Mt({ children: e, can: t }) {
 	let n = l(() => t, [t]);
-	return /* @__PURE__ */ J(_t.Provider, {
+	return /* @__PURE__ */ J(jt.Provider, {
 		value: n,
 		children: e
 	});
 }
-function yt() {
-	let e = o(_t);
+function Nt() {
+	let e = o(jt);
 	if (!e) throw Error("usePermissions must be used within PermissionsProvider");
 	return e;
 }
-function bt(e) {
+function Pt(e) {
 	return (t) => e()?.includes(t) ?? !1;
 }
-function xt(e) {
-	let t = yt();
+function Ft(e) {
+	let t = Nt();
 	return a(() => t(e), [t, e]);
 }
 //#endregion
 //#region src/layouts/navFilter.ts
-function St(e) {
+function It(e) {
 	let { label: t } = e;
 	return typeof t == "string" ? t : typeof t == "number" ? String(t) : "";
 }
-function Ct(e, t) {
+function Lt(e, t) {
 	let n = t.trim().toLowerCase();
 	if (!n) return e;
 	function r(e) {
 		let t = [];
 		for (let i of e) {
-			let e = St(i).toLowerCase().includes(n);
+			let e = It(i).toLowerCase().includes(n);
 			if (i.children?.length) {
 				let n = r(i.children);
 				e ? t.push(i) : n.length > 0 && t.push({
@@ -399,7 +502,7 @@ function Ct(e, t) {
 	}
 	return r(e);
 }
-function wt(e, t) {
+function Rt(e, t) {
 	let n = t?.group, r = [];
 	function i(e) {
 		for (let t of e) t.children?.length ? i(t.children) : r.push({
@@ -411,27 +514,27 @@ function wt(e, t) {
 	}
 	return i(e), r;
 }
-function Tt(e, t) {
+function zt(e, t) {
 	let n = t.trim().toLowerCase();
 	return n ? e.filter((e) => {
-		let t = St(e).toLowerCase(), r = (e.group ?? "").toLowerCase();
+		let t = It(e).toLowerCase(), r = (e.group ?? "").toLowerCase();
 		return t.includes(n) || r.includes(n);
 	}) : [];
 }
-function Et(e) {
+function Bt(e) {
 	return `${e}__submenu`;
 }
-function Dt(e) {
+function Vt(e) {
 	let t = [];
 	function n(e) {
-		for (let r of e) r.children?.length && (t.push(Et(r.path)), n(r.children));
+		for (let r of e) r.children?.length && (t.push(Bt(r.path)), n(r.children));
 	}
 	return n(e), t;
 }
 //#endregion
 //#region src/components/NavMenuLabel.tsx
-function Ot({ label: e, title: t }) {
-	let n = Xe();
+function Ht({ label: e, title: t }) {
+	let n = Ze();
 	return t ? /* @__PURE__ */ J(W, {
 		title: t,
 		placement: n ? "left" : "right",
@@ -448,22 +551,22 @@ function Ot({ label: e, title: t }) {
 }
 //#endregion
 //#region src/layouts/navMenuItems.tsx
-function kt(e, t) {
+function Ut(e, t) {
 	let n = t?.showLabelTooltip !== !1, r = t?.wrapLabels === !0, i = t?.collapsed === !0;
 	return e.map((e) => {
-		let a = e.Icon, o = a ? /* @__PURE__ */ J(a, {}) : void 0, s = St(e), c = s && n ? /* @__PURE__ */ J(Ot, {
+		let a = e.Icon, o = a ? /* @__PURE__ */ J(a, {}) : void 0, s = It(e), c = s && n ? /* @__PURE__ */ J(Ht, {
 			label: e.label,
 			title: s
-		}) : r ? /* @__PURE__ */ J(Ot, {
+		}) : r ? /* @__PURE__ */ J(Ht, {
 			label: e.label,
 			title: ""
 		}) : e.label, l = i && s ? { title: s } : {};
 		return e.children?.length ? {
-			key: Et(e.path),
+			key: Bt(e.path),
 			icon: o,
 			label: c,
 			...l,
-			children: kt(e.children, t)
+			children: Ut(e.children, t)
 		} : {
 			key: e.path,
 			icon: o,
@@ -474,15 +577,15 @@ function kt(e, t) {
 }
 //#endregion
 //#region src/permissions/resourcePermissions.ts
-function At(e, t, n) {
+function Wt(e, t, n) {
 	if (!t) return !0;
 	let r = t[n];
 	return n === "read" && !r && (r = t.list), r ? e(r) : !1;
 }
-function jt(e, t) {
+function Gt(e, t) {
 	return e.map((e) => {
 		if (e.children?.length) {
-			let n = jt(e.children, t);
+			let n = Gt(e.children, t);
 			return n.length === 0 ? null : {
 				...e,
 				children: n
@@ -493,45 +596,45 @@ function jt(e, t) {
 }
 //#endregion
 //#region src/layouts/AdminLayout.tsx
-var Mt = "#001529", Nt = "ding-react-admin-sider-collapsed";
-function Pt(e) {
+var Kt = "#001529", qt = "ding-react-admin-sider-collapsed";
+function Jt(e) {
 	try {
 		return localStorage.getItem(e) === "1";
 	} catch {
 		return !1;
 	}
 }
-function Ft() {
+function Yt() {
 	return N.useBreakpoint().lg !== !0;
 }
-function It(e) {
+function Xt(e) {
 	let t = /* @__PURE__ */ new Set();
 	function n(e) {
 		for (let r of e) r.children?.length ? n(r.children) : t.add(r.path);
 	}
 	return n(e), t;
 }
-function Lt(e, t) {
+function Zt(e, t) {
 	function n(e) {
 		for (let r of e) if (r.children?.length) {
 			let e = n(r.children);
-			if (e !== null) return [Et(r.path), ...e];
+			if (e !== null) return [Bt(r.path), ...e];
 		} else if (r.path === t) return [];
 		return null;
 	}
 	return n(e) ?? [];
 }
-function Rt({ wrapLabels: e, itemDivider: t = "none" }) {
+function Qt({ wrapLabels: e, itemDivider: t = "none" }) {
 	let n = ["ding-admin-nav-menu"];
 	return e && n.push("ding-admin-nav-menu--wrap-labels"), t === "full" ? n.push("ding-admin-nav-menu--item-divider-full") : t === "inset" && n.push("ding-admin-nav-menu--item-divider-inset"), n.join(" ");
 }
-function zt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, onOpenChange: i, onNavigate: a, navQuery: o, onNavQueryChange: s, showNavSearch: c, navSearchPlaceholder: l, scrollVariant: u, searchVariant: d, wrapLabels: f, itemDivider: p }) {
-	return /* @__PURE__ */ Y(q, { children: [c && !n ? /* @__PURE__ */ J(ct, {
+function $t({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, onOpenChange: i, onNavigate: a, navQuery: o, onNavQueryChange: s, showNavSearch: c, navSearchPlaceholder: l, scrollVariant: u, searchVariant: d, wrapLabels: f, itemDivider: p }) {
+	return /* @__PURE__ */ Y(q, { children: [c && !n ? /* @__PURE__ */ J(St, {
 		value: o,
 		onChange: s,
 		placeholder: l,
 		variant: d
-	}) : null, /* @__PURE__ */ J(lt, {
+	}) : null, /* @__PURE__ */ J(Ct, {
 		variant: u,
 		style: {
 			flex: 1,
@@ -539,7 +642,7 @@ function zt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, on
 			overflowY: "auto",
 			overflowX: "hidden"
 		},
-		children: /* @__PURE__ */ J(Bt, {
+		children: /* @__PURE__ */ J(en, {
 			menuItems: e,
 			selectedKeys: t,
 			inlineCollapsed: n,
@@ -551,10 +654,10 @@ function zt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, on
 		})
 	})] });
 }
-function Bt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, onOpenChange: i, onNavigate: a, wrapLabels: o, itemDivider: s }) {
-	let c = Xe();
+function en({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, onOpenChange: i, onNavigate: a, wrapLabels: o, itemDivider: s }) {
+	let c = Ze();
 	return /* @__PURE__ */ J(z, {
-		className: Rt({
+		className: Qt({
 			wrapLabels: o,
 			itemDivider: s
 		}),
@@ -578,8 +681,8 @@ function Bt({ menuItems: e, selectedKeys: t, inlineCollapsed: n, openKeys: r, on
 		}
 	});
 }
-function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, headerExtras: i, userMenuItems: o, onUserMenuClick: c, loginPath: f = "/login", siderCollapsedStorageKey: p = Nt, navSearch: h = !0, navMenu: g, hideSider: y = !1 }) {
-	let b = v(), x = _(), { labels: S } = Z(), w = Xe(), E = t ?? S.brand, D = n ?? S.collapsedBrand, { resolved: O } = it(), k = O === "dark", { logout: j, userLabel: M } = mt(), N = yt(), [P, F] = d(() => Pt(p)), [I, R] = d(!1), z = Ft(), { token: B } = K.useToken(), te = u(null), [ne, re] = d(""), ie = h !== !1, V = typeof h == "object" ? h.placeholder : void 0, H = g?.wrapLabels !== !1, U = g?.itemDivider ?? "inset", ae = r ?? E, oe = () => {
+function tn({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, headerExtras: i, userMenuItems: o, onUserMenuClick: c, loginPath: f = "/login", siderCollapsedStorageKey: p = qt, navSearch: h = !0, navMenu: g, hideSider: y = !1 }) {
+	let b = v(), x = _(), { labels: S } = Z(), w = Ze(), E = t ?? S.brand, D = n ?? S.collapsedBrand, { resolved: O } = at(), k = O === "dark", { logout: j, userLabel: M } = Ot(), N = Nt(), [P, F] = d(() => Jt(p)), [I, R] = d(!1), z = Yt(), { token: B } = K.useToken(), te = u(null), [ne, re] = d(""), ie = h !== !1, V = typeof h == "object" ? h.placeholder : void 0, H = g?.wrapLabels !== !1, U = g?.itemDivider ?? "inset", ae = r ?? E, oe = () => {
 		j(), b(f, { replace: !0 });
 	}, se = a((e) => {
 		F(e);
@@ -599,11 +702,11 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 	}, [x.pathname]), s(() => {
 		P && re("");
 	}, [P]);
-	let ce = l(() => jt(e, N), [e, N]), le = ne.trim(), W = le.length > 0, q = l(() => W ? Ct(ce, le) : ce, [
+	let ce = l(() => Gt(e, N), [e, N]), le = ne.trim(), W = le.length > 0, q = l(() => W ? Lt(ce, le) : ce, [
 		ce,
 		le,
 		W
-	]), ue = l(() => It(q), [q]), de = l(() => kt(q, {
+	]), ue = l(() => Xt(q), [q]), de = l(() => Ut(q, {
 		showLabelTooltip: !P && !H,
 		wrapLabels: H && !P,
 		collapsed: P
@@ -611,7 +714,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 		q,
 		P,
 		H
-	]), fe = l(() => Dt(q), [q]), pe = l(() => Lt(ce, x.pathname), [ce, x.pathname]), [me, he] = d(() => Lt(ce, x.pathname));
+	]), fe = l(() => Vt(q), [q]), pe = l(() => Zt(ce, x.pathname), [ce, x.pathname]), [me, he] = d(() => Zt(ce, x.pathname));
 	s(() => {
 		he((e) => [...new Set([...e, ...pe])]);
 	}, [pe]);
@@ -621,16 +724,16 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 		re(e);
 	}, []), ye = l(() => [{
 		key: "logout",
-		icon: /* @__PURE__ */ J(be, {}),
+		icon: /* @__PURE__ */ J(xe, {}),
 		label: S.logOut,
 		danger: !0
-	}], [S]), Se = o ?? ye, Ce = (e) => {
+	}], [S]), be = o ?? ye, Ce = (e) => {
 		if (c) {
 			c(e);
 			return;
 		}
 		e.key === "logout" && oe();
-	}, we = k ? B.colorBgContainer : Mt, Te = k ? "default" : "on-dark", X = k ? "app" : "on-dark", Ee = [x.pathname], De = (e) => {
+	}, we = k ? B.colorBgContainer : Kt, Te = k ? "default" : "on-dark", X = k ? "app" : "on-dark", Ee = [x.pathname], De = (e) => {
 		ue.has(e) && (b(e), z && R(!1));
 	};
 	return /* @__PURE__ */ Y(L, {
@@ -673,7 +776,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 							style: { color: B.colorTextLightSolid },
 							children: P ? D : E
 						})
-					}), /* @__PURE__ */ J(zt, {
+					}), /* @__PURE__ */ J($t, {
 						menuItems: de,
 						selectedKeys: Ee,
 						inlineCollapsed: P,
@@ -719,7 +822,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 						height: "100%",
 						overflow: "hidden"
 					},
-					children: /* @__PURE__ */ J(zt, {
+					children: /* @__PURE__ */ J($t, {
 						menuItems: de,
 						selectedKeys: Ee,
 						inlineCollapsed: !1,
@@ -759,7 +862,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 					children: [
 						!y && z && /* @__PURE__ */ J(T, {
 							type: "text",
-							icon: /* @__PURE__ */ J(xe, {}),
+							icon: /* @__PURE__ */ J(Se, {}),
 							onClick: () => R(!0),
 							"aria-label": S.openNavigation
 						}),
@@ -768,10 +871,10 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 							minWidth: 0
 						} }),
 						i,
-						/* @__PURE__ */ J(st, {}),
+						/* @__PURE__ */ J(xt, {}),
 						/* @__PURE__ */ J(ee, {
 							menu: {
-								items: Se,
+								items: be,
 								onClick: Ce
 							},
 							trigger: ["click"],
@@ -787,7 +890,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 								"aria-label": S.accountMenu,
 								children: [/* @__PURE__ */ J(C, {
 									size: "small",
-									icon: /* @__PURE__ */ J(Oe, {})
+									icon: /* @__PURE__ */ J(ke, {})
 								}), !z && /* @__PURE__ */ J(G.Text, {
 									type: "secondary",
 									ellipsis: !0,
@@ -805,7 +908,7 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 						display: "flex",
 						flexDirection: "column"
 					},
-					children: /* @__PURE__ */ J(lt, {
+					children: /* @__PURE__ */ J(Ct, {
 						ref: te,
 						style: {
 							margin: z ? B.marginSM : B.marginLG,
@@ -822,44 +925,44 @@ function Vt({ navItems: e, brand: t, collapsedBrand: n, mobileDrawerTitle: r, he
 }
 //#endregion
 //#region src/router/guards.tsx
-function Ht({ when: e, redirect: t, children: n }) {
+function nn({ when: e, redirect: t, children: n }) {
 	return e ? n : /* @__PURE__ */ J(p, {
 		to: t,
 		replace: !0
 	});
 }
-function Ut({ children: e, redirectTo: t = "/login" }) {
-	let { isAuthenticated: n } = mt();
-	return /* @__PURE__ */ J(Ht, {
+function rn({ children: e, redirectTo: t = "/login" }) {
+	let { isAuthenticated: n } = Ot();
+	return /* @__PURE__ */ J(nn, {
 		when: n,
 		redirect: t,
 		children: e
 	});
 }
-function Wt({ children: e, redirectTo: t = "/" }) {
-	let { isAuthenticated: n } = mt();
-	return /* @__PURE__ */ J(Ht, {
+function an({ children: e, redirectTo: t = "/" }) {
+	let { isAuthenticated: n } = Ot();
+	return /* @__PURE__ */ J(nn, {
 		when: !n,
 		redirect: t,
 		children: e
 	});
 }
-function Gt({ permission: e, redirect: t, children: n }) {
-	return /* @__PURE__ */ J(Ht, {
-		when: yt()(e),
+function on({ permission: e, redirect: t, children: n }) {
+	return /* @__PURE__ */ J(nn, {
+		when: Nt()(e),
 		redirect: t,
 		children: n
 	});
 }
 //#endregion
 //#region src/router/routeAccess.ts
-function Kt(e) {
+function sn(e) {
 	return e.access ?? "protected";
 }
-function qt(e) {
+function cn(e) {
 	let t = [], n = [], r = [];
 	for (let i of e) {
-		let e = Kt(i);
+		let e = sn(i);
 		e === "guest" ? t.push(i) : e === "public" ? n.push(i) : r.push(i);
 	}
 	return {
@@ -868,24 +971,24 @@ function qt(e) {
 		protected: r
 	};
 }
-function Jt(e) {
+function ln(e) {
 	return e.replace(/^\/+/, "");
 }
-function Yt(e) {
-	return `/${Jt(e)}`;
+function un(e) {
+	return `/${ln(e)}`;
 }
-function Xt(e, t) {
-	let { guest: n, protected: r } = qt(e), i = n.find((e) => "path" in e && e.path), a = r.find((e) => "index" in e && e.index), o = r.find((e) => "path" in e && e.path), s = t?.unauthenticated;
-	!s && i && "path" in i && i.path && (s = Yt(i.path));
+function dn(e, t) {
+	let { guest: n, protected: r } = cn(e), i = n.find((e) => "path" in e && e.path), a = r.find((e) => "index" in e && e.index), o = r.find((e) => "path" in e && e.path), s = t?.unauthenticated;
+	!s && i && "path" in i && i.path && (s = un(i.path));
 	let c = t?.afterLogin;
-	if (c || (a ? c = "/" : o && "path" in o && o.path && (c = Yt(o.path))), r.length > 0 && !s) throw Error("createAdminRouter: protected routes require redirects.unauthenticated or a guest route (access: \"guest\").");
+	if (c || (a ? c = "/" : o && "path" in o && o.path && (c = un(o.path))), r.length > 0 && !s) throw Error("createAdminRouter: protected routes require redirects.unauthenticated or a guest route (access: \"guest\").");
 	if (n.length > 0 && !c) throw Error("createAdminRouter: guest routes require redirects.afterLogin or a protected route (index or path).");
 	return {
 		loginPath: s ?? "/",
 		homePath: c ?? "/"
 	};
 }
-function Zt(e) {
+function fn(e) {
 	return "index" in e && e.index ? {
 		index: !0,
 		element: e.element
@@ -896,30 +999,30 @@ function Zt(e) {
 }
 //#endregion
 //#region src/router/createAdminRouter.tsx
-function Qt({ navItems: e, children: t, layoutProps: n, redirects: r }) {
-	let { loginPath: i, homePath: a } = Xt(t, r), { guest: o, public: s, protected: c } = qt(t), l = [];
+function pn({ navItems: e, children: t, layoutProps: n, redirects: r }) {
+	let { loginPath: i, homePath: a } = dn(t, r), { guest: o, public: s, protected: c } = cn(t), l = [];
 	for (let e of o) !("path" in e) || !e.path || l.push({
-		path: Jt(e.path),
-		element: /* @__PURE__ */ J(Wt, {
+		path: ln(e.path),
+		element: /* @__PURE__ */ J(an, {
 			redirectTo: a,
 			children: e.element
 		})
 	});
 	for (let e of s) !("path" in e) || !e.path || l.push({
-		path: Jt(e.path),
+		path: ln(e.path),
 		element: e.element
 	});
 	return c.length > 0 && l.push({
 		path: "/",
-		element: /* @__PURE__ */ J(Ut, {
+		element: /* @__PURE__ */ J(rn, {
 			redirectTo: i,
-			children: /* @__PURE__ */ J(Vt, {
+			children: /* @__PURE__ */ J(tn, {
 				navItems: e,
 				loginPath: i,
 				...n
 			})
 		}),
-		children: c.map(Zt)
+		children: c.map(fn)
 	}), l.push({
 		path: "*",
 		element: /* @__PURE__ */ J(p, {
@@ -930,8 +1033,8 @@ function Qt({ navItems: e, children: t, layoutProps: n, redirects: r }) {
 }
 //#endregion
 //#region src/app/AdminApp.tsx
-function $t({ navItems: e, routes: t, authRedirects: n, layoutProps: r, theme: i, direction: a, locale: o, labels: s }) {
-	let c = l(() => Qt({
+function mn({ navItems: e, routes: t, authRedirects: n, layoutProps: r, theme: i, direction: a, locale: o, labels: s }) {
+	let c = l(() => pn({
 		navItems: e,
 		children: t,
 		layoutProps: r,
@@ -942,7 +1045,7 @@ function $t({ navItems: e, routes: t, authRedirects: n, layoutProps: r, theme: i
 		r,
 		n
 	]);
-	return /* @__PURE__ */ J(rt, {
+	return /* @__PURE__ */ J(it, {
 		...i,
 		direction: a,
 		locale: o,
@@ -952,67 +1055,67 @@ function $t({ navItems: e, routes: t, authRedirects: n, layoutProps: r, theme: i
 }
 //#endregion
 //#region src/context/DataProvider.tsx
-var en = t(null);
-function tn({ children: e, value: t }) {
+var hn = t(null);
+function gn({ children: e, value: t }) {
 	let n = l(() => t, [t]);
-	return /* @__PURE__ */ J(en.Provider, {
+	return /* @__PURE__ */ J(hn.Provider, {
 		value: n,
 		children: e
 	});
 }
-function nn() {
-	let e = o(en);
+function _n() {
+	let e = o(hn);
 	if (!e) throw Error("useDataProvider must be used within DataProvider");
 	return e;
 }
 //#endregion
 //#region src/data/resourceHandlers.ts
-function rn(e) {
+function vn(e) {
 	return "handlers" in e ? e : { handlers: e };
 }
-function an(e, t, n) {
-	if (!(!e || !t) && !At(e, t, n)) throw Error("Forbidden");
+function yn(e, t, n) {
+	if (!(!e || !t) && !Wt(e, t, n)) throw Error("Forbidden");
 }
-function on(e, t) {
+function bn(e, t) {
 	let { can: n, guard: r, parseFormError: i } = t ?? {}, a = (t) => {
 		let n = e[t];
 		if (!n) throw Error(`Unknown resource: ${t}`);
-		return rn(n);
+		return vn(n);
 	};
 	return {
 		async getList(e, t) {
 			let { handlers: i, permissions: o } = a(e);
-			return r?.(e, "list"), an(n, o, "list"), i.getList(t);
+			return r?.(e, "list"), yn(n, o, "list"), i.getList(t);
 		},
 		async getOne(e, t, i) {
 			let { handlers: o, permissions: s } = a(e);
-			return r?.(e, "read"), an(n, s, "read"), o.getOne(t, i);
+			return r?.(e, "read"), yn(n, s, "read"), o.getOne(t, i);
 		},
 		async create(e, t) {
 			let { handlers: i, permissions: o } = a(e);
-			return r?.(e, "add"), an(n, o, "add"), i.create(t);
+			return r?.(e, "add"), yn(n, o, "add"), i.create(t);
 		},
 		async update(e, t) {
 			let { handlers: i, permissions: o } = a(e);
-			return r?.(e, "change"), an(n, o, "change"), i.update(t);
+			return r?.(e, "change"), yn(n, o, "change"), i.update(t);
 		},
 		async delete(e, t) {
 			let { handlers: i, permissions: o } = a(e);
-			return r?.(e, "delete"), an(n, o, "delete"), i.delete(t);
+			return r?.(e, "delete"), yn(n, o, "delete"), i.delete(t);
 		},
 		parseFormError: i
 	};
 }
 //#endregion
 //#region src/data/abortError.ts
-function sn(e) {
+function xn(e) {
 	if (typeof e != "object" || !e) return !1;
 	let t = e;
 	return t.name === "AbortError" || t.name === "CanceledError" || t.code === "ERR_CANCELED";
 }
 //#endregion
 //#region src/data/parseFormErrorHelpers.ts
-var cn = "Expected HTTP 400 with a JSON object such as `{ \"field_name\": [\"message\"] }` or `{ \"non_field_errors\": [\"message\"] }`.", ln = 300;
+var Sn = "Expected HTTP 400 with a JSON object such as `{ \"field_name\": [\"message\"] }` or `{ \"non_field_errors\": [\"message\"] }`.", Cn = 300;
 function Q(e) {
 	if (typeof e == "string") return [e];
 	if (Array.isArray(e)) {
@@ -1021,136 +1124,136 @@ function Q(e) {
 	}
 	return [];
 }
-function un(e) {
+function wn(e) {
 	return e.length === 1 ? e[0] : e;
 }
-function dn(e) {
+function Tn(e) {
 	return typeof e == "object" && !!e && !Array.isArray(e);
 }
-function fn(e) {
+function En(e) {
 	return typeof Response < "u" && e instanceof Response ? !0 : typeof e == "object" && !!e && typeof e.json == "function" && typeof e.status == "number" && e.headers != null;
 }
-function pn(e, t) {
+function Dn(e, t) {
 	if (t) return t;
 	if (e === null) return "(no JSON body)";
 	try {
 		let t = JSON.stringify(e);
-		return t.length > ln ? `${t.slice(0, ln)}…` : t;
+		return t.length > Cn ? `${t.slice(0, Cn)}…` : t;
 	} catch {
 		return String(e);
 	}
 }
-function mn(e, t) {
-	return `Non-standard validation response. ${cn} Received: ${pn(e, t?.hint)}`;
+function On(e, t) {
+	return `Non-standard validation response. ${Sn} Received: ${Dn(e, t?.hint)}`;
 }
-function hn(e) {
+function kn(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e.response;
 	if (!t || typeof t != "object") return null;
 	let n = t.status;
 	return typeof n == "number" && (n === 400 || n === 422) ? n : null;
 }
-function gn(e) {
+function An(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e.response;
-	return fn(t) ? t.headers.get("content-type") : null;
+	return En(t) ? t.headers.get("content-type") : null;
 }
-function _n(e) {
+function jn(e) {
 	if (!e || typeof e != "object") return null;
 	let t = e;
-	if (dn(t.body)) return t.body;
-	if (dn(t.data)) return t.data;
+	if (Tn(t.body)) return t.body;
+	if (Tn(t.data)) return t.data;
 	let n = t.response;
 	if (n && typeof n == "object" && !Array.isArray(n)) {
 		let e = n.data;
-		if (dn(e)) return e;
+		if (Tn(e)) return e;
 	}
 	return null;
 }
-function vn(e) {
-	if (dn(e)) return e;
+function Mn(e) {
+	if (Tn(e)) return e;
 	if (Array.isArray(e)) {
 		let t = Q(e);
-		return t.length ? { non_field_errors: un(t) } : null;
+		return t.length ? { non_field_errors: wn(t) } : null;
 	}
 	return null;
 }
-async function yn(e) {
-	let t = _n(e);
+async function Nn(e) {
+	let t = jn(e);
 	if (t) return t;
 	if (!e || typeof e != "object") return null;
 	let n = e.response;
-	if (!fn(n)) return null;
+	if (!En(n)) return null;
 	let r = n.headers.get("content-type");
 	if (!r || !/application\/json/i.test(r)) return null;
 	try {
-		return vn(await n.clone().json());
+		return Mn(await n.clone().json());
 	} catch {
 		return null;
 	}
 }
-function bn(e) {
+function Pn(e) {
 	return Array.isArray(e) ? e.some((e) => e && typeof e == "object" && !Array.isArray(e) && Object.values(e).some((e) => Q(e).length > 0)) : !1;
 }
-function xn(e, t, n) {
+function Fn(e, t, n) {
 	t.forEach((t, r) => {
 		if (!(!t || typeof t != "object" || Array.isArray(t))) for (let [i, a] of Object.entries(t)) {
 			let t = Q(a);
-			t.length && (n[`${e}.${r}.${i}`] = un(t));
+			t.length && (n[`${e}.${r}.${i}`] = wn(t));
 		}
 	});
 }
-function Sn(e, t) {
+function In(e, t) {
 	return {
 		fields: Object.keys(e).length ? e : void 0,
 		global: t.length ? t : void 0
 	};
 }
-var Cn = new Set(["non_field_errors", "detail"]);
-function wn(e) {
+var Ln = new Set(["non_field_errors", "detail"]);
+function Rn(e) {
 	let t = {}, n = [];
 	for (let [r, i] of Object.entries(e)) {
-		if (Cn.has(r)) {
+		if (Ln.has(r)) {
 			n.push(...Q(i));
 			continue;
 		}
-		if (bn(i)) {
-			xn(r, i, t);
+		if (Pn(i)) {
+			Fn(r, i, t);
 			continue;
 		}
 		let e = Q(i);
-		e.length && (t[r] = un(e));
+		e.length && (t[r] = wn(e));
 	}
-	return !Object.keys(t).length && !n.length ? null : Sn(t, n);
+	return !Object.keys(t).length && !n.length ? null : In(t, n);
 }
-function Tn(e, t) {
-	let n = _n(e);
-	return n ? wn(n) : null;
+function zn(e, t) {
+	let n = jn(e);
+	return n ? Rn(n) : null;
 }
-function En(e, t, n) {
-	let r = _n(e);
+function Bn(e, t, n) {
+	let r = jn(e);
 	if (!r) return null;
 	let i = n?.camelCase ?? !0, a = n?.fieldMap, o = {}, s = [];
 	n?.includeSummary && (s.push(...Q(r.title)), s.push(...Q(r.message)));
 	let c = r.errors;
 	if (c && typeof c == "object" && !Array.isArray(c)) for (let [e, t] of Object.entries(c)) {
-		let n = a?.[e] ?? (i ? kn(e) : e), r = Q(t);
-		r.length && (o[n] = un(r));
+		let n = a?.[e] ?? (i ? Un(e) : e), r = Q(t);
+		r.length && (o[n] = wn(r));
 	}
-	return !Object.keys(o).length && !s.length ? null : Sn(o, s);
+	return !Object.keys(o).length && !s.length ? null : In(o, s);
 }
-function Dn(e, t, n) {
-	let r = _n(e);
+function Vn(e, t, n) {
+	let r = jn(e);
 	if (!r) return null;
 	let i = {}, a = [], o = n?.fieldMap, s = r.errors;
 	if (Array.isArray(s)) for (let e of s) {
 		if (!e || typeof e != "object") continue;
 		let t = e, n = typeof t.path == "string" && t.path || typeof t.param == "string" && t.param || typeof t.field == "string" && t.field, r = Q(t.msg)[0] ?? Q(t.message)[0];
-		r && (n ? On(i, o?.[n] ?? n, r) : a.push(r));
+		r && (n ? Hn(i, o?.[n] ?? n, r) : a.push(r));
 	}
 	else if (s && typeof s == "object") for (let [e, t] of Object.entries(s)) {
 		let n = o?.[e] ?? e, r = Q(t);
-		r.length && (i[n] = un(r));
+		r.length && (i[n] = wn(r));
 	}
 	let c = r.details;
 	if (Array.isArray(c)) for (let e of c) {
@@ -1161,9 +1264,9 @@ function Dn(e, t, n) {
 			i[e] = r;
 		} else a.push(r);
 	}
-	return a.push(...Q(r.error)), !Object.keys(i).length && !a.length ? null : Sn(i, a);
+	return a.push(...Q(r.error)), !Object.keys(i).length && !a.length ? null : In(i, a);
 }
-function On(e, t, n) {
+function Hn(e, t, n) {
 	let r = e[t];
 	if (!r) {
 		e[t] = n;
@@ -1171,20 +1274,20 @@ function On(e, t, n) {
 	}
 	e[t] = Array.isArray(r) ? [...r, n] : [r, n];
 }
-function kn(e) {
+function Un(e) {
 	return e && e.charAt(0).toLowerCase() + e.slice(1);
 }
 //#endregion
 //#region src/data/inMemoryList.ts
-function An(e, t) {
+function Wn(e, t) {
 	return e === t || String(e) === String(t);
 }
-function jn(e, t) {
-	let n = e.find((e) => An(e.id, t));
+function Gn(e, t) {
+	let n = e.find((e) => Wn(e.id, t));
 	if (!n) throw Error("Not found");
 	return n;
 }
-function Mn(e, t) {
+function Kn(e, t) {
 	if (t.length === 0) return e;
 	let n = (e) => e === "DESC" ? -1 : 1;
 	return [...e].sort((e, r) => {
@@ -1200,33 +1303,33 @@ function Mn(e, t) {
 		return 0;
 	});
 }
-function Nn(e, t) {
+function qn(e, t) {
 	return t == null || t === "" ? !0 : Array.isArray(t) ? t.length === 0 ? !0 : Array.isArray(e) ? t.some((t) => e.includes(t)) : t.includes(e) : Array.isArray(e) ? e.includes(t) : typeof t == "string" && typeof e == "string" ? e.toLowerCase().includes(t.toLowerCase()) : e === t;
 }
-function Pn(e, t) {
-	return t ? e.filter((e) => Object.entries(t).every(([t, n]) => Nn(e[t], n))) : e;
+function Jn(e, t) {
+	return t ? e.filter((e) => Object.entries(t).every(([t, n]) => qn(e[t], n))) : e;
 }
-function Fn(e, t, n) {
+function Yn(e, t, n) {
 	let r = (t - 1) * n;
 	return {
 		data: e.slice(r, r + n),
 		total: e.length
 	};
 }
-function In(e, t) {
-	let { pagination: n, sort: r, filter: i } = t, a = Pn(e, i);
+function Xn(e, t) {
+	let { pagination: n, sort: r, filter: i } = t, a = Jn(e, i);
 	if (r) {
 		let e = Array.isArray(r) ? r : [r];
-		e.length > 0 && e[0]?.field && (a = Mn(a, e));
+		e.length > 0 && e[0]?.field && (a = Kn(a, e));
 	}
-	return n ? Fn(a, n.page, n.perPage) : {
+	return n ? Yn(a, n.page, n.perPage) : {
 		data: a,
 		total: a.length
 	};
 }
 //#endregion
 //#region src/data/createMemoryResourceHandlers.ts
-function Ln(e) {
+function Zn(e) {
 	let t = (e) => e, n = e.mapCreate ?? ((e, t) => ({
 		...e,
 		id: t
@@ -1237,21 +1340,21 @@ function Ln(e) {
 	}));
 	return {
 		async getList(n) {
-			return In(t(e.scopeList ? e.scopeList(e.getRows(), n) : e.getRows()), n);
+			return Xn(t(e.scopeList ? e.scopeList(e.getRows(), n) : e.getRows()), n);
 		},
 		async getOne(t, n) {
-			return { data: jn(e.getRows(), t) };
+			return { data: Gn(e.getRows(), t) };
 		},
 		async create(t) {
 			let r = n(t, e.nextId());
 			return e.getRows().push(r), { data: r };
 		},
 		async update({ id: t, data: n }) {
-			let i = jn(e.getRows(), t), a = r(i, n);
+			let i = Gn(e.getRows(), t), a = r(i, n);
 			return Object.assign(i, a), { data: i };
 		},
 		async delete(t) {
-			let n = e.getRows(), r = n.findIndex((e) => An(e.id, t));
+			let n = e.getRows(), r = n.findIndex((e) => Wn(e.id, t));
 			if (r < 0) return { data: null };
 			let [i] = n.splice(r, 1);
 			return e.afterDelete?.(i), { data: i };
@@ -1260,7 +1363,7 @@ function Ln(e) {
 }
 //#endregion
 //#region src/data/createRestResourceHandlers.ts
-function Rn(e) {
+function Qn(e) {
 	return {
 		async getList(t) {
 			return e.list(t);
@@ -1283,24 +1386,24 @@ function Rn(e) {
 }
 //#endregion
 //#region src/data/sortHelpers.ts
-function zn(e) {
+function $n(e) {
 	return e ? Array.isArray(e) ? e : [e] : [];
 }
-function Bn(e) {
-	let t = zn(e);
+function er(e) {
+	let t = $n(e);
 	if (t.length !== 0) return t.map((e) => e.order === "DESC" ? `-${e.field}` : e.field).join(",");
 }
-function Vn(e) {
-	let t = zn(e);
+function tr(e) {
+	let t = $n(e);
 	if (t.length !== 0) return t.map((e) => `${e.field} ${e.order === "DESC" ? "desc" : "asc"}`).join(",");
 }
-function Hn(e) {
-	let t = zn(e);
+function nr(e) {
+	let t = $n(e);
 	if (t.length !== 0) return t.map((e) => e.order === "DESC" ? `-${e.field}` : e.field).join(",");
 }
 //#endregion
 //#region src/components/AuthAlternateLink.tsx
-function Un({ prompt: e, linkText: t, to: n }) {
+function rr({ prompt: e, linkText: t, to: n }) {
 	return /* @__PURE__ */ Y(G.Paragraph, {
 		type: "secondary",
 		style: {
@@ -1319,7 +1422,7 @@ function Un({ prompt: e, linkText: t, to: n }) {
 }
 //#endregion
 //#region src/layouts/AuthPageLayout.tsx
-function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
+function ir({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 	let { token: i } = K.useToken();
 	return /* @__PURE__ */ Y(j, {
 		vertical: !0,
@@ -1340,7 +1443,7 @@ function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 					padding: 16,
 					background: i.colorBgLayout
 				},
-				children: /* @__PURE__ */ J(st, {})
+				children: /* @__PURE__ */ J(xt, {})
 			}) : null,
 			t ? /* @__PURE__ */ J("div", {
 				style: {
@@ -1350,7 +1453,7 @@ function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 				},
 				children: t
 			}) : null,
-			/* @__PURE__ */ J(lt, {
+			/* @__PURE__ */ J(Ct, {
 				style: {
 					flex: 1,
 					minHeight: 0,
@@ -1381,11 +1484,11 @@ function Wn({ children: e, brand: t, footer: n, showThemeToolbar: r = !0 }) {
 }
 //#endregion
 //#region src/pages/LoginPage.tsx
-function Gn({ title: e, description: t, logo: n, brand: r, extraFields: i, showThemeToolbar: a = !0, afterLoginPath: o = "/", alternateAuth: s, footer: c }) {
-	let { login: l } = mt(), { labels: u } = Z(), d = e ?? u.signIn, f = t === void 0 ? u.loginDescription : t, p = v();
-	return /* @__PURE__ */ J(Wn, {
+function ar({ title: e, description: t, logo: n, brand: r, extraFields: i, showThemeToolbar: a = !0, afterLoginPath: o = "/", alternateAuth: s, footer: c }) {
+	let { login: l } = Ot(), { labels: u } = Z(), d = e ?? u.signIn, f = t === void 0 ? u.loginDescription : t, p = v();
+	return /* @__PURE__ */ J(ir, {
 		brand: r ?? n,
-		footer: c ?? (s ? /* @__PURE__ */ J(Un, {
+		footer: c ?? (s ? /* @__PURE__ */ J(rr, {
 			prompt: s.prompt ?? u.noAccountPrompt,
 			linkText: s.linkText,
 			to: s.to
@@ -1446,7 +1549,7 @@ function Gn({ title: e, description: t, logo: n, brand: r, extraFields: i, showT
 }
 //#endregion
 //#region src/pages/PlaceholderPage.tsx
-function Kn({ title: e }) {
+function or({ title: e }) {
 	return /* @__PURE__ */ J(G.Title, {
 		level: 3,
 		style: { marginTop: 0 },
@@ -1455,7 +1558,7 @@ function Kn({ title: e }) {
 }
 //#endregion
 //#region src/components/AppHub.tsx
-function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPlaceholder: i, className: a, maxWidth: o = 960, loading: s = !1 }) {
+function sr({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPlaceholder: i, className: a, maxWidth: o = 960, loading: s = !1 }) {
 	let c = v(), { token: u } = K.useToken(), [f, p] = d(""), { labels: m } = Z(), h = (e) => {
 		if (n) {
 			n(e);
@@ -1468,7 +1571,7 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 			return;
 		}
 		c(e.path);
-	}, _ = f.trim(), y = l(() => t && _ ? Tt(t, _) : [], [t, _]), b = !!(t && _);
+	}, _ = f.trim(), y = l(() => t && _ ? zt(t, _) : [], [t, _]), b = !!(t && _);
 	return /* @__PURE__ */ Y("div", {
 		className: a,
 		style: {
@@ -1482,7 +1585,7 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 				maxWidth: 480,
 				margin: "0 auto 24px"
 			},
-			children: /* @__PURE__ */ J(ct, {
+			children: /* @__PURE__ */ J(St, {
 				value: f,
 				onChange: p,
 				placeholder: i ?? m.searchMenusAcrossApps,
@@ -1516,7 +1619,7 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 							},
 							children: /* @__PURE__ */ J(t, {})
 						}) : void 0,
-						title: St(e),
+						title: It(e),
 						description: e.group
 					})
 				});
@@ -1561,7 +1664,7 @@ function qn({ apps: e, menuItems: t, onAppClick: n, onMenuClick: r, menuSearchPl
 }
 //#endregion
 //#region src/components/AppLauncherButton.tsx
-function Jn({ hubPath: e = "/", label: t, onClick: n }) {
+function cr({ hubPath: e = "/", label: t, onClick: n }) {
 	let r = v(), { labels: i } = Z();
 	return /* @__PURE__ */ J(T, {
 		type: "text",
@@ -1578,7 +1681,7 @@ function Jn({ hubPath: e = "/", label: t, onClick: n }) {
 }
 //#endregion
 //#region src/crud/utils/sortQueryParam.ts
-function Yn(e) {
+function lr(e) {
 	if (!e) return [];
 	let t = [];
 	for (let n of e.split(",").map((e) => e.trim()).filter(Boolean)) {
@@ -1602,17 +1705,17 @@ function Yn(e) {
 	}
 	return t;
 }
-function Xn(e) {
+function ur(e) {
 	return e.length === 0 ? null : e.map((e) => e.order === "DESC" ? `-${e.field}` : e.field).join(",");
 }
-function Zn(e) {
+function dr(e) {
 	return new Map(e.map((e, t) => [e.field, t + 1]));
 }
 //#endregion
 //#region src/crud/context/ListContext.tsx
-var Qn = t(null);
-function $n({ children: e, toggleSort: t, sort: n }) {
-	let [r, i] = d([]), o = l(() => new Set(n.map((e) => e.field)), [n]), s = l(() => new Map(n.map((e) => [e.field, e.order])), [n]), c = l(() => Zn(n), [n]), u = a((e) => (i((t) => {
+var fr = t(null);
+function pr({ children: e, toggleSort: t, sort: n }) {
+	let [r, i] = d([]), o = l(() => new Set(n.map((e) => e.field)), [n]), s = l(() => new Map(n.map((e) => [e.field, e.order])), [n]), c = l(() => dr(n), [n]), u = a((e) => (i((t) => {
 		let n = t.findIndex((t) => t.key === e.key);
 		if (n < 0) return [...t, e];
 		if (t[n] === e) return t;
@@ -1635,23 +1738,23 @@ function $n({ children: e, toggleSort: t, sort: n }) {
 		c,
 		u
 	]);
-	return /* @__PURE__ */ J(Qn.Provider, {
+	return /* @__PURE__ */ J(fr.Provider, {
 		value: f,
 		children: e
 	});
 }
-function er() {
-	let e = o(Qn);
+function mr() {
+	let e = o(fr);
 	if (!e) throw Error("Column components must be used within ResourceList");
 	return e;
 }
-function tr(e) {
-	let { registerColumn: t } = er();
+function hr(e) {
+	let { registerColumn: t } = mr();
 	s(() => t(e), [t, e]);
 }
 //#endregion
 //#region src/crud/utils/useDebouncedValue.ts
-function nr(e, t) {
+function gr(e, t) {
 	let [n, r] = d(e);
 	return s(() => {
 		if (t <= 0) {
@@ -1664,18 +1767,18 @@ function nr(e, t) {
 }
 //#endregion
 //#region src/crud/filters/TextFilter.tsx
-var rr = 300;
-function ir(e) {
+var _r = 300;
+function vr(e) {
 	if (!(e == null || e === "")) return String(e);
 }
-function ar({ value: e, onChange: t, placeholder: n, debounceMs: r }) {
-	let [i, a] = d(() => e ?? ""), o = nr(i, r);
+function yr({ value: e, onChange: t, placeholder: n, debounceMs: r }) {
+	let [i, a] = d(() => e ?? ""), o = gr(i, r);
 	return s(() => {
 		a(e ?? "");
 	}, [e]), s(() => {
 		if (r <= 0 || o !== i) return;
-		let n = ir(o);
-		n !== ir(e) && t(n);
+		let n = vr(o);
+		n !== vr(e) && t(n);
 	}, [
 		o,
 		i,
@@ -1688,18 +1791,18 @@ function ar({ value: e, onChange: t, placeholder: n, debounceMs: r }) {
 		value: i,
 		onChange: (e) => {
 			let n = e.target.value;
-			a(n), (r <= 0 || n === "") && t(ir(n));
+			a(n), (r <= 0 || n === "") && t(vr(n));
 		},
 		style: { minWidth: 160 }
 	});
 }
-function or({ source: e, label: t, placeholder: n, debounceMs: r }) {
-	let i = lr(), a = r ?? i?.textFilterDebounceMs ?? 300;
-	return ur(l(() => ({
+function br({ source: e, label: t, placeholder: n, debounceMs: r }) {
+	let i = Cr(), a = r ?? i?.textFilterDebounceMs ?? 300;
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: r, onChange: i }) => /* @__PURE__ */ J(ar, {
+		render: ({ value: r, onChange: i }) => /* @__PURE__ */ J(yr, {
 			value: r,
 			onChange: i,
 			placeholder: n ?? t ?? e,
@@ -1714,8 +1817,8 @@ function or({ source: e, label: t, placeholder: n, debounceMs: r }) {
 }
 //#endregion
 //#region src/crud/context/FilterContext.tsx
-var sr = t(null);
-function cr({ children: e, values: t, setFilterValue: n, setFilterValues: r, clearFilters: i, textFilterDebounceMs: o = 300 }) {
+var xr = t(null);
+function Sr({ children: e, values: t, setFilterValue: n, setFilterValues: r, clearFilters: i, textFilterDebounceMs: o = 300 }) {
 	let [s, c] = d([]), u = a((e) => (c((t) => {
 		let n = t.findIndex((t) => t.key === e.key);
 		if (n < 0) return [...t, e];
@@ -1741,25 +1844,25 @@ function cr({ children: e, values: t, setFilterValue: n, setFilterValues: r, cle
 		u,
 		o
 	]);
-	return /* @__PURE__ */ J(sr.Provider, {
+	return /* @__PURE__ */ J(xr.Provider, {
 		value: f,
 		children: e
 	});
 }
-function lr() {
-	return o(sr);
+function Cr() {
+	return o(xr);
 }
-function ur(e) {
-	let t = lr()?.registerFilter;
+function wr(e) {
+	let t = Cr()?.registerFilter;
 	s(() => {
 		if (t) return t(e);
 	}, [t, e]);
 }
 //#endregion
 //#region src/crud/context/FormContext.tsx
-var dr = t(null);
-function fr({ children: e, resource: t, isNew: n, disabled: r }) {
-	return /* @__PURE__ */ J(dr.Provider, {
+var Tr = t(null);
+function Er({ children: e, resource: t, isNew: n, disabled: r }) {
+	return /* @__PURE__ */ J(Tr.Provider, {
 		value: {
 			resource: t,
 			isNew: n,
@@ -1768,35 +1871,35 @@ function fr({ children: e, resource: t, isNew: n, disabled: r }) {
 		children: e
 	});
 }
-function pr() {
-	return o(dr);
+function Dr() {
+	return o(Tr);
 }
 //#endregion
 //#region src/crud/context/FormSectionContext.tsx
-var mr = t(null);
-function hr({ sourcesRef: e, children: t }) {
-	return /* @__PURE__ */ J(mr.Provider, {
+var Or = t(null);
+function kr({ sourcesRef: e, children: t }) {
+	return /* @__PURE__ */ J(Or.Provider, {
 		value: e,
 		children: t
 	});
 }
-function gr() {
-	return o(mr);
+function Ar() {
+	return o(Or);
 }
 //#endregion
 //#region src/crud/context/PayloadFieldsContext.tsx
-var _r = t(null);
-function vr({ children: e, fieldsRef: t }) {
-	return /* @__PURE__ */ J(_r.Provider, {
+var jr = t(null);
+function Mr({ children: e, fieldsRef: t }) {
+	return /* @__PURE__ */ J(jr.Provider, {
 		value: t,
 		children: e
 	});
 }
-function yr() {
-	return o(_r);
+function Nr() {
+	return o(jr);
 }
-function br(e, t = !0) {
-	let n = yr();
+function Pr(e, t = !0) {
+	let n = Nr();
 	s(() => {
 		if (!(!t || !n)) return n.current.add(e), () => {
 			n.current.delete(e);
@@ -1807,8 +1910,8 @@ function br(e, t = !0) {
 		t
 	]);
 }
-function xr(e, t = !0) {
-	let n = gr();
+function Fr(e, t = !0) {
+	let n = Ar();
 	s(() => {
 		if (!(!t || !n)) return n.current.add(e), () => {
 			n.current.delete(e);
@@ -1821,18 +1924,18 @@ function xr(e, t = !0) {
 }
 //#endregion
 //#region src/crud/context/InlineFieldsRegistry.tsx
-var Sr = t(null);
-function Cr({ children: e, registryRef: t }) {
-	return /* @__PURE__ */ J(Sr.Provider, {
+var Ir = t(null);
+function Lr({ children: e, registryRef: t }) {
+	return /* @__PURE__ */ J(Ir.Provider, {
 		value: t,
 		children: e
 	});
 }
-function wr() {
-	return o(Sr);
+function Rr() {
+	return o(Ir);
 }
-function Tr(e, t, n, r, i = !0) {
-	let a = wr();
+function zr(e, t, n, r, i = !0) {
+	let a = Rr();
 	s(() => {
 		if (!(!i || !a)) return a.current.set(e, {
 			field: e,
@@ -1853,7 +1956,7 @@ function Tr(e, t, n, r, i = !0) {
 }
 //#endregion
 //#region src/crud/FormGlobalErrorsAlert.tsx
-function Er({ errors: e }) {
+function Br({ errors: e }) {
 	let { labels: t } = Z();
 	return e.length ? e.length === 1 ? /* @__PURE__ */ J(x, {
 		type: "error",
@@ -1876,69 +1979,69 @@ function Er({ errors: e }) {
 }
 //#endregion
 //#region src/crud/utils/formErrors.ts
-function Dr(e, t = "Please fix the errors below.") {
+function Vr(e, t = "Please fix the errors below.") {
 	e.warning(t);
 }
-function Or(e) {
+function Hr(e) {
 	return e ? Array.isArray(e) ? e : [e] : [];
 }
-function kr(e) {
+function Ur(e) {
 	return Array.isArray(e) ? e.join(", ") : e;
 }
-function Ar(e, t, n) {
+function Wr(e, t, n) {
 	if (t.has(e)) return !0;
 	let r = e.match(/^([^.]+)\.(\d+)\.([^.]+)$/);
 	if (!r) return !1;
 	let [, i, , a] = r;
 	return n.get(i)?.sources.includes(a) ?? !1;
 }
-function jr(e, t, n) {
-	let r = {}, i = [...Or(e.global)];
-	for (let [a, o] of Object.entries(e.fields ?? {})) Ar(a, t, n) ? r[a] = o : i.push(kr(o));
+function Gr(e, t, n) {
+	let r = {}, i = [...Hr(e.global)];
+	for (let [a, o] of Object.entries(e.fields ?? {})) Wr(a, t, n) ? r[a] = o : i.push(Ur(o));
 	return {
 		fieldErrors: r,
 		globalErrors: i
 	};
 }
-function Mr(e, t) {
+function Kr(e, t) {
 	for (let [n, r] of Object.entries(t)) e.setError(n, {
 		type: "server",
-		message: kr(r)
+		message: Ur(r)
 	});
 }
-function Nr(e) {
-	let t = gn(e);
+function qr(e) {
+	let t = An(e);
 	if (t && !/application\/json/i.test(t)) return `non-JSON response (Content-Type: ${t})`;
 }
-async function Pr(e, t, n, r, i) {
-	let a = await yn(n);
+async function Jr(e, t, n, r, i) {
+	let a = await Nn(n);
 	if (a != null) {
 		let n = e.parseFormError?.({ body: a }, r);
 		if (n) {
 			let e = new Set(i.payloadFields), r = /* @__PURE__ */ new Map();
 			for (let e of i.inlineRegistry) r.set(e.field, e);
-			let { fieldErrors: a, globalErrors: o } = jr(n, e, r);
-			if (Object.keys(a).length || o.length) return Mr(t, a), {
+			let { fieldErrors: a, globalErrors: o } = Gr(n, e, r);
+			if (Object.keys(a).length || o.length) return Kr(t, a), {
 				handled: !0,
 				globalErrors: o
 			};
 		}
 		return {
 			handled: !0,
-			globalErrors: [mn(a)]
+			globalErrors: [On(a)]
 		};
 	}
-	return hn(n) == null ? {
+	return kn(n) == null ? {
 		handled: !1,
 		globalErrors: []
 	} : {
 		handled: !0,
-		globalErrors: [mn(null, { hint: Nr(n) })]
+		globalErrors: [On(null, { hint: qr(n) })]
 	};
 }
 //#endregion
 //#region src/crud/utils/getFormValue.ts
-function Fr(e, t) {
+function Yr(e, t) {
 	let n = t.split("."), r = e;
 	for (let e of n) {
 		if (typeof r != "object" || !r) return;
@@ -1948,7 +2051,7 @@ function Fr(e, t) {
 }
 //#endregion
 //#region src/crud/utils/setFormValue.ts
-function Ir(e, t, n) {
+function Xr(e, t, n) {
 	let r = t.split("."), i = e;
 	for (let e = 0; e < r.length - 1; e++) {
 		let t = r[e], n = i[t];
@@ -1958,25 +2061,25 @@ function Ir(e, t, n) {
 }
 //#endregion
 //#region src/crud/utils/buildFormPayload.ts
-function Lr(e, t) {
+function Zr(e, t) {
 	if (t.length === 0) return { ...e };
 	let n = {};
 	for (let r of t) {
-		let t = Fr(e, r);
-		t !== void 0 && Ir(n, r, t);
+		let t = Yr(e, r);
+		t !== void 0 && Xr(n, r, t);
 	}
 	return n;
 }
 //#endregion
 //#region src/crud/utils/buildInlineRowsPayload.ts
-function Rr(e, t, n) {
+function Qr(e, t, n) {
 	if (!Array.isArray(e)) return [];
 	let r = e.map((e) => {
 		if (!e || typeof e != "object") return {};
 		let n = e, r = {};
 		for (let e of t) {
-			let t = Fr(n, e);
-			t !== void 0 && Ir(r, e, t);
+			let t = Yr(n, e);
+			t !== void 0 && Xr(r, e, t);
 		}
 		let i = n.id;
 		return i != null && (r.id = i), r;
@@ -1985,37 +2088,37 @@ function Rr(e, t, n) {
 }
 //#endregion
 //#region src/crud/utils/hasUploadValues.ts
-function zr(e) {
-	return e instanceof Blob ? !0 : Array.isArray(e) ? e.some(zr) : e && typeof e == "object" ? Object.values(e).some(zr) : !1;
+function $r(e) {
+	return e instanceof Blob ? !0 : Array.isArray(e) ? e.some($r) : e && typeof e == "object" ? Object.values(e).some($r) : !1;
 }
 //#endregion
 //#region src/crud/utils/uploadReferenceUtils.ts
-function Br(e) {
+function ei(e) {
 	return /^https?:\/\//i.test(e) || e.startsWith("/media/");
 }
-function Vr(e, t) {
+function ti(e, t) {
 	if (!t) return e;
-	if (typeof e == "string") return Br(e) ? void 0 : e;
-	if (Array.isArray(e)) return e.map((e) => Vr(e, t)).filter((e) => e !== void 0);
+	if (typeof e == "string") return ei(e) ? void 0 : e;
+	if (Array.isArray(e)) return e.map((e) => ti(e, t)).filter((e) => e !== void 0);
 	if (e && typeof e == "object" && !(e instanceof Blob)) {
 		let n = {};
 		for (let [r, i] of Object.entries(e)) {
-			let e = Vr(i, t);
+			let e = ti(i, t);
 			e !== void 0 && (n[r] = e);
 		}
 		return n;
 	}
 	return e;
 }
-function Hr(e, t = !0) {
-	return Vr(e, t);
+function ni(e, t = !0) {
+	return ti(e, t);
 }
 //#endregion
 //#region src/crud/utils/toFormData.ts
-function Ur(e, t) {
+function ri(e, t) {
 	return /\[[0-9]+\]$/.test(e) ? `${e}${t}` : `${e}.${t}`;
 }
-function Wr(e, t, n, r) {
+function ii(e, t, n, r) {
 	if (n !== void 0) {
 		if (n === null) {
 			e.append(t, "");
@@ -2030,47 +2133,47 @@ function Wr(e, t, n, r) {
 			return;
 		}
 		if (typeof n == "string") {
-			if (r.skipExistingUploadUrls && Br(n)) return;
+			if (r.skipExistingUploadUrls && ei(n)) return;
 			e.append(t, n);
 			return;
 		}
 		if (Array.isArray(n)) {
 			n.forEach((n, i) => {
-				Wr(e, `${t}[${i}]`, n, r);
+				ii(e, `${t}[${i}]`, n, r);
 			});
 			return;
 		}
 		if (typeof n == "object") {
-			for (let [i, a] of Object.entries(n)) Wr(e, Ur(t, i), a, r);
+			for (let [i, a] of Object.entries(n)) ii(e, ri(t, i), a, r);
 			return;
 		}
 		e.append(t, String(n));
 	}
 }
-function Gr(e, t) {
+function ai(e, t) {
 	let n = { skipExistingUploadUrls: t?.skipExistingUploadUrls ?? !0 }, r = new FormData();
-	for (let [t, i] of Object.entries(e)) Wr(r, t, i, n);
+	for (let [t, i] of Object.entries(e)) ii(r, t, i, n);
 	return r;
 }
 //#endregion
 //#region src/crud/utils/prepareFormSubmitBody.ts
-function Kr(e, t) {
+function oi(e, t) {
 	let n = t?.skipExistingUploadUrls ?? !0;
-	return zr(e) ? Gr(e, t) : Hr(e, n);
+	return $r(e) ? ai(e, t) : ni(e, n);
 }
 //#endregion
 //#region src/crud/utils/buildResourceFormSubmitBody.ts
-function qr(e, t, n, r) {
-	let i = Lr(e, t);
+function si(e, t, n, r) {
+	let i = Zr(e, t);
 	if (n) for (let t of n) {
 		let n = e[t.field], r = t.payloadKey ?? t.field;
-		i[r] = Rr(n, t.sources, { transformRows: t.transformRows });
+		i[r] = Qr(n, t.sources, { transformRows: t.transformRows });
 	}
-	return Kr(i, r);
+	return oi(i, r);
 }
 //#endregion
 //#region src/crud/utils/useAbortableEffect.ts
-function Jr(e, t) {
+function ci(e, t) {
 	s(() => {
 		let t = new AbortController();
 		return e(t.signal), () => t.abort();
@@ -2078,7 +2181,7 @@ function Jr(e, t) {
 }
 //#endregion
 //#region src/crud/utils/useFormRecord.ts
-function Yr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, defaultValues: s, enabled: c = !0 }) {
+function li({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, defaultValues: s, enabled: c = !0 }) {
 	let [l, u] = d(!r), { labels: f } = Z(), [p, m] = d(0), h = a(async (a) => {
 		if (r || !n) {
 			s ? i.reset({ ...s }) : i.reset({}), u(!1);
@@ -2090,7 +2193,7 @@ function Yr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, defaultV
 			if (a?.aborted) return;
 			i.reset(r.data), m((e) => e + 1);
 		} catch (e) {
-			sn(e) || o.error(e instanceof Error ? e.message : f.loadFailed);
+			xn(e) || o.error(e instanceof Error ? e.message : f.loadFailed);
 		} finally {
 			a?.aborted || u(!1);
 		}
@@ -2104,20 +2207,20 @@ function Yr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, defaultV
 		s,
 		f
 	]);
-	return Jr((e) => {
+	return ci((e) => {
 		if (c) return h(e);
 	}, [c, h]), {
 		loading: l,
 		formVersion: p
 	};
 }
-function Xr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, modal: s, payloadFieldsRef: c, inlineRegistryRef: l, setGlobalErrors: u, onSuccess: f }) {
+function ui({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, modal: s, payloadFieldsRef: c, inlineRegistryRef: l, setGlobalErrors: u, onSuccess: f }) {
 	let [p, m] = d(!1), { labels: h } = Z();
 	return {
 		onSubmit: a(async (a) => {
 			u([]), m(!0);
 			try {
-				let i = qr(a, Array.from(c.current), l.current.values()), o, u;
+				let i = si(a, Array.from(c.current), l.current.values()), o, u;
 				if (r) o = (await e.create(t, i)).data, u = h.created;
 				else if (n) o = (await e.update(t, {
 					id: n,
@@ -2135,7 +2238,7 @@ function Xr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, modal: s
 					}
 				});
 			} catch (n) {
-				let { handled: a, globalErrors: s } = await Pr(e, i, n, {
+				let { handled: a, globalErrors: s } = await Jr(e, i, n, {
 					resource: t,
 					mutation: r ? "create" : "update",
 					inlineFieldPaths: Array.from(l.current.keys())
@@ -2143,7 +2246,7 @@ function Xr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, modal: s
 					payloadFields: c.current,
 					inlineRegistry: l.current.values()
 				});
-				a ? (u(s), Dr(o, h.fixErrorsBelow)) : (u([]), o.error(n instanceof Error ? n.message : h.saveFailed));
+				a ? (u(s), Vr(o, h.fixErrorsBelow)) : (u([]), o.error(n instanceof Error ? n.message : h.saveFailed));
 			} finally {
 				m(!1);
 			}
@@ -2166,8 +2269,8 @@ function Xr({ dp: e, resource: t, id: n, isNew: r, form: i, message: o, modal: s
 }
 //#endregion
 //#region src/crud/ResourceRecordForm.tsx
-function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0, canSave: o = !0, onCancel: s, cancelHref: c, onSuccess: l, loadingMode: p = "overlay", readOnly: m }) {
-	let { labels: h } = Z(), g = t === "new" || !t, _ = g ? void 0 : t, v = nn(), { message: y, modal: b } = S.useApp(), x = u(/* @__PURE__ */ new Set()), C = u(/* @__PURE__ */ new Map()), [w, E] = d([]), D = Me({ defaultValues: i }), { loading: O, formVersion: k } = Yr({
+function di({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0, canSave: o = !0, onCancel: s, cancelHref: c, onSuccess: l, loadingMode: p = "overlay", readOnly: m }) {
+	let { labels: h } = Z(), g = t === "new" || !t, _ = g ? void 0 : t, v = _n(), { message: y, modal: b } = S.useApp(), x = u(/* @__PURE__ */ new Set()), C = u(/* @__PURE__ */ new Map()), [w, E] = d([]), D = Ne({ defaultValues: i }), { loading: O, formVersion: k } = li({
 		dp: v,
 		resource: e,
 		id: _,
@@ -2176,7 +2279,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 		message: y,
 		defaultValues: i,
 		enabled: a
-	}), { onSubmit: A, saving: ee } = Xr({
+	}), { onSubmit: A, saving: ee } = ui({
 		dp: v,
 		resource: e,
 		id: _,
@@ -2188,24 +2291,24 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 		inlineRegistryRef: C,
 		setGlobalErrors: E,
 		onSuccess: l
-	}), j = Fe({
+	}), j = Ie({
 		control: D.control,
 		disabled: !m
 	}), N = !g && !!m?.(j ?? D.getValues()), P = O || ee, F = !g && !D.formState.isDirty, I = () => {
 		D.handleSubmit(A, () => {
-			Dr(y, h.fixErrorsBelow);
+			Vr(y, h.fixErrorsBelow);
 		})();
 	}, L = /* @__PURE__ */ J(T, {
 		disabled: P,
 		onClick: c ? void 0 : s,
 		children: N ? h.back : h.cancel
-	}), R = /* @__PURE__ */ J(fr, {
+	}), R = /* @__PURE__ */ J(Er, {
 		resource: e,
 		isNew: g,
 		disabled: N,
-		children: /* @__PURE__ */ J(vr, {
+		children: /* @__PURE__ */ J(Mr, {
 			fieldsRef: x,
-			children: /* @__PURE__ */ J(Cr, {
+			children: /* @__PURE__ */ J(Lr, {
 				registryRef: C,
 				children: /* @__PURE__ */ Y("div", {
 					style: { position: "relative" },
@@ -2219,7 +2322,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 							zIndex: 1
 						},
 						children: /* @__PURE__ */ J(U, {})
-					}) : null, /* @__PURE__ */ n(Ae, {
+					}) : null, /* @__PURE__ */ n(je, {
 						...D,
 						key: k
 					}, /* @__PURE__ */ Y(M, {
@@ -2230,7 +2333,7 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 							pointerEvents: P ? "none" : void 0
 						} : void 0,
 						children: [
-							/* @__PURE__ */ J(Er, { errors: w }),
+							/* @__PURE__ */ J(Br, { errors: w }),
 							r,
 							/* @__PURE__ */ J(M.Item, {
 								style: {
@@ -2258,8 +2361,8 @@ function Zr({ resource: e, id: t, children: r, defaultValues: i, enabled: a = !0
 }
 //#endregion
 //#region src/crud/ResourceFormModal.tsx
-function Qr({ resource: e, editId: t, onClose: n, children: r, title: i, permissions: a, defaultValues: o, width: s = 560, onSuccess: c }) {
-	let l = t === "new", u = t != null, d = yt(), f = i ?? (l ? `New ${e}` : `Edit ${e}`), p = a ? At(d, a, l ? "add" : "change") : !0;
+function fi({ resource: e, editId: t, onClose: n, children: r, title: i, permissions: a, defaultValues: o, width: s = 560, onSuccess: c }) {
+	let l = t === "new", u = t != null, d = Nt(), f = i ?? (l ? `New ${e}` : `Edit ${e}`), p = a ? Wt(d, a, l ? "add" : "change") : !0;
 	return /* @__PURE__ */ J(B, {
 		open: u,
 		title: f,
@@ -2268,7 +2371,7 @@ function Qr({ resource: e, editId: t, onClose: n, children: r, title: i, permiss
 		destroyOnHidden: !0,
 		width: s,
 		maskClosable: !1,
-		children: /* @__PURE__ */ J(S, { children: /* @__PURE__ */ J(Zr, {
+		children: /* @__PURE__ */ J(S, { children: /* @__PURE__ */ J(di, {
 			resource: e,
 			id: t ?? void 0,
 			enabled: u,
@@ -2285,7 +2388,7 @@ function Qr({ resource: e, editId: t, onClose: n, children: r, title: i, permiss
 }
 //#endregion
 //#region src/crud/ListActionsBar.tsx
-function $r({ selectedCount: e, total: t, allPageSelected: n, allMatchingSelected: r, onSelectAllMatching: i, onClearSelection: o, actions: s, onExecute: c, selectedIds: u, running: f = !1 }) {
+function pi({ selectedCount: e, total: t, allPageSelected: n, allMatchingSelected: r, onSelectAllMatching: i, onClearSelection: o, actions: s, onExecute: c, selectedIds: u, running: f = !1 }) {
 	let { labels: p, t: m } = Z(), [h, g] = d(), _ = l(() => s.map((e) => ({
 		value: e.key,
 		label: e.label
@@ -2359,14 +2462,14 @@ function $r({ selectedCount: e, total: t, allPageSelected: n, allMatchingSelecte
 }
 //#endregion
 //#region src/crud/types.ts
-var ei = new Set([
+var mi = new Set([
 	"page",
 	"perPage",
 	"sort",
 	"create",
 	"edit"
-]), ti = 1, ni = 10;
-function ri(e) {
+]), hi = 1, gi = 10;
+function _i(e) {
 	if (e.includes(",")) {
 		let t = e.split(",").map((e) => e.trim()), n = t.map(Number);
 		return n.every((e) => Number.isFinite(e)) ? n : t;
@@ -2374,16 +2477,16 @@ function ri(e) {
 	let t = Number(e);
 	return e !== "" && Number.isFinite(t) && String(t) === e ? t : e === "true" ? !0 : e === "false" ? !1 : e;
 }
-function ii(e) {
+function vi(e) {
 	return e == null || e === "" ? null : Array.isArray(e) ? e.length === 0 ? null : e.map(String).join(",") : String(e);
 }
-function ai(e) {
+function yi(e) {
 	let [t, n] = b(), r = l(() => {
-		let n = t.get("page"), r = t.get("perPage"), i = n ? Math.max(1, Number(n) || ti) : ti, a = r ? Math.max(1, Number(r) || ni) : ni, o = t.getAll("sort"), s = o.length > 0 ? o.flatMap((e) => Yn(e)) : Yn(t.get("sort")), c = { ...e };
+		let n = t.get("page"), r = t.get("perPage"), i = n ? Math.max(1, Number(n) || hi) : hi, a = r ? Math.max(1, Number(r) || gi) : gi, o = t.getAll("sort"), s = o.length > 0 ? o.flatMap((e) => lr(e)) : lr(t.get("sort")), c = { ...e };
 		return t.forEach((e, n) => {
-			if (ei.has(n)) return;
+			if (mi.has(n)) return;
 			let r = c[n];
-			r === void 0 ? t.getAll(n).length > 1 ? c[n] = t.getAll(n).map(ri) : c[n] = ri(e) : c[n] = [...Array.isArray(r) ? r : [r], ri(e)];
+			r === void 0 ? t.getAll(n).length > 1 ? c[n] = t.getAll(n).map(_i) : c[n] = _i(e) : c[n] = [...Array.isArray(r) ? r : [r], _i(e)];
 		}), {
 			page: i,
 			perPage: a,
@@ -2401,7 +2504,7 @@ function ai(e) {
 		i((t) => {
 			for (let [n, r] of Object.entries(e)) {
 				t.delete(n);
-				let e = ii(r);
+				let e = vi(r);
 				e != null && t.set(n, e);
 			}
 			t.delete("page");
@@ -2415,19 +2518,19 @@ function ai(e) {
 		},
 		setPerPage: (e) => {
 			i((t) => {
-				e === ni ? t.delete("perPage") : t.set("perPage", String(e)), t.delete("page");
+				e === gi ? t.delete("perPage") : t.set("perPage", String(e)), t.delete("page");
 			});
 		},
 		setSort: (e) => {
 			i((t) => {
 				t.delete("sort");
-				let n = Xn(e);
+				let n = ur(e);
 				n && t.set("sort", n);
 			});
 		},
 		toggleSort: (e) => {
 			i((t) => {
-				let n = t.getAll("sort").flatMap((e) => Yn(e)), r = n.findIndex((t) => t.field === e), i;
+				let n = t.getAll("sort").flatMap((e) => lr(e)), r = n.findIndex((t) => t.field === e), i;
 				i = r < 0 ? [...n, {
 					field: e,
 					order: "ASC"
@@ -2435,7 +2538,7 @@ function ai(e) {
 					...e,
 					order: "DESC"
 				} : e) : n.filter((e, t) => t !== r), t.delete("sort");
-				let a = Xn(i);
+				let a = ur(i);
 				a && t.set("sort", a);
 			});
 		},
@@ -2443,9 +2546,9 @@ function ai(e) {
 		patchFilters: o,
 		setFilters: (e) => {
 			i((t) => {
-				for (let e of [...t.keys()]) ei.has(e) || t.delete(e);
+				for (let e of [...t.keys()]) mi.has(e) || t.delete(e);
 				for (let [n, r] of Object.entries(e)) {
-					let e = ii(r);
+					let e = vi(r);
 					e != null && t.set(n, e);
 				}
 				t.delete("page");
@@ -2469,50 +2572,21 @@ function ai(e) {
 	}), [i, o])];
 }
 //#endregion
-//#region src/crud/utils/listFilterStorage.ts
-var oi = "ding-list-filters:";
-function si(e) {
-	return `${oi}${e}`;
-}
-function ci(e) {
-	try {
-		let t = localStorage.getItem(si(e));
-		if (!t) return null;
-		let n = JSON.parse(t);
-		return !n || typeof n != "object" || Array.isArray(n) ? null : n;
-	} catch {
-		return null;
-	}
-}
-function li(e, t) {
-	try {
-		localStorage.setItem(si(e), JSON.stringify(t));
-	} catch {}
-}
-function ui(e) {
-	return e == null || e === "" ? !1 : Array.isArray(e) ? e.length > 0 : !0;
-}
-function di(e) {
-	let t = {};
-	for (let [n, r] of Object.entries(e)) ui(r) && (t[n] = r);
-	return t;
-}
-//#endregion
 //#region src/crud/ResourceList.tsx
-var fi = t(null);
-function pi() {
-	return o(fi);
+var bi = t(null);
+function xi() {
+	return o(bi);
 }
-function mi(e) {
+function Si(e) {
 	return e == null || e === "" ? "—" : String(e);
 }
-function hi(e, t) {
+function Ci(e, t) {
 	if (e.length === 0 || !t.showEdit && !t.showQuickEdit) return e;
 	let [n, ...r] = e, i = n.render;
 	return [{
 		...n,
 		render: (e, n, r) => {
-			let a = i ? i(e, n, r) : mi(e);
+			let a = i ? i(e, n, r) : Si(e);
 			return t.showEdit ? /* @__PURE__ */ J(f, {
 				to: `${t.pathPrefix}/${String(n.id)}`,
 				className: "ding-admin-row-edit-link",
@@ -2532,8 +2606,8 @@ function hi(e, t) {
 		}
 	}, ...r];
 }
-function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "page", formChildren: o, actions: s, rowActions: p, headerExtra: m, bulkActions: h, bulkDelete: g = !0, bulkActionsEnabled: _ = !0, permissions: v, queryState: y, queryActions: b }) {
-	let x = nn(), C = yt(), { message: w, modal: D } = S.useApp(), { labels: O, t: k } = Z(), { token: A } = K.useToken(), { columns: ee, sortOrders: j, sortPriorities: M } = er(), N = u(null), [P, F] = d(), [I, L] = d(!1), [R, z] = d([]), [B, ne] = d(0), [re, ie] = d(() => /* @__PURE__ */ new Set()), [V, U] = d(!1), ae = r ?? `${n}/new`, oe = At(C, v, "add"), ce = At(C, v, "change"), le = At(C, v, "delete"), W = ce && (i === "page" || i === "both") && s?.edit !== !1, ue = ce && (i === "modal" || i === "both") && s?.quickEdit !== !1, de = le && s?.delete !== !1, fe = W || ue || de || p, he = a(() => {
+function wi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "page", formChildren: o, actions: s, rowActions: p, headerExtra: m, bulkActions: h, bulkDelete: g = !0, bulkActionsEnabled: _ = !0, permissions: v, queryState: y, queryActions: b }) {
+	let x = _n(), C = Nt(), { message: w, modal: D } = S.useApp(), { labels: O, t: k } = Z(), { token: A } = K.useToken(), { columns: ee, sortOrders: j, sortPriorities: M } = mr(), N = u(null), [P, F] = d(), [I, L] = d(!1), [R, z] = d([]), [B, ne] = d(0), [re, ie] = d(() => /* @__PURE__ */ new Set()), [V, U] = d(!1), ae = r ?? `${n}/new`, oe = Wt(C, v, "add"), ce = Wt(C, v, "change"), le = Wt(C, v, "delete"), W = ce && (i === "page" || i === "both") && s?.edit !== !1, ue = ce && (i === "modal" || i === "both") && s?.quickEdit !== !1, de = le && s?.delete !== !1, fe = W || ue || de || p, he = a(() => {
 		ie(/* @__PURE__ */ new Set());
 	}, []), ge = l(() => {
 		if (!_) return [];
@@ -2653,7 +2727,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			if (t?.aborted) return;
 			z(n.data), ne(n.total);
 		} catch (e) {
-			sn(e) || w.error(e instanceof Error ? e.message : O.loadFailed);
+			xn(e) || w.error(e instanceof Error ? e.message : O.loadFailed);
 		} finally {
 			t?.aborted || L(!1);
 		}
@@ -2664,7 +2738,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		w,
 		O
 	]);
-	Jr((e) => X(e), [X]);
+	ci((e) => X(e), [X]);
 	let Ee = l(() => ({
 		reload: () => void X(),
 		clearSelection: he
@@ -2746,7 +2820,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			}
 			return t;
 		});
-		if (!fe) return hi(e, {
+		if (!fe) return Ci(e, {
 			showEdit: W,
 			showQuickEdit: ue,
 			pathPrefix: n,
@@ -2786,7 +2860,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 				]
 			})
 		};
-		return hi([...e, r], {
+		return Ci([...e, r], {
 			showEdit: W,
 			showQuickEdit: ue,
 			pathPrefix: n,
@@ -2838,7 +2912,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 				children: O.new
 			})
 		}) : null] }) : null,
-		children: [_e ? /* @__PURE__ */ J($r, {
+		children: [_e ? /* @__PURE__ */ J(pi, {
 			selectedCount: ve,
 			total: B,
 			allPageSelected: ye,
@@ -2885,7 +2959,7 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 				})
 			})]
 		})]
-	}), je ? /* @__PURE__ */ J(Qr, {
+	}), je ? /* @__PURE__ */ J(fi, {
 		resource: e,
 		editId: y.createModal ? "new" : y.editId,
 		onClose: () => {
@@ -2894,8 +2968,8 @@ function gi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		children: o
 	}) : null] });
 }
-function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i, textFilterDebounceMs: o, editMode: c = "page", syncQueryParams: u = !0, children: d, formChildren: f, actions: p, rowActions: m, headerExtra: h, bulkActions: g, bulkDelete: v, bulkActionsEnabled: y, permissions: b }) {
-	let [x, S] = ai(i), { pathname: C } = _(), w = l(() => {
+function Ti({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i, textFilterDebounceMs: o, editMode: c = "page", syncQueryParams: u = !0, children: d, formChildren: f, actions: p, rowActions: m, headerExtra: h, bulkActions: g, bulkDelete: v, bulkActionsEnabled: y, permissions: b }) {
+	let [x, S] = yi(i), { pathname: C } = _(), w = l(() => {
 		if (!u) return i ?? {};
 		let e = {};
 		for (let [t, n] of Object.entries(x.filter)) i && t in i || (e[t] = n);
@@ -2905,7 +2979,7 @@ function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 		i,
 		u
 	]), T = a((e) => {
-		u && (li(C, di({
+		u && (ht(C, vt({
 			...w,
 			...e
 		})), S.patchFilters(e));
@@ -2915,7 +2989,7 @@ function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 		w,
 		C
 	]), E = a((e, t) => T({ [e]: t }), [T]), D = a(() => {
-		u && (li(C, {}), S.setFilters({}));
+		u && (ht(C, {}), S.setFilters({}));
 	}, [
 		u,
 		S,
@@ -2923,31 +2997,33 @@ function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 	]);
 	s(() => {
 		if (!u) return;
-		if (Object.keys(di(w)).length > 0) {
-			li(C, di(w));
+		if (Object.keys(vt(w)).length > 0) {
+			ht(C, vt(w));
 			return;
 		}
-		let e = ci(C);
-		e && Object.keys(di(e)).length > 0 && S.setFilters(di(e));
+		let e = mt(C);
+		e && Object.keys(vt(e)).length > 0 && S.setFilters(vt(e));
+	}, [u, C]), s(() => {
+		if (u) return () => gt(C);
 	}, [u, C]);
 	let O = l(() => ({
 		filterValues: w,
 		setFilterValue: E
 	}), [w, E]);
-	return /* @__PURE__ */ J(fi.Provider, {
+	return /* @__PURE__ */ J(bi.Provider, {
 		value: O,
-		children: /* @__PURE__ */ J(cr, {
+		children: /* @__PURE__ */ J(Sr, {
 			values: w,
 			setFilterValue: E,
 			setFilterValues: T,
 			clearFilters: D,
 			textFilterDebounceMs: o,
-			children: /* @__PURE__ */ J($n, {
+			children: /* @__PURE__ */ J(pr, {
 				toggleSort: S.toggleSort,
 				sort: x.sort,
 				children: /* @__PURE__ */ Y("div", {
 					className: "ding-admin-resource-list-root",
-					children: [d, /* @__PURE__ */ J(gi, {
+					children: [d, /* @__PURE__ */ J(wi, {
 						resource: e,
 						title: t,
 						pathPrefix: n,
@@ -2971,10 +3047,10 @@ function _i({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 }
 //#endregion
 //#region src/crud/FilterBar.tsx
-function vi() {
-	let e = lr(), { labels: t } = Z();
+function Ei() {
+	let e = Cr(), { labels: t } = Z();
 	if (!e || e.filters.length === 0) return null;
-	let n = Object.values(e.values).some(ui);
+	let n = Object.values(e.values).some(_t);
 	return /* @__PURE__ */ Y(H, {
 		wrap: !0,
 		size: "middle",
@@ -2999,15 +3075,15 @@ function vi() {
 		}) : null]
 	});
 }
-function yi({ children: e }) {
-	return /* @__PURE__ */ Y(q, { children: [e, /* @__PURE__ */ J(vi, {})] });
+function Di({ children: e }) {
+	return /* @__PURE__ */ Y(q, { children: [e, /* @__PURE__ */ J(Ei, {})] });
 }
 //#endregion
 //#region src/crud/ResourceForm.tsx
-function bi({ resource: e, title: t, listPath: n, children: r, defaultValues: i, onSaved: a, stayOnPage: o, permissions: c, readOnly: l }) {
-	let { labels: u, t: d } = Z(), p = Xe(), { id: m } = y(), h = m === "new" || !m, g = yt(), _ = v();
+function Oi({ resource: e, title: t, listPath: n, children: r, defaultValues: i, onSaved: a, stayOnPage: o, permissions: c, readOnly: l }) {
+	let { labels: u, t: d } = Z(), p = Ze(), { id: m } = y(), h = m === "new" || !m, g = Nt(), _ = v();
 	s(() => {
-		c && (At(g, c, h ? "add" : "change") || _(n, { replace: !0 }));
+		c && (Wt(g, c, h ? "add" : "change") || _(n, { replace: !0 }));
 	}, [
 		c,
 		h,
@@ -3015,7 +3091,7 @@ function bi({ resource: e, title: t, listPath: n, children: r, defaultValues: i,
 		_,
 		n
 	]);
-	let b = c ? At(g, c, h ? "add" : "change") : !0;
+	let b = c ? Wt(g, c, h ? "add" : "change") : !0;
 	return /* @__PURE__ */ J(E, {
 		title: /* @__PURE__ */ Y(H, { children: [/* @__PURE__ */ J(W, {
 			title: d("backTo", { title: t }),
@@ -3031,7 +3107,7 @@ function bi({ resource: e, title: t, listPath: n, children: r, defaultValues: i,
 			to: n,
 			children: t
 		}) }, { title: h ? u.new : u.edit }] })] }),
-		children: /* @__PURE__ */ J(Zr, {
+		children: /* @__PURE__ */ J(di, {
 			resource: e,
 			id: m,
 			defaultValues: i,
@@ -3048,34 +3124,34 @@ function bi({ resource: e, title: t, listPath: n, children: r, defaultValues: i,
 }
 //#endregion
 //#region src/crud/HiddenSources.tsx
-var xi = t(/* @__PURE__ */ new Set());
-function Si(e, t, n) {
+var ki = t(/* @__PURE__ */ new Set());
+function Ai(e, t, n) {
 	return !!t || n.has(e);
 }
-function Ci() {
-	return o(xi);
+function ji() {
+	return o(ki);
 }
-function wi({ sources: e, children: t }) {
+function Mi({ sources: e, children: t }) {
 	let n = l(() => e instanceof Set ? e : new Set(e), [e]);
-	return n.size === 0 ? t : /* @__PURE__ */ J(xi.Provider, {
+	return n.size === 0 ? t : /* @__PURE__ */ J(ki.Provider, {
 		value: n,
 		children: t
 	});
 }
 //#endregion
 //#region src/crud/utils/nestedFieldPath.ts
-function Ti(e, t, n) {
+function Ni(e, t, n) {
 	return `${e}.${t}.${n}`;
 }
 //#endregion
 //#region src/crud/InlineFormSet.tsx
-function Ei(e, t) {
+function Pi(e, t) {
 	let n = {};
-	for (let r of e) Ir(n, r, (t ? Fr(t, r) : void 0) ?? null);
+	for (let r of e) Xr(n, r, (t ? Yr(t, r) : void 0) ?? null);
 	return n;
 }
-function Di(e, t, n) {
-	let { control: r } = Ne(), { fields: i, append: a, remove: o } = je({
+function Fi(e, t, n) {
+	let { control: r } = Pe(), { fields: i, append: a, remove: o } = Me({
 		control: r,
 		name: e,
 		keyName: "rowKey"
@@ -3083,12 +3159,12 @@ function Di(e, t, n) {
 	return {
 		fields: i,
 		remove: o,
-		appendEmpty: () => a(Ei(t, n))
+		appendEmpty: () => a(Pi(t, n))
 	};
 }
-function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, defaultRow: a }) {
-	let { labels: o } = Z(), s = l(() => i.map((e) => e.source), [i]), { fields: c, remove: u, appendEmpty: d } = Di(e, s, a), f = !!pr()?.disabled;
-	br(e), Tr(e, s, n, r);
+function Ii({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, defaultRow: a }) {
+	let { labels: o } = Z(), s = l(() => i.map((e) => e.source), [i]), { fields: c, remove: u, appendEmpty: d } = Fi(e, s, a), f = !!Dr()?.disabled;
+	Pr(e), zr(e, s, n, r);
 	let p = l(() => i.map((t) => ({
 		title: t.label ?? t.source,
 		key: t.source,
@@ -3096,7 +3172,7 @@ function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 		onHeaderCell: () => t.minWidth == null ? {} : { style: { minWidth: t.minWidth } },
 		onCell: () => t.minWidth == null ? {} : { style: { minWidth: t.minWidth } },
 		render: (n, r, i) => t.cell({
-			name: Ti(e, i, t.source),
+			name: Ni(e, i, t.source),
 			index: i,
 			field: e
 		})
@@ -3138,9 +3214,9 @@ function Oi({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 		]
 	});
 }
-function ki({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, renderRow: a, getCardTitle: o, footer: s, defaultRow: c }) {
-	let { labels: l, t: u } = Z(), { fields: d, remove: f, appendEmpty: p } = Di(e, i, c), m = !!pr()?.disabled;
-	return br(e), Tr(e, i, n, r), /* @__PURE__ */ Y("div", {
+function Li({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, renderRow: a, getCardTitle: o, footer: s, defaultRow: c }) {
+	let { labels: l, t: u } = Z(), { fields: d, remove: f, appendEmpty: p } = Fi(e, i, c), m = !!Dr()?.disabled;
+	return Pr(e), zr(e, i, n, r), /* @__PURE__ */ Y("div", {
 		style: { marginTop: 24 },
 		children: [
 			/* @__PURE__ */ J(G.Title, {
@@ -3155,7 +3231,7 @@ function ki({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, r
 					let r = {
 						field: e,
 						index: n,
-						name: (t) => Ti(e, n, t)
+						name: (t) => Ni(e, n, t)
 					};
 					return /* @__PURE__ */ J(E, {
 						size: "small",
@@ -3183,22 +3259,22 @@ function ki({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, r
 }
 //#endregion
 //#region src/crud/utils/formSectionErrors.ts
-function Ai(e, t, n) {
+function Ri(e, t, n) {
 	for (let r of e) if (t(r, n).invalid) return !0;
 	return !1;
 }
-function ji(e) {
+function zi(e) {
 	let t = u([]);
 	for (; t.current.length < e;) t.current.push({ current: /* @__PURE__ */ new Set() });
 	return t.current.length > e && (t.current.length = e), t.current;
 }
-function Mi(e, t) {
-	let { control: n, getFieldState: r, setFocus: i } = Ne(), a = Pe({ control: n }), o = u(0), c = u(0);
+function Bi(e, t) {
+	let { control: n, getFieldState: r, setFocus: i } = Pe(), a = Fe({ control: n }), o = u(0), c = u(0);
 	s(() => {
 		if (a.submitCount === 0) return;
 		let n = Object.keys(a.errors).length, s = a.submitCount !== o.current, l = !s && n > 0 && c.current === 0;
 		if (o.current = a.submitCount, c.current = n, !s && !l || n === 0) return;
-		let u = e.findIndex((e) => Ai(e.current, r, a));
+		let u = e.findIndex((e) => Ri(e.current, r, a));
 		if (u < 0) return;
 		t(u);
 		let d = [...e[u].current].find((e) => r(e, a).invalid);
@@ -3217,30 +3293,30 @@ function Mi(e, t) {
 }
 //#endregion
 //#region src/crud/FormTabs.tsx
-function Ni(e) {
+function Vi(e) {
 	return null;
 }
-function Pi(e) {
-	return i(e) && e.type === Ni;
+function Hi(e) {
+	return i(e) && e.type === Vi;
 }
-function Fi({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o }) {
-	let { token: s } = K.useToken(), c = l(() => e.toArray(t).filter(Pi).map((e, t) => ({
+function Ui({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o }) {
+	let { token: s } = K.useToken(), c = l(() => e.toArray(t).filter(Hi).map((e, t) => ({
 		key: e.key ?? String(t),
 		label: e.props.label,
 		disabled: e.props.disabled,
 		children: e.props.children
-	})), [t]), u = ji(c.length), f = r !== void 0, [p, m] = d(() => n ?? c[0]?.key ?? "0"), h = f ? r : p, g = a((e) => {
+	})), [t]), u = zi(c.length), f = r !== void 0, [p, m] = d(() => n ?? c[0]?.key ?? "0"), h = f ? r : p, g = a((e) => {
 		f || m(e), i?.(e);
 	}, [f, i]);
-	Mi(u, a((e) => {
+	Bi(u, a((e) => {
 		let t = c[e]?.key;
 		t != null && g(t);
 	}, [g, c]));
-	let { control: _, getFieldState: v } = Ne(), y = Pe({ control: _ });
+	let { control: _, getFieldState: v } = Pe(), y = Fe({ control: _ });
 	return /* @__PURE__ */ J(ce, {
 		destroyOnHidden: !1,
 		items: l(() => c.map((e, t) => {
-			let n = Ai(u[t].current, v, y);
+			let n = Ri(u[t].current, v, y);
 			return {
 				key: e.key,
 				label: n ? /* @__PURE__ */ J("span", {
@@ -3248,7 +3324,7 @@ function Fi({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o 
 					children: e.label
 				}) : e.label,
 				disabled: e.disabled,
-				children: /* @__PURE__ */ J(hr, {
+				children: /* @__PURE__ */ J(kr, {
 					sourcesRef: u[t],
 					children: e.children
 				})
@@ -3267,17 +3343,17 @@ function Fi({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o 
 }
 //#endregion
 //#region src/crud/FormSteps.tsx
-function Ii(e) {
+function Wi(e) {
 	return null;
 }
-function Li(e) {
-	return i(e) && e.type === Ii;
+function Gi(e) {
+	return i(e) && e.type === Wi;
 }
-function Ri({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStepSelect: i = !1, stepsStyle: o, navigationStyle: s, size: c, direction: u, type: f, status: p }) {
-	let { labels: m } = Z(), h = l(() => e.toArray(t).filter(Li), [t]), g = ji(h.length), [_, v] = d(n), y = h.length - 1;
-	Mi(g, v);
-	let { control: b, getFieldState: x } = Ne(), S = Pe({ control: b }), C = l(() => h.map((e, t) => {
-		let n = Ai(g[t].current, x, S);
+function Ki({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStepSelect: i = !1, stepsStyle: o, navigationStyle: s, size: c, direction: u, type: f, status: p }) {
+	let { labels: m } = Z(), h = l(() => e.toArray(t).filter(Gi), [t]), g = zi(h.length), [_, v] = d(n), y = h.length - 1;
+	Bi(g, v);
+	let { control: b, getFieldState: x } = Pe(), S = Fe({ control: b }), C = l(() => h.map((e, t) => {
+		let n = Ri(g[t].current, x, S);
 		return {
 			title: e.props.title,
 			description: e.props.description,
@@ -3307,7 +3383,7 @@ function Ri({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStep
 		}),
 		h.map((e, t) => /* @__PURE__ */ J("div", {
 			style: { display: _ === t ? void 0 : "none" },
-			children: /* @__PURE__ */ J(hr, {
+			children: /* @__PURE__ */ J(kr, {
 				sourcesRef: g[t],
 				children: e.props.children
 			})
@@ -3332,18 +3408,18 @@ function Ri({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStep
 }
 //#endregion
 //#region src/crud/utils/shouldRegisterSourceInPayload.ts
-function zi(e, t) {
+function qi(e, t) {
 	return t == null || t === e;
 }
 //#endregion
 //#region src/crud/fields/FieldWrapper.tsx
 function $({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, children: s }) {
-	let c = t ?? e, l = zi(e, t), u = Si(e, o, Ci()), { control: d } = Ne(), f = pr(), p = a ? void 0 : n ?? e, m = n ?? e, { t: h } = Z();
-	return br(e, l), xr(e, l), u ? /* @__PURE__ */ J(ke, {
+	let c = t ?? e, l = qi(e, t), u = Ai(e, o, ji()), { control: d } = Pe(), f = Dr(), p = a ? void 0 : n ?? e, m = n ?? e, { t: h } = Z();
+	return Pr(e, l), Fr(e, l), u ? /* @__PURE__ */ J(Ae, {
 		name: c,
 		control: d,
 		render: () => /* @__PURE__ */ J(q, {})
-	}) : /* @__PURE__ */ J(ke, {
+	}) : /* @__PURE__ */ J(Ae, {
 		name: c,
 		control: d,
 		rules: {
@@ -3368,7 +3444,7 @@ function $({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, 
 }
 //#endregion
 //#region src/crud/fields/TextField.tsx
-function Bi({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c }) {
+function Ji({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3389,7 +3465,7 @@ function Bi({ source: e, name: t, label: n, required: r, rules: i, placeholder: 
 }
 //#endregion
 //#region src/crud/fields/TextAreaField.tsx
-function Vi({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c, rows: l = 4, maxLength: u, showCount: d, autoSize: f }) {
+function Yi({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c, rows: l = 4, maxLength: u, showCount: d, autoSize: f }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3414,7 +3490,7 @@ function Vi({ source: e, name: t, label: n, required: r, rules: i, placeholder: 
 }
 //#endregion
 //#region src/crud/fields/NumberField.tsx
-function Hi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: o, step: s, inputStyle: c, hideLabel: l, hidden: u }) {
+function Xi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: o, step: s, inputStyle: c, hideLabel: l, hidden: u }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3440,7 +3516,7 @@ function Hi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: 
 }
 //#endregion
 //#region src/crud/fields/BooleanField.tsx
-function Ui({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, disabled: s }) {
+function Zi({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, disabled: s }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3458,7 +3534,7 @@ function Ui({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/utils/parseDayjsValue.ts
-var Wi = /* @__PURE__ */ Ge((/* @__PURE__ */ Ue(((e, t) => {
+var Qi = /* @__PURE__ */ Ke((/* @__PURE__ */ We(((e, t) => {
 	(function(n, r) {
 		typeof e == "object" && t !== void 0 ? t.exports = r() : typeof define == "function" && define.amd ? define(r) : (n = typeof globalThis < "u" ? globalThis : n || self).dayjs_plugin_customParseFormat = r();
 	})(e, (function() {
@@ -3615,22 +3691,22 @@ var Wi = /* @__PURE__ */ Ge((/* @__PURE__ */ Ue(((e, t) => {
 		};
 	}));
 })))(), 1);
-Ie.extend(Wi.default);
-function Gi(e, t) {
+Le.extend(Qi.default);
+function $i(e, t) {
 	if (e == null || e === "") return null;
-	if (Ie.isDayjs(e)) return e;
-	let n = Ie(String(e), t, !0);
-	return n.isValid() ? n : Ie(String(e)).isValid() ? Ie(String(e)) : null;
+	if (Le.isDayjs(e)) return e;
+	let n = Le(String(e), t, !0);
+	return n.isValid() ? n : Le(String(e)).isValid() ? Le(String(e)) : null;
 }
 //#endregion
 //#region src/crud/fields/DateField.tsx
-var Ki = "YYYY-MM-DD", qi = `${Ki} HH:mm:ss`, Ji = [
-	Ki,
-	qi,
+var ea = "YYYY-MM-DD", ta = `${ea} HH:mm:ss`, na = [
+	ea,
+	ta,
 	"YYYY-MM-DDTHH:mm:ss",
 	"YYYY-MM-DDTHH:mm:ssZ"
 ];
-function Yi({ source: e, name: t, label: n, required: r, rules: i, showTime: a, hideLabel: o, hidden: s }) {
+function ra({ source: e, name: t, label: n, required: r, rules: i, showTime: a, hideLabel: o, hidden: s }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3640,33 +3716,33 @@ function Yi({ source: e, name: t, label: n, required: r, rules: i, showTime: a, 
 		hideLabel: o,
 		hidden: s,
 		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(k, {
-			value: Gi(e, a ? [...Ji, qi] : Ji),
-			onChange: (e) => t(e ? e.format(a ? qi : Ki) : null),
+			value: $i(e, a ? [...na, ta] : na),
+			onChange: (e) => t(e ? e.format(a ? ta : ea) : null),
 			onBlur: n,
 			showTime: a,
 			disabled: r,
-			format: a ? qi : Ki,
+			format: a ? ta : ea,
 			style: { width: "100%" }
 		})
 	});
 }
 //#endregion
 //#region src/crud/fields/DateTimeField.tsx
-function Xi(e) {
-	return /* @__PURE__ */ J(Yi, {
+function ia(e) {
+	return /* @__PURE__ */ J(ra, {
 		showTime: !0,
 		...e
 	});
 }
 //#endregion
 //#region src/crud/fields/TimeField.tsx
-var Zi = "HH:mm:ss", Qi = [
-	Zi,
+var aa = "HH:mm:ss", oa = [
+	aa,
 	"HH:mm",
 	"H:mm:ss",
 	"H:mm"
 ];
-function $i({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, format: s = Zi }) {
+function sa({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, format: s = aa }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3676,7 +3752,7 @@ function $i({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 		hideLabel: a,
 		hidden: o,
 		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(le, {
-			value: Gi(e, Qi),
+			value: $i(e, oa),
 			onChange: (e) => t(e ? e.format(s) : null),
 			onBlur: n,
 			disabled: r,
@@ -3687,7 +3763,7 @@ function $i({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/fields/SelectField.tsx
-function ea({ source: e, name: t, label: n, required: r, rules: i, choices: a, mode: o, hideLabel: s, hidden: c }) {
+function ca({ source: e, name: t, label: n, required: r, rules: i, choices: a, mode: o, hideLabel: s, hidden: c }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3709,7 +3785,7 @@ function ea({ source: e, name: t, label: n, required: r, rules: i, choices: a, m
 }
 //#endregion
 //#region src/crud/fields/PasswordField.tsx
-function ta({ source: e, name: t, label: n, required: r, rules: i, autoComplete: a, hideLabel: o, hidden: s }) {
+function la({ source: e, name: t, label: n, required: r, rules: i, autoComplete: a, hideLabel: o, hidden: s }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3727,12 +3803,12 @@ function ta({ source: e, name: t, label: n, required: r, rules: i, autoComplete:
 		})
 	});
 }
-function na({ source: e, name: t, label: n, required: r, rules: i, confirmSource: a, confirmLabel: o, autoComplete: s = "new-password", hideLabel: c, hidden: l }) {
-	let u = Fe({
+function ua({ source: e, name: t, label: n, required: r, rules: i, confirmSource: a, confirmLabel: o, autoComplete: s = "new-password", hideLabel: c, hidden: l }) {
+	let u = Ie({
 		name: t ?? e,
 		disabled: !a
 	}), { labels: d } = Z();
-	return a ? /* @__PURE__ */ Y(q, { children: [/* @__PURE__ */ J(ta, {
+	return a ? /* @__PURE__ */ Y(q, { children: [/* @__PURE__ */ J(la, {
 		source: e,
 		name: t,
 		label: n,
@@ -3741,7 +3817,7 @@ function na({ source: e, name: t, label: n, required: r, rules: i, confirmSource
 		autoComplete: s,
 		hideLabel: c,
 		hidden: l
-	}), /* @__PURE__ */ J(ta, {
+	}), /* @__PURE__ */ J(la, {
 		source: a,
 		label: o ?? d.confirmPassword,
 		required: r,
@@ -3749,7 +3825,7 @@ function na({ source: e, name: t, label: n, required: r, rules: i, confirmSource
 		hideLabel: c,
 		rules: { validate: (e) => !u || e === u || d.passwordsDoNotMatch },
 		hidden: l
-	})] }) : /* @__PURE__ */ J(ta, {
+	})] }) : /* @__PURE__ */ J(la, {
 		source: e,
 		name: t,
 		label: n,
@@ -3762,51 +3838,51 @@ function na({ source: e, name: t, label: n, required: r, rules: i, confirmSource
 }
 //#endregion
 //#region src/crud/utils/choiceSelectionUtils.ts
-function ra(e, t) {
+function da(e, t) {
 	return typeof e == "object" && !!e && !Array.isArray(e) && t in e;
 }
-function ia(e, t) {
+function fa(e, t) {
 	if (!(e == null || e === "")) {
-		if (ra(e, t)) {
+		if (da(e, t)) {
 			let n = e[t];
 			return typeof n == "string" || typeof n == "number" ? n : void 0;
 		}
 		if (typeof e == "string" || typeof e == "number") return e;
 	}
 }
-function aa(e, t) {
-	return Array.isArray(e) ? e.map((e) => ia(e, t)).filter((e) => e != null) : [];
+function pa(e, t) {
+	return Array.isArray(e) ? e.map((e) => fa(e, t)).filter((e) => e != null) : [];
 }
-function oa(e, t) {
-	return e == null ? [] : (Array.isArray(e) ? e : [e]).filter((e) => e != null && e !== "").map((e) => ra(e, t) ? e[t] : e);
+function ma(e, t) {
+	return e == null ? [] : (Array.isArray(e) ? e : [e]).filter((e) => e != null && e !== "").map((e) => da(e, t) ? e[t] : e);
 }
-function sa(e, t, n) {
+function ha(e, t, n) {
 	let r = [];
-	if (t != null && (Array.isArray(t) ? r.push(...t.filter((e) => ra(e, n))) : ra(t, n) && r.push(t)), e == null) return r;
+	if (t != null && (Array.isArray(t) ? r.push(...t.filter((e) => da(e, n))) : da(t, n) && r.push(t)), e == null) return r;
 	let i = Array.isArray(e) ? e : [e];
-	for (let e of i) ra(e, n) && r.push(e);
+	for (let e of i) da(e, n) && r.push(e);
 	return r;
 }
-function ca(e, t) {
+function ga(e, t) {
 	return typeof t == "function" ? t(e) : String(e[t] ?? "");
 }
-function la(e, t, n) {
+function _a(e, t, n) {
 	return e.map((e) => ({
-		label: ca(e, t),
+		label: ga(e, t),
 		value: e[n],
 		record: e
 	}));
 }
-function ua(e, t) {
+function va(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) n.set(t.value, t);
 	for (let e of t) n.set(e.value, e);
 	return Array.from(n.values());
 }
-function da(e, t) {
+function ya(e, t) {
 	return e.filter((e) => !t.some((t) => t.value === e));
 }
-function fa(e, t, n) {
+function ba(e, t, n) {
 	if (typeof t == "string") {
 		if (e.length === 1 && t !== "") {
 			let r = new Map(n);
@@ -3824,7 +3900,7 @@ function fa(e, t, n) {
 	}
 	return new Map(n);
 }
-function pa(e, t) {
+function xa(e, t) {
 	let n = [];
 	for (let r of e) {
 		let e = t.get(r);
@@ -3835,23 +3911,23 @@ function pa(e, t) {
 	}
 	return n;
 }
-function ma(e, t, n = []) {
-	return ua(n, e.filter((e) => t.some((t) => e.value === t)));
+function Sa(e, t, n = []) {
+	return va(n, e.filter((e) => t.some((t) => e.value === t)));
 }
 //#endregion
 //#region src/crud/utils/resolveLabelSourcePath.ts
-function ha(e, t, n) {
+function Ca(e, t, n) {
 	if (e.includes(".")) return e;
 	let r = t || n, i = r.lastIndexOf(".");
 	return i === -1 ? e : `${r.slice(0, i)}.${e}`;
 }
 //#endregion
 //#region src/crud/utils/useFormPathValue.ts
-function ga(e) {
-	let { control: t, getValues: n } = Ne(), r = Fe({ control: t });
-	if (e) return Fr(r && Object.keys(r).length > 0 ? r : n(), e);
+function wa(e) {
+	let { control: t, getValues: n } = Pe(), r = Ie({ control: t });
+	if (e) return Yr(r && Object.keys(r).length > 0 ? r : n(), e);
 }
-function _a(e = {}) {
+function Ta(e = {}) {
 	let t = e.popupMatchSelectWidth ?? !1;
 	return t === !1 ? {
 		popupMatchSelectWidth: !1,
@@ -3860,27 +3936,27 @@ function _a(e = {}) {
 }
 //#endregion
 //#region src/crud/utils/referenceSelectNotFoundContent.tsx
-function va(e) {
+function Ea(e) {
 	return e ? /* @__PURE__ */ J(U, { size: "small" }) : void 0;
 }
 //#endregion
 //#region src/crud/utils/referenceSelectSelectedProps.ts
-function ya(e, t, n) {
+function Da(e, t, n) {
 	return {
 		loading: e || t,
 		disabled: !!(n || t)
 	};
 }
-function ba(e, t, n) {
+function Oa(e, t, n) {
 	return e ? n : t;
 }
 //#endregion
 //#region src/crud/utils/useChoices.ts
-var xa = 20, Sa = 300, Ca = /* @__PURE__ */ new Map(), wa = /* @__PURE__ */ new Map();
-function Ta(e, t) {
+var ka = 20, Aa = 300, ja = /* @__PURE__ */ new Map(), Ma = /* @__PURE__ */ new Map();
+function Na(e, t) {
 	return typeof e == "function" ? `fn:${t ?? ""}` : Array.isArray(e) ? `static:${e.length}` : `res:${e.resource}:${JSON.stringify(e.filter ?? {})}:${t ?? ""}`;
 }
-async function Ea(e, t, n, r, i) {
+async function Pa(e, t, n, r, i) {
 	return typeof e == "function" ? e({
 		dataProvider: t,
 		search: i
@@ -3891,29 +3967,29 @@ async function Ea(e, t, n, r, i) {
 		},
 		pagination: {
 			page: 1,
-			perPage: xa
+			perPage: ka
 		}
 	})).data.map((e) => ({
-		label: ca(e, n),
+		label: ga(e, n),
 		value: e[r],
 		record: e
 	}));
 }
-function Da(e, t, n, r, i, a) {
-	let o = Ta(e, i);
+function Fa(e, t, n, r, i, a) {
+	let o = Na(e, i);
 	if (a) {
-		let e = Ca.get(o);
+		let e = ja.get(o);
 		if (e && !i) return Promise.resolve(e);
 	}
-	let s = wa.get(o);
+	let s = Ma.get(o);
 	if (s) return s;
-	let c = Ea(e, t, n, r, i).then((e) => (a && !i && Ca.set(o, e), e)).finally(() => {
-		wa.delete(o);
+	let c = Pa(e, t, n, r, i).then((e) => (a && !i && ja.set(o, e), e)).finally(() => {
+		Ma.delete(o);
 	});
-	return wa.set(o, c), c;
+	return Ma.set(o, c), c;
 }
-function Oa(e, t, n = "name", r = "id", i, o = {}) {
-	let c = nr(i, i ? Sa : 0), { lazy: f = !1, active: p = !1, selectedValues: m, selectedRecords: h, selectedLabels: g, fetchSelected: _ = !0, cache: v } = o, y = v ?? !f, b = nn(), x = l(() => {
+function Ia(e, t, n = "name", r = "id", i, o = {}) {
+	let c = gr(i, i ? Aa : 0), { lazy: f = !1, active: p = !1, selectedValues: m, selectedRecords: h, selectedLabels: g, fetchSelected: _ = !0, cache: v } = o, y = v ?? !f, b = _n(), x = l(() => {
 		if (e) return e;
 		if (t) return {
 			resource: t,
@@ -3923,18 +3999,18 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 		e,
 		t,
 		c
-	]), S = x ? Ta(x, c) : void 0, C = l(() => oa(m, r), [m, r]), w = l(() => la(sa(m, h, r), n, r), [
+	]), S = x ? Na(x, c) : void 0, C = l(() => ma(m, r), [m, r]), w = l(() => _a(ha(m, h, r), n, r), [
 		m,
 		h,
 		n,
 		r
-	]), T = u(/* @__PURE__ */ new Map()), E = l(() => (T.current = fa(C, g, T.current), pa(C, T.current)), [C, g]), D = l(() => ua(w, E), [w, E]), O = !!(x && (!f || p || Array.isArray(x))), [k, A] = d(() => D.length ? D : !S || c || f || !y ? [] : Ca.get(S) ?? []), [ee, j] = d(() => O ? !y || !S || c ? !!x : !Ca.has(S) : !1), [M, N] = d(() => !!(_ && t && da(C, D).length)), P = u(k);
+	]), T = u(/* @__PURE__ */ new Map()), E = l(() => (T.current = ba(C, g, T.current), xa(C, T.current)), [C, g]), D = l(() => va(w, E), [w, E]), O = !!(x && (!f || p || Array.isArray(x))), [k, A] = d(() => D.length ? D : !S || c || f || !y ? [] : ja.get(S) ?? []), [ee, j] = d(() => O ? !y || !S || c ? !!x : !ja.has(S) : !1), [M, N] = d(() => !!(_ && t && ya(C, D).length)), P = u(k);
 	P.current = k;
 	let F = u(C);
 	F.current = C;
 	let I = u(0);
 	s(() => {
-		D.length && A((e) => ua(e, D));
+		D.length && A((e) => va(e, D));
 	}, [D]);
 	let L = a(async () => {
 		let e = ++I.current, t = () => e === I.current;
@@ -3943,20 +4019,20 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 			return;
 		}
 		if (y) {
-			let e = Ta(x, c), t = Ca.get(e);
+			let e = Na(x, c), t = ja.get(e);
 			if (t && !c) {
-				A((e) => ua(ma(e, F.current, D), t)), j(!1);
+				A((e) => va(Sa(e, F.current, D), t)), j(!1);
 				return;
 			}
 		}
-		j(!0), f && A((e) => ma(e, F.current, D));
+		j(!0), f && A((e) => Sa(e, F.current, D));
 		try {
-			let e = await Da(x, b, n, r, c, y);
+			let e = await Fa(x, b, n, r, c, y);
 			if (!t()) return;
-			A((t) => ua(ma(t, F.current, D), e));
+			A((t) => va(Sa(t, F.current, D), e));
 		} catch {
 			if (!t()) return;
-			!C.length && !D.length ? A([]) : f && A((e) => ma(e, F.current, D));
+			!C.length && !D.length ? A([]) : f && A((e) => Sa(e, F.current, D));
 		} finally {
 			t() && j(!1);
 		}
@@ -3975,7 +4051,7 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 	s(() => {
 		L();
 	}, [L]), s(() => {
-		f && !p && !i && (A((e) => ma(e, C, D)), j(!1));
+		f && !p && !i && (A((e) => Sa(e, C, D)), j(!1));
 	}, [
 		f,
 		p,
@@ -3987,7 +4063,7 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 			N(!1);
 			return;
 		}
-		let e = da(C, ua(D, P.current));
+		let e = ya(C, va(D, P.current));
 		if (!e.length) {
 			N(!1);
 			return;
@@ -3998,7 +4074,7 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 			for (let i of e) try {
 				let e = (await b.getOne(t, i)).data;
 				a.push({
-					label: ca(e, n),
+					label: ga(e, n),
 					value: e[r],
 					record: e
 				});
@@ -4010,7 +4086,7 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 			}
 			i || (a.length && A((e) => {
 				let t = a.filter((t) => !e.some((e) => e.value === t.value));
-				return t.length ? ua(e, t) : e;
+				return t.length ? va(e, t) : e;
 			}), N(!1));
 		})(), () => {
 			i = !0;
@@ -4034,21 +4110,21 @@ function Oa(e, t, n = "name", r = "id", i, o = {}) {
 		optionForValue: a((e) => k.find((t) => t.value === e), [k]),
 		reload: L,
 		upsertOption: a((e) => {
-			A((t) => ua(t, [e]));
+			A((t) => va(t, [e]));
 		}, [])
 	};
 }
 //#endregion
 //#region src/crud/fields/ReferenceInputActions.tsx
-function ka({ reference: e, referenceForm: t, referencePermissions: n, referenceTitle: r, referenceDefaultValues: i, referenceModalWidth: a, selectedId: o, disabled: s, onCreated: c, onUpdated: l }) {
-	let { labels: u, t: f } = Z(), p = yt(), m = r ?? e ?? u.record, h = !!(e && t) && At(p, n, "add"), g = !!(e && t && o != null && o !== "") && At(p, n, "change"), [_, v] = d(null);
+function La({ reference: e, referenceForm: t, referencePermissions: n, referenceTitle: r, referenceDefaultValues: i, referenceModalWidth: a, selectedId: o, disabled: s, onCreated: c, onUpdated: l }) {
+	let { labels: u, t: f } = Z(), p = Nt(), m = r ?? e ?? u.record, h = !!(e && t) && Wt(p, n, "add"), g = !!(e && t && o != null && o !== "") && Wt(p, n, "change"), [_, v] = d(null);
 	return !h && !g ? null : /* @__PURE__ */ Y(q, { children: [/* @__PURE__ */ Y(H, {
 		size: 4,
 		children: [h ? /* @__PURE__ */ J(W, {
 			title: f("addRecord", { title: String(m) }),
 			children: /* @__PURE__ */ J(T, {
 				type: "default",
-				icon: /* @__PURE__ */ J(we, {}),
+				icon: /* @__PURE__ */ J(Te, {}),
 				disabled: s,
 				"aria-label": f("addRecord", { title: String(m) }),
 				onClick: () => v("new")
@@ -4063,7 +4139,7 @@ function ka({ reference: e, referenceForm: t, referencePermissions: n, reference
 				onClick: () => v(String(o))
 			})
 		}) : null]
-	}), e && t && _ != null ? /* @__PURE__ */ J(Qr, {
+	}), e && t && _ != null ? /* @__PURE__ */ J(fi, {
 		resource: e,
 		editId: _,
 		onClose: () => v(null),
@@ -4080,37 +4156,37 @@ function ka({ reference: e, referenceForm: t, referencePermissions: n, reference
 }
 //#endregion
 //#region src/crud/fields/ReferenceField.tsx
-function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, disabled: a, inputStyle: o, onValueChange: s, lazy: c = !0, fetchSelected: u = !0, value: f, onChange: p, fieldName: m, selectedRecords: h, selectedLabels: g, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
-	let [T, E] = d(), [D, O] = d(!1), k = D || !!T, A = ia(f, r), { options: ee, loading: j, selectedLoading: M, optionForValue: N, upsertOption: P } = Oa(t, e, n, r, i ? T : void 0, {
+function Ra({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, disabled: a, inputStyle: o, onValueChange: s, lazy: c = !0, fetchSelected: u = !0, value: f, onChange: p, fieldName: m, selectedRecords: h, selectedLabels: g, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
+	let [T, E] = d(), [D, O] = d(!1), k = D || !!T, A = fa(f, r), { options: ee, loading: j, selectedLoading: M, optionForValue: N, upsertOption: P } = Ia(t, e, n, r, i ? T : void 0, {
 		lazy: c,
 		active: k,
 		selectedValues: f,
 		selectedRecords: h,
 		selectedLabels: g,
 		fetchSelected: u
-	}), F = ya(j, M, a), I = l(() => ee.map((e) => ({
+	}), F = Da(j, M, a), I = l(() => ee.map((e) => ({
 		label: e.label,
 		value: e.value
 	})), [ee]), L = (e) => ({
-		label: ca(e, n),
+		label: ga(e, n),
 		value: e[r],
 		record: e
 	}), R = (e) => {
 		let t = L(e);
 		P(t), p(t.value), s?.(t.value, t, { name: m });
 	}, z = /* @__PURE__ */ J(V, {
-		..._a({
+		...Ta({
 			popupMatchSelectWidth: C,
 			popupMinWidth: w
 		}),
-		value: ba(M, A, void 0),
+		value: Oa(M, A, void 0),
 		onChange: (e) => {
 			let t = e ?? null;
 			p(t), s?.(t, N(e), { name: m });
 		},
 		options: I,
 		loading: F.loading,
-		notFoundContent: va(F.loading),
+		notFoundContent: Ea(F.loading),
 		showSearch: i,
 		filterOption: i ? !1 : void 0,
 		onSearch: i ? E : void 0,
@@ -4139,7 +4215,7 @@ function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				minWidth: 0
 			},
 			children: z
-		}), /* @__PURE__ */ J(ka, {
+		}), /* @__PURE__ */ J(La, {
 			reference: e,
 			referenceForm: _,
 			referencePermissions: v,
@@ -4153,8 +4229,8 @@ function Aa({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 		})]
 	}) : z;
 }
-function ja({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, disabled: u, hideLabel: d, hidden: f, inputStyle: p, onValueChange: m, lazy: h = !0, recordSource: g, labelSource: _, fetchSelected: v = !0, referenceForm: y, referencePermissions: b, referenceTitle: x, referenceDefaultValues: S, referenceModalWidth: C, referenceActions: w = !0, popupMatchSelectWidth: T, popupMinWidth: E }) {
-	let D = ga(g), O = ga(_ ? ha(_, t, e) : void 0);
+function za({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, disabled: u, hideLabel: d, hidden: f, inputStyle: p, onValueChange: m, lazy: h = !0, recordSource: g, labelSource: _, fetchSelected: v = !0, referenceForm: y, referencePermissions: b, referenceTitle: x, referenceDefaultValues: S, referenceModalWidth: C, referenceActions: w = !0, popupMatchSelectWidth: T, popupMinWidth: E }) {
+	let D = wa(g), O = wa(_ ? Ca(_, t, e) : void 0);
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4163,7 +4239,7 @@ function ja({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 		rules: c,
 		hideLabel: d,
 		hidden: f,
-		children: ({ value: e, onChange: t, disabled: n, name: s }) => /* @__PURE__ */ J(Aa, {
+		children: ({ value: e, onChange: t, disabled: n, name: s }) => /* @__PURE__ */ J(Ra, {
 			reference: r,
 			choices: i,
 			optionLabel: a,
@@ -4192,28 +4268,28 @@ function ja({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 }
 //#endregion
 //#region src/crud/fields/ReferenceManyField.tsx
-function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, lazy: a = !0, fetchSelected: o = !0, value: s, onChange: c, disabled: u, selectedRecords: f, selectedLabels: p, referenceForm: m, referencePermissions: h, referenceTitle: g, referenceDefaultValues: _, referenceModalWidth: v, referenceActions: y = !0, popupMatchSelectWidth: b, popupMinWidth: x }) {
-	let [S, C] = d(), [w, T] = d(!1), E = w || !!S, D = aa(s, r), { options: O, loading: k, selectedLoading: A, upsertOption: ee } = Oa(t, e, n, r, i ? S : void 0, {
+function Ba({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, lazy: a = !0, fetchSelected: o = !0, value: s, onChange: c, disabled: u, selectedRecords: f, selectedLabels: p, referenceForm: m, referencePermissions: h, referenceTitle: g, referenceDefaultValues: _, referenceModalWidth: v, referenceActions: y = !0, popupMatchSelectWidth: b, popupMinWidth: x }) {
+	let [S, C] = d(), [w, T] = d(!1), E = w || !!S, D = pa(s, r), { options: O, loading: k, selectedLoading: A, upsertOption: ee } = Ia(t, e, n, r, i ? S : void 0, {
 		lazy: a,
 		active: E,
 		selectedValues: s,
 		selectedRecords: f,
 		selectedLabels: p,
 		fetchSelected: o
-	}), j = ya(k, A, u), M = l(() => O.map((e) => ({
+	}), j = Da(k, A, u), M = l(() => O.map((e) => ({
 		label: e.label,
 		value: e.value
 	})), [O]), N = /* @__PURE__ */ J(V, {
-		..._a({
+		...Ta({
 			popupMatchSelectWidth: b,
 			popupMinWidth: x
 		}),
 		mode: "multiple",
-		value: ba(A, D, []),
+		value: Oa(A, D, []),
 		onChange: (e) => c(e ?? []),
 		options: M,
 		loading: j.loading,
-		notFoundContent: va(j.loading),
+		notFoundContent: Ea(j.loading),
 		showSearch: i,
 		filterOption: i ? !1 : void 0,
 		onSearch: i ? C : void 0,
@@ -4238,7 +4314,7 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				minWidth: 0
 			},
 			children: N
-		}), /* @__PURE__ */ J(ka, {
+		}), /* @__PURE__ */ J(La, {
 			reference: e,
 			referenceForm: m,
 			referencePermissions: h,
@@ -4249,7 +4325,7 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 			onCreated: (e) => {
 				let t = e[r];
 				ee({
-					label: ca(e, n),
+					label: ga(e, n),
 					value: t,
 					record: e
 				});
@@ -4259,8 +4335,8 @@ function Ma({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 		})]
 	}) : N;
 }
-function Na({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, hideLabel: u, hidden: d, disabled: f, lazy: p = !0, recordSource: m, labelSource: h, fetchSelected: g = !0, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
-	let T = ga(m), E = ga(h ? ha(h, t, e) : void 0);
+function Va({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, hideLabel: u, hidden: d, disabled: f, lazy: p = !0, recordSource: m, labelSource: h, fetchSelected: g = !0, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
+	let T = wa(m), E = wa(h ? Ca(h, t, e) : void 0);
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4269,7 +4345,7 @@ function Na({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 		rules: c,
 		hideLabel: u,
 		hidden: d,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ma, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ba, {
 			reference: r,
 			choices: i,
 			optionLabel: a,
@@ -4295,10 +4371,10 @@ function Na({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 }
 //#endregion
 //#region src/crud/fields/uploadFieldUtils.ts
-function Pa(e) {
+function Ha(e) {
 	return e instanceof File ? !0 : typeof e == "string" && e.length > 0;
 }
-function Fa(e) {
+function Ua(e) {
 	if (e instanceof File) return e.name;
 	if (typeof e == "string" && e.length > 0) try {
 		return new URL(e, "http://local").pathname.split("/").filter(Boolean).pop() || e;
@@ -4308,7 +4384,7 @@ function Fa(e) {
 }
 //#endregion
 //#region src/crud/fields/useUploadPreviewUrl.ts
-function Ia(e) {
+function Wa(e) {
 	let [t, n] = d();
 	if (s(() => {
 		if (e instanceof File) {
@@ -4321,8 +4397,8 @@ function Ia(e) {
 }
 //#endregion
 //#region src/crud/fields/ImageField.tsx
-function La({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "image/*", previewWidth: a = 200 }) {
-	let o = u(null), { labels: s } = Z(), c = Ia(e), l = r && Pa(e);
+function Ga({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "image/*", previewWidth: a = 200 }) {
+	let o = u(null), { labels: s } = Z(), c = Wa(e), l = r && Ha(e);
 	return /* @__PURE__ */ Y(H, {
 		orientation: "vertical",
 		size: "middle",
@@ -4340,7 +4416,7 @@ function La({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "ima
 			/* @__PURE__ */ Y(H, {
 				wrap: !0,
 				children: [/* @__PURE__ */ J(T, {
-					icon: /* @__PURE__ */ J(De, {}),
+					icon: /* @__PURE__ */ J(Oe, {}),
 					disabled: n,
 					onClick: () => o.current?.click(),
 					children: s.chooseImage
@@ -4369,7 +4445,7 @@ function La({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "ima
 		]
 	});
 }
-function Ra({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c, previewWidth: l }) {
+function Ka({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c, previewWidth: l }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4378,7 +4454,7 @@ function Ra({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 		rules: i,
 		hideLabel: a,
 		hidden: o,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(La, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ga, {
 			value: e,
 			onChange: t,
 			disabled: n,
@@ -4390,14 +4466,14 @@ function Ra({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/fields/FileField.tsx
-function za({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
-	let a = u(null), { labels: o } = Z(), s = Fa(e), c = typeof e == "string" && e.length > 0 ? e : void 0, l = r && Pa(e);
+function qa({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
+	let a = u(null), { labels: o } = Z(), s = Ua(e), c = typeof e == "string" && e.length > 0 ? e : void 0, l = r && Ha(e);
 	return /* @__PURE__ */ Y(H, {
 		orientation: "vertical",
 		size: "middle",
 		style: { width: "100%" },
 		children: [
-			s ? /* @__PURE__ */ Y(H, { children: [/* @__PURE__ */ J(Ce, {}), c ? /* @__PURE__ */ J(G.Link, {
+			s ? /* @__PURE__ */ Y(H, { children: [/* @__PURE__ */ J(we, {}), c ? /* @__PURE__ */ J(G.Link, {
 				href: c,
 				target: "_blank",
 				rel: "noopener noreferrer",
@@ -4406,7 +4482,7 @@ function za({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
 			/* @__PURE__ */ Y(H, {
 				wrap: !0,
 				children: [/* @__PURE__ */ J(T, {
-					icon: /* @__PURE__ */ J(De, {}),
+					icon: /* @__PURE__ */ J(Oe, {}),
 					disabled: n,
 					onClick: () => a.current?.click(),
 					children: o.chooseFile
@@ -4435,7 +4511,7 @@ function za({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
 		]
 	});
 }
-function Ba({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c }) {
+function Ja({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4444,7 +4520,7 @@ function Ba({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 		rules: i,
 		hideLabel: a,
 		hidden: o,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(za, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(qa, {
 			value: e,
 			onChange: t,
 			disabled: n,
@@ -4455,20 +4531,20 @@ function Ba({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/utils/columnDataIndex.ts
-function Va(e) {
+function Ya(e) {
 	return e.includes(".") ? e.split(".") : e;
 }
 //#endregion
 //#region src/crud/columns/TextColumn.tsx
-function Ha({ source: e, label: t, sortable: n = !0 }) {
-	return tr(l(() => ({
+function Xa({ source: e, label: t, sortable: n = !0 }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Va(e),
+			dataIndex: Ya(e),
 			key: e,
 			sorter: n ? !0 : void 0
 		})
@@ -4478,20 +4554,20 @@ function Ha({ source: e, label: t, sortable: n = !0 }) {
 		n
 	])), null;
 }
-function Ua(e, t, n) {
-	return typeof n == "function" ? n(e) : n ? Fr(e, n) : Fr(e, t);
+function Za(e, t, n) {
+	return typeof n == "function" ? n(e) : n ? Yr(e, n) : Yr(e, t);
 }
 //#endregion
 //#region src/crud/columns/NumberColumn.tsx
-function Wa({ source: e, label: t, sortable: n = !0 }) {
-	return tr(l(() => ({
+function Qa({ source: e, label: t, sortable: n = !0 }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Va(e),
+			dataIndex: Ya(e),
 			key: e,
 			sorter: n ? !0 : void 0
 		})
@@ -4503,16 +4579,16 @@ function Wa({ source: e, label: t, sortable: n = !0 }) {
 }
 //#endregion
 //#region src/crud/columns/BooleanColumn.tsx
-function Ga({ source: e, label: t, sortable: n = !0 }) {
+function $a({ source: e, label: t, sortable: n = !0 }) {
 	let { labels: r } = Z();
-	return tr(l(() => ({
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Va(e),
+			dataIndex: Ya(e),
 			key: e,
 			sorter: n ? !0 : void 0,
 			render: (e) => e ? r.yes : r.no
@@ -4526,30 +4602,30 @@ function Ga({ source: e, label: t, sortable: n = !0 }) {
 }
 //#endregion
 //#region src/crud/utils/formatDateValue.ts
-var Ka = /^\d{4}-\d{2}-\d{2}$/;
-function qa(e) {
+var eo = /^\d{4}-\d{2}-\d{2}$/;
+function to(e) {
 	return String(e).padStart(2, "0");
 }
-function Ja(e) {
+function no(e) {
 	if (e == null || e === "") return "—";
-	if (typeof e == "string" && Ka.test(e)) return e;
+	if (typeof e == "string" && eo.test(e)) return e;
 	let t = e instanceof Date ? e : new Date(String(e));
-	return Number.isNaN(t.getTime()) ? typeof e == "string" ? e.slice(0, 10) : "—" : `${t.getFullYear()}-${qa(t.getMonth() + 1)}-${qa(t.getDate())}`;
+	return Number.isNaN(t.getTime()) ? typeof e == "string" ? e.slice(0, 10) : "—" : `${t.getFullYear()}-${to(t.getMonth() + 1)}-${to(t.getDate())}`;
 }
 //#endregion
 //#region src/crud/columns/DateColumn.tsx
-function Ya({ source: e, label: t, sortable: n = !0 }) {
-	return tr(l(() => ({
+function ro({ source: e, label: t, sortable: n = !0 }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Va(e),
+			dataIndex: Ya(e),
 			key: e,
 			sorter: n ? !0 : void 0,
-			render: (e) => Ja(e)
+			render: (e) => no(e)
 		})
 	}), [
 		e,
@@ -4559,17 +4635,17 @@ function Ya({ source: e, label: t, sortable: n = !0 }) {
 }
 //#endregion
 //#region src/crud/columns/ReferenceColumn.tsx
-function Xa({ record: e, source: t, display: n, reference: r, choices: i, optionLabel: a, optionValue: o }) {
-	let { labelForValue: s } = Oa(i, r, a, o), c = Fr(e, t);
+function io({ record: e, source: t, display: n, reference: r, choices: i, optionLabel: a, optionValue: o }) {
+	let { labelForValue: s } = Ia(i, r, a, o), c = Yr(e, t);
 	if (typeof n == "function") return /* @__PURE__ */ J(q, { children: n(e) });
 	if (n && n !== t) {
-		let r = Ua(e, t, n);
+		let r = Za(e, t, n);
 		return /* @__PURE__ */ J(q, { children: r == null ? "—" : String(r) });
 	}
 	return /* @__PURE__ */ J(q, { children: s(c) });
 }
-function Za({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", display: o, sortable: s = !0 }) {
-	return tr(l(() => ({
+function ao({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", display: o, sortable: s = !0 }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
@@ -4579,7 +4655,7 @@ function Za({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 			dataIndex: e,
 			key: e,
 			sorter: s ? !0 : void 0,
-			render: (s, c) => /* @__PURE__ */ J(Xa, {
+			render: (s, c) => /* @__PURE__ */ J(io, {
 				record: c,
 				source: e,
 				label: t,
@@ -4603,12 +4679,12 @@ function Za({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 }
 //#endregion
 //#region src/crud/columns/ReferenceManyColumn.tsx
-function Qa({ record: e, source: t, reference: n, choices: r, optionLabel: i, optionValue: a }) {
-	let { labelsForValues: o } = Oa(r, n, i, a), s = Fr(e, t);
+function oo({ record: e, source: t, reference: n, choices: r, optionLabel: i, optionValue: a }) {
+	let { labelsForValues: o } = Ia(r, n, i, a), s = Yr(e, t);
 	return /* @__PURE__ */ J(q, { children: o(Array.isArray(s) ? s : []) });
 }
-function $a({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", sortable: o = !1 }) {
-	return tr(l(() => ({
+function so({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", sortable: o = !1 }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
@@ -4618,7 +4694,7 @@ function $a({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 			dataIndex: e,
 			key: e,
 			sorter: o ? !0 : void 0,
-			render: (t, o) => /* @__PURE__ */ J(Qa, {
+			render: (t, o) => /* @__PURE__ */ J(oo, {
 				record: o,
 				source: e,
 				reference: n,
@@ -4639,15 +4715,15 @@ function $a({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 }
 //#endregion
 //#region src/crud/columns/ImageColumn.tsx
-function eo({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 40, objectFit: a = "cover", borderRadius: o = 4, alt: s = "" }) {
-	return tr(l(() => ({
+function co({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 40, objectFit: a = "cover", borderRadius: o = 4, alt: s = "" }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Va(e),
+			dataIndex: Ya(e),
 			key: e,
 			sorter: n ? !0 : void 0,
 			render: (e) => e == null || e === "" ? null : /* @__PURE__ */ J("img", {
@@ -4674,8 +4750,8 @@ function eo({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 
 }
 //#endregion
 //#region src/crud/columns/CustomColumn.tsx
-function to({ source: e, label: t, sortable: n = !1, render: r }) {
-	return tr(l(() => ({
+function lo({ source: e, label: t, sortable: n = !1, render: r }) {
+	return hr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
@@ -4694,8 +4770,8 @@ function to({ source: e, label: t, sortable: n = !1, render: r }) {
 }
 //#endregion
 //#region src/crud/filters/NumberFilter.tsx
-function no({ source: e, label: t }) {
-	return ur(l(() => ({
+function uo({ source: e, label: t }) {
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
@@ -4709,9 +4785,9 @@ function no({ source: e, label: t }) {
 }
 //#endregion
 //#region src/crud/filters/BooleanFilter.tsx
-function ro({ source: e, label: t }) {
+function fo({ source: e, label: t }) {
 	let { labels: n } = Z();
-	return ur(l(() => ({
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
@@ -4737,15 +4813,15 @@ function ro({ source: e, label: t }) {
 }
 //#endregion
 //#region src/crud/filters/DateFilter.tsx
-function io({ source: e, label: t }) {
-	return ur(l(() => ({
+function po({ source: e, label: t }) {
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
 		render: ({ value: n, onChange: r }) => /* @__PURE__ */ J(k, {
 			allowClear: !0,
 			placeholder: t ?? e,
-			value: n ? Ie(String(n)) : null,
+			value: n ? Le(String(n)) : null,
 			onChange: (e) => r(e ? e.format("YYYY-MM-DD") : void 0),
 			style: { minWidth: 160 }
 		})
@@ -4753,26 +4829,26 @@ function io({ source: e, label: t }) {
 }
 //#endregion
 //#region src/crud/filters/DateRangeFilter.tsx
-var ao = (e) => e ? Ie(String(e)) : null;
-function oo({ fromSource: e, toSource: t, presets: n }) {
-	let r = lr();
+var mo = (e) => e ? Le(String(e)) : null;
+function ho({ fromSource: e, toSource: t, presets: n }) {
+	let r = Cr();
 	return r ? /* @__PURE__ */ J(k.RangePicker, {
 		allowClear: !0,
 		allowEmpty: [!0, !0],
 		presets: n,
-		value: [ao(r.values[e]), ao(r.values[t])],
+		value: [mo(r.values[e]), mo(r.values[t])],
 		onChange: (n) => r.setFilterValues({
 			[e]: n?.[0]?.format("YYYY-MM-DD"),
 			[t]: n?.[1]?.format("YYYY-MM-DD")
 		})
 	}) : null;
 }
-function so({ fromSource: e, toSource: t, label: n, presets: r }) {
-	return ur(l(() => ({
+function go({ fromSource: e, toSource: t, label: n, presets: r }) {
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: n,
-		render: () => /* @__PURE__ */ J(oo, {
+		render: () => /* @__PURE__ */ J(ho, {
 			fromSource: e,
 			toSource: t,
 			presets: r
@@ -4786,8 +4862,8 @@ function so({ fromSource: e, toSource: t, label: n, presets: r }) {
 }
 //#endregion
 //#region src/crud/filters/SelectFilter.tsx
-function co({ source: e, label: t, choices: n, multiple: r }) {
-	return ur(l(() => ({
+function _o({ source: e, label: t, choices: n, multiple: r }) {
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
@@ -4809,22 +4885,22 @@ function co({ source: e, label: t, choices: n, multiple: r }) {
 }
 //#endregion
 //#region src/crud/filters/ReferenceFilter.tsx
-function lo({ source: e, label: t, reference: n, choices: r, optionLabel: i, optionValue: a, multiple: o, search: s, lazy: c = !0, fetchSelected: l = !0, popupMatchSelectWidth: u, popupMinWidth: f, value: p, onChange: m }) {
-	let [h, g] = d(), [_, v] = d(!1), { options: y, loading: b, selectedLoading: x } = Oa(r, n, i, a, s ? h : void 0, {
+function vo({ source: e, label: t, reference: n, choices: r, optionLabel: i, optionValue: a, multiple: o, search: s, lazy: c = !0, fetchSelected: l = !0, popupMatchSelectWidth: u, popupMinWidth: f, value: p, onChange: m }) {
+	let [h, g] = d(), [_, v] = d(!1), { options: y, loading: b, selectedLoading: x } = Ia(r, n, i, a, s ? h : void 0, {
 		lazy: c,
 		active: _ || !!h,
 		selectedValues: p,
 		fetchSelected: l
-	}), S = ya(b, x), C = p;
+	}), S = Da(b, x), C = p;
 	return /* @__PURE__ */ J(V, {
-		..._a({
+		...Ta({
 			popupMatchSelectWidth: u,
 			popupMinWidth: f
 		}),
 		allowClear: !0,
 		mode: o ? "multiple" : void 0,
 		placeholder: t ?? e,
-		value: ba(x, C, o ? [] : void 0),
+		value: Oa(x, C, o ? [] : void 0),
 		onChange: m,
 		options: y.map((e) => ({
 			label: e.label,
@@ -4832,7 +4908,7 @@ function lo({ source: e, label: t, reference: n, choices: r, optionLabel: i, opt
 		})),
 		loading: S.loading,
 		disabled: S.disabled,
-		notFoundContent: va(S.loading),
+		notFoundContent: Ea(S.loading),
 		showSearch: s,
 		filterOption: s ? !1 : void 0,
 		onSearch: s ? g : void 0,
@@ -4843,12 +4919,12 @@ function lo({ source: e, label: t, reference: n, choices: r, optionLabel: i, opt
 		style: { minWidth: 180 }
 	});
 }
-function uo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", multiple: o, search: s, lazy: c = !0, fetchSelected: u = !0, popupMatchSelectWidth: d, popupMinWidth: f }) {
-	return ur(l(() => ({
+function yo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", multiple: o, search: s, lazy: c = !0, fetchSelected: u = !0, popupMatchSelectWidth: d, popupMinWidth: f }) {
+	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: l, onChange: p }) => /* @__PURE__ */ J(lo, {
+		render: ({ value: l, onChange: p }) => /* @__PURE__ */ J(vo, {
 			source: e,
 			label: t,
 			reference: n,
@@ -4879,11 +4955,11 @@ function uo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 		f
 	])), null;
 }
-function fo(e) {
-	return /* @__PURE__ */ J(uo, {
+function bo(e) {
+	return /* @__PURE__ */ J(yo, {
 		...e,
 		multiple: !0
 	});
 }
 //#endregion
-export { $t as AdminApp, Vt as AdminLayout, Ye as AdminLocaleProvider, qn as AppHub, Jn as AppLauncherButton, rt as AppThemeProvider, Un as AuthAlternateLink, Wn as AuthPageLayout, pt as AuthProvider, Ga as BooleanColumn, Ui as BooleanField, ro as BooleanFilter, to as CustomColumn, rr as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, tn as DataProvider, Ya as DateColumn, Yi as DateField, io as DateFilter, so as DateRangeFilter, Xi as DateTimeField, at as DensitySwitch, cn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ba as FileField, yi as FilterBar, Ii as FormStep, Ri as FormSteps, Ni as FormTab, Fi as FormTabs, Ht as Guard, Wt as GuestOnly, wi as HiddenSources, eo as ImageColumn, Ra as ImageField, Oi as InlineFormSet, ki as InlineFormSetStacked, Gn as LoginPage, Wa as NumberColumn, Hi as NumberField, no as NumberFilter, na as PasswordField, vt as PermissionsProvider, Kn as PlaceholderPage, Ut as Protected, Za as ReferenceColumn, ja as ReferenceField, uo as ReferenceFilter, $a as ReferenceManyColumn, Na as ReferenceManyField, fo as ReferenceManyFilter, Gt as RequirePermission, bi as ResourceForm, Qr as ResourceFormModal, _i as ResourceList, ea as SelectField, co as SelectFilter, Vi as TextAreaField, Ha as TextColumn, Bi as TextField, or as TextFilter, ot as ThemeSwitch, st as ThemeToolbar, $i as TimeField, In as applyInMemoryListParams, Q as asStringMessages, Lr as buildFormPayload, Rr as buildInlineRowsPayload, qr as buildResourceFormSubmitBody, Va as columnDataIndex, on as combineResourceHandlers, Qt as createAdminRouter, Ln as createMemoryResourceHandlers, bt as createPermissionsChecker, Rn as createRestResourceHandlers, gt as createSessionStorageAuthAdapter, Ke as defaultAdminLabels, Xt as deriveAuthPaths, mn as describeNonStandardValidationBody, Tt as filterFlatNavItems, jt as filterNavByPermission, Ct as filterNavItems, Pn as filterRows, Sn as finalizeFormErrors, wt as flattenNavLeaves, xn as flattenNestedArrayErrors, qe as formatLabel, _n as getErrorBody, Fr as getFormValue, St as getNavItemLabel, Kt as getRouteAccess, jn as getRowById, zr as hasUploadValues, sn as isAbortError, Ti as nestedFieldPath, Tn as parseDjangoDRFFormErrors, En as parseDotNetFormErrors, Dn as parseNodeFormErrors, qt as partitionAdminRoutes, Kr as prepareFormSubmitBody, yn as resolveErrorBody, ha as resolveLabelSourcePath, Ir as setFormValue, Bn as toDjangoRestOrdering, Gr as toFormData, Hn as toJsonApiSort, Vn as toODataOrderBy, Jr as useAbortableEffect, Z as useAdminLabels, mt as useAuth, xt as useCan, Oa as useChoices, nn as useDataProvider, pr as useFormMetaOptional, Xe as useIsRtl, ai as useListQueryState, yt as usePermissions, br as useRegisterPayloadField, xr as useRegisterSectionField, pi as useResourceListContext, it as useThemeMode };
+export { mn as AdminApp, tn as AdminLayout, Xe as AdminLocaleProvider, sr as AppHub, cr as AppLauncherButton, it as AppThemeProvider, rr as AuthAlternateLink, ir as AuthPageLayout, Dt as AuthProvider, $a as BooleanColumn, Zi as BooleanField, fo as BooleanFilter, lo as CustomColumn, _r as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, gn as DataProvider, ro as DateColumn, ra as DateField, po as DateFilter, go as DateRangeFilter, ia as DateTimeField, ot as DensitySwitch, Sn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ja as FileField, Di as FilterBar, yt as FilterMemorySwitch, Wi as FormStep, Ki as FormSteps, Vi as FormTab, Ui as FormTabs, nn as Guard, an as GuestOnly, Mi as HiddenSources, co as ImageColumn, Ka as ImageField, Ii as InlineFormSet, Li as InlineFormSetStacked, ar as LoginPage, Qa as NumberColumn, Xi as NumberField, uo as NumberFilter, ua as PasswordField, Mt as PermissionsProvider, or as PlaceholderPage, rn as Protected, ao as ReferenceColumn, za as ReferenceField, yo as ReferenceFilter, so as ReferenceManyColumn, Va as ReferenceManyField, bo as ReferenceManyFilter, on as RequirePermission, Oi as ResourceForm, fi as ResourceFormModal, Ti as ResourceList, ca as SelectField, _o as SelectFilter, Yi as TextAreaField, Xa as TextColumn, Ji as TextField, br as TextFilter, bt as ThemeSwitch, xt as ThemeToolbar, sa as TimeField, Xn as applyInMemoryListParams, Q as asStringMessages, Zr as buildFormPayload, Qr as buildInlineRowsPayload, si as buildResourceFormSubmitBody, Ya as columnDataIndex, bn as combineResourceHandlers, pn as createAdminRouter, Zn as createMemoryResourceHandlers, Pt as createPermissionsChecker, Qn as createRestResourceHandlers, At as createSessionStorageAuthAdapter, qe as defaultAdminLabels, dn as deriveAuthPaths, On as describeNonStandardValidationBody, zt as filterFlatNavItems, Gt as filterNavByPermission, Lt as filterNavItems, Jn as filterRows, In as finalizeFormErrors, Rt as flattenNavLeaves, Fn as flattenNestedArrayErrors, Je as formatLabel, jn as getErrorBody, Yr as getFormValue, It as getNavItemLabel, sn as getRouteAccess, Gn as getRowById, $r as hasUploadValues, xn as isAbortError, Ni as nestedFieldPath, zn as parseDjangoDRFFormErrors, Bn as parseDotNetFormErrors, Vn as parseNodeFormErrors, cn as partitionAdminRoutes, oi as prepareFormSubmitBody, Nn as resolveErrorBody, Ca as resolveLabelSourcePath, Xr as setFormValue, er as toDjangoRestOrdering, ai as toFormData, nr as toJsonApiSort, tr as toODataOrderBy, ci as useAbortableEffect, Z as useAdminLabels, Ot as useAuth, Ft as useCan, Ia as useChoices, _n as useDataProvider, Dr as useFormMetaOptional, Ze as useIsRtl, yi as useListQueryState, Nt as usePermissions, Pr as useRegisterPayloadField, Fr as useRegisterSectionField, xi as useResourceListContext, at as useThemeMode };

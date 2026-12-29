@@ -112,6 +112,7 @@ export {
   AppLauncherButton,
   AuthAlternateLink,
   DensitySwitch,
+  FilterMemorySwitch,
   ThemeSwitch,
   ThemeToolbar,
 } from "./components";

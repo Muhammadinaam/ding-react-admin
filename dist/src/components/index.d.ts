@@ -7,4 +7,5 @@ export { ScrollableArea } from './ScrollableArea';
 export { ThemeToolbar } from './ThemeToolbar';
 export { ThemeSwitch } from './ThemeSwitch';
 export { DensitySwitch } from './DensitySwitch';
+export { FilterMemorySwitch } from './FilterMemorySwitch';
 //# sourceMappingURL=index.d.ts.map
