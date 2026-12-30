@@ -45,6 +45,7 @@ export const defaultAdminLabels = {
   deleteSelected: "Delete selected",
   confirmDeleteSelected: "Delete {count} selected item(s)? This cannot be undone.",
   deletedCount: "Deleted {count} item(s)",
+  deletedPartial: "Deleted {done}. {failed} could not be deleted. {detail}",
   confirmDeleteOne: "Delete this item? This cannot be undone.",
   deleted: "Deleted",
   deleteFailed: "Delete failed",

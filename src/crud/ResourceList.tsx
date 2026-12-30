@@ -34,6 +34,7 @@ import type {
   ResourceListBulkActionHelpers,
   ResourceListRowActionsHelpers,
 } from "./types";
+import { deleteEach } from "./utils/deleteEach";
 import { useListQueryState } from "./utils/useListQueryState";
 import {
   compactFilters,
@@ -233,12 +234,16 @@ function ResourceListTable<T extends Record<string, unknown>>({
         label: labels.deleteSelected,
         confirm: (ids) => t("confirmDeleteSelected", { count: ids.length }),
         execute: async (ids, { reload, clearSelection: clear }) => {
-          await Promise.all(
-            ids.map((id) => dp.delete(resource, id as string | number)),
-          );
+          const { done, failed, firstError } = await deleteEach(ids, (id) => dp.delete(resource, id));
           clear();
           reload();
-          message.success(t("deletedCount", { count: ids.length }));
+          if (failed === 0) {
+            message.success(t("deletedCount", { count: done }));
+            return;
+          }
+          const detail = firstError instanceof Error ? firstError.message : labels.deleteFailed;
+          if (done === 0) message.error(detail);
+          else message.warning(t("deletedPartial", { done, failed, detail }));
         },
       });
     }

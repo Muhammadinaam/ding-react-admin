@@ -51,6 +51,7 @@ var Re = Object.create, ze = Object.defineProperty, Be = Object.getOwnPropertyDe
 	deleteSelected: "Delete selected",
 	confirmDeleteSelected: "Delete {count} selected item(s)? This cannot be undone.",
 	deletedCount: "Deleted {count} item(s)",
+	deletedPartial: "Deleted {done}. {failed} could not be deleted. {detail}",
 	confirmDeleteOne: "Delete this item? This cannot be undone.",
 	deleted: "Deleted",
 	deleteFailed: "Delete failed",
@@ -2461,15 +2462,29 @@ function pi({ selectedCount: e, total: t, allPageSelected: n, allMatchingSelecte
 	});
 }
 //#endregion
+//#region src/crud/utils/deleteEach.ts
+async function mi(e, t) {
+	let n = {
+		done: 0,
+		failed: 0
+	};
+	for (let r of e) try {
+		await t(r), n.done += 1;
+	} catch (e) {
+		n.failed === 0 && (n.firstError = e), n.failed += 1;
+	}
+	return n;
+}
+//#endregion
 //#region src/crud/types.ts
-var mi = new Set([
+var hi = new Set([
 	"page",
 	"perPage",
 	"sort",
 	"create",
 	"edit"
-]), hi = 1, gi = 10;
-function _i(e) {
+]), gi = 1, _i = 10;
+function vi(e) {
 	if (e.includes(",")) {
 		let t = e.split(",").map((e) => e.trim()), n = t.map(Number);
 		return n.every((e) => Number.isFinite(e)) ? n : t;
@@ -2477,16 +2492,16 @@ function _i(e) {
 	let t = Number(e);
 	return e !== "" && Number.isFinite(t) && String(t) === e ? t : e === "true" ? !0 : e === "false" ? !1 : e;
 }
-function vi(e) {
+function yi(e) {
 	return e == null || e === "" ? null : Array.isArray(e) ? e.length === 0 ? null : e.map(String).join(",") : String(e);
 }
-function yi(e) {
+function bi(e) {
 	let [t, n] = b(), r = l(() => {
-		let n = t.get("page"), r = t.get("perPage"), i = n ? Math.max(1, Number(n) || hi) : hi, a = r ? Math.max(1, Number(r) || gi) : gi, o = t.getAll("sort"), s = o.length > 0 ? o.flatMap((e) => lr(e)) : lr(t.get("sort")), c = { ...e };
+		let n = t.get("page"), r = t.get("perPage"), i = n ? Math.max(1, Number(n) || gi) : gi, a = r ? Math.max(1, Number(r) || _i) : _i, o = t.getAll("sort"), s = o.length > 0 ? o.flatMap((e) => lr(e)) : lr(t.get("sort")), c = { ...e };
 		return t.forEach((e, n) => {
-			if (mi.has(n)) return;
+			if (hi.has(n)) return;
 			let r = c[n];
-			r === void 0 ? t.getAll(n).length > 1 ? c[n] = t.getAll(n).map(_i) : c[n] = _i(e) : c[n] = [...Array.isArray(r) ? r : [r], _i(e)];
+			r === void 0 ? t.getAll(n).length > 1 ? c[n] = t.getAll(n).map(vi) : c[n] = vi(e) : c[n] = [...Array.isArray(r) ? r : [r], vi(e)];
 		}), {
 			page: i,
 			perPage: a,
@@ -2504,7 +2519,7 @@ function yi(e) {
 		i((t) => {
 			for (let [n, r] of Object.entries(e)) {
 				t.delete(n);
-				let e = vi(r);
+				let e = yi(r);
 				e != null && t.set(n, e);
 			}
 			t.delete("page");
@@ -2518,7 +2533,7 @@ function yi(e) {
 		},
 		setPerPage: (e) => {
 			i((t) => {
-				e === gi ? t.delete("perPage") : t.set("perPage", String(e)), t.delete("page");
+				e === _i ? t.delete("perPage") : t.set("perPage", String(e)), t.delete("page");
 			});
 		},
 		setSort: (e) => {
@@ -2546,9 +2561,9 @@ function yi(e) {
 		patchFilters: o,
 		setFilters: (e) => {
 			i((t) => {
-				for (let e of [...t.keys()]) mi.has(e) || t.delete(e);
+				for (let e of [...t.keys()]) hi.has(e) || t.delete(e);
 				for (let [n, r] of Object.entries(e)) {
-					let e = vi(r);
+					let e = yi(r);
 					e != null && t.set(n, e);
 				}
 				t.delete("page");
@@ -2573,20 +2588,20 @@ function yi(e) {
 }
 //#endregion
 //#region src/crud/ResourceList.tsx
-var bi = t(null);
-function xi() {
-	return o(bi);
+var xi = t(null);
+function Si() {
+	return o(xi);
 }
-function Si(e) {
+function Ci(e) {
 	return e == null || e === "" ? "—" : String(e);
 }
-function Ci(e, t) {
+function wi(e, t) {
 	if (e.length === 0 || !t.showEdit && !t.showQuickEdit) return e;
 	let [n, ...r] = e, i = n.render;
 	return [{
 		...n,
 		render: (e, n, r) => {
-			let a = i ? i(e, n, r) : Si(e);
+			let a = i ? i(e, n, r) : Ci(e);
 			return t.showEdit ? /* @__PURE__ */ J(f, {
 				to: `${t.pathPrefix}/${String(n.id)}`,
 				className: "ding-admin-row-edit-link",
@@ -2606,7 +2621,7 @@ function Ci(e, t) {
 		}
 	}, ...r];
 }
-function wi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "page", formChildren: o, actions: s, rowActions: p, headerExtra: m, bulkActions: h, bulkDelete: g = !0, bulkActionsEnabled: _ = !0, permissions: v, queryState: y, queryActions: b }) {
+function Ti({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "page", formChildren: o, actions: s, rowActions: p, headerExtra: m, bulkActions: h, bulkDelete: g = !0, bulkActionsEnabled: _ = !0, permissions: v, queryState: y, queryActions: b }) {
 	let x = _n(), C = Nt(), { message: w, modal: D } = S.useApp(), { labels: O, t: k } = Z(), { token: A } = K.useToken(), { columns: ee, sortOrders: j, sortPriorities: M } = mr(), N = u(null), [P, F] = d(), [I, L] = d(!1), [R, z] = d([]), [B, ne] = d(0), [re, ie] = d(() => /* @__PURE__ */ new Set()), [V, U] = d(!1), ae = r ?? `${n}/new`, oe = Wt(C, v, "add"), ce = Wt(C, v, "change"), le = Wt(C, v, "delete"), W = ce && (i === "page" || i === "both") && s?.edit !== !1, ue = ce && (i === "modal" || i === "both") && s?.quickEdit !== !1, de = le && s?.delete !== !1, fe = W || ue || de || p, he = a(() => {
 		ie(/* @__PURE__ */ new Set());
 	}, []), ge = l(() => {
@@ -2617,7 +2632,17 @@ function wi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			label: O.deleteSelected,
 			confirm: (e) => k("confirmDeleteSelected", { count: e.length }),
 			execute: async (t, { reload: n, clearSelection: r }) => {
-				await Promise.all(t.map((t) => x.delete(e, t))), r(), n(), w.success(k("deletedCount", { count: t.length }));
+				let { done: i, failed: a, firstError: o } = await mi(t, (t) => x.delete(e, t));
+				if (r(), n(), a === 0) {
+					w.success(k("deletedCount", { count: i }));
+					return;
+				}
+				let s = o instanceof Error ? o.message : O.deleteFailed;
+				i === 0 ? w.error(s) : w.warning(k("deletedPartial", {
+					done: i,
+					failed: a,
+					detail: s
+				}));
 			}
 		}), [...t, ...h ?? []];
 	}, [
@@ -2820,7 +2845,7 @@ function wi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 			}
 			return t;
 		});
-		if (!fe) return Ci(e, {
+		if (!fe) return wi(e, {
 			showEdit: W,
 			showQuickEdit: ue,
 			pathPrefix: n,
@@ -2860,7 +2885,7 @@ function wi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 				]
 			})
 		};
-		return Ci([...e, r], {
+		return wi([...e, r], {
 			showEdit: W,
 			showQuickEdit: ue,
 			pathPrefix: n,
@@ -2968,8 +2993,8 @@ function wi({ resource: e, title: t, pathPrefix: n, newPath: r, editMode: i = "p
 		children: o
 	}) : null] });
 }
-function Ti({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i, textFilterDebounceMs: o, editMode: c = "page", syncQueryParams: u = !0, children: d, formChildren: f, actions: p, rowActions: m, headerExtra: h, bulkActions: g, bulkDelete: v, bulkActionsEnabled: y, permissions: b }) {
-	let [x, S] = yi(i), { pathname: C } = _(), w = l(() => {
+function Ei({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i, textFilterDebounceMs: o, editMode: c = "page", syncQueryParams: u = !0, children: d, formChildren: f, actions: p, rowActions: m, headerExtra: h, bulkActions: g, bulkDelete: v, bulkActionsEnabled: y, permissions: b }) {
+	let [x, S] = bi(i), { pathname: C } = _(), w = l(() => {
 		if (!u) return i ?? {};
 		let e = {};
 		for (let [t, n] of Object.entries(x.filter)) i && t in i || (e[t] = n);
@@ -3010,7 +3035,7 @@ function Ti({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 		filterValues: w,
 		setFilterValue: E
 	}), [w, E]);
-	return /* @__PURE__ */ J(bi.Provider, {
+	return /* @__PURE__ */ J(xi.Provider, {
 		value: O,
 		children: /* @__PURE__ */ J(Sr, {
 			values: w,
@@ -3023,7 +3048,7 @@ function Ti({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 				sort: x.sort,
 				children: /* @__PURE__ */ Y("div", {
 					className: "ding-admin-resource-list-root",
-					children: [d, /* @__PURE__ */ J(wi, {
+					children: [d, /* @__PURE__ */ J(Ti, {
 						resource: e,
 						title: t,
 						pathPrefix: n,
@@ -3047,7 +3072,7 @@ function Ti({ resource: e, title: t, pathPrefix: n, newPath: r, staticFilter: i,
 }
 //#endregion
 //#region src/crud/FilterBar.tsx
-function Ei() {
+function Di() {
 	let e = Cr(), { labels: t } = Z();
 	if (!e || e.filters.length === 0) return null;
 	let n = Object.values(e.values).some(_t);
@@ -3075,12 +3100,12 @@ function Ei() {
 		}) : null]
 	});
 }
-function Di({ children: e }) {
-	return /* @__PURE__ */ Y(q, { children: [e, /* @__PURE__ */ J(Ei, {})] });
+function Oi({ children: e }) {
+	return /* @__PURE__ */ Y(q, { children: [e, /* @__PURE__ */ J(Di, {})] });
 }
 //#endregion
 //#region src/crud/ResourceForm.tsx
-function Oi({ resource: e, title: t, listPath: n, children: r, defaultValues: i, onSaved: a, stayOnPage: o, permissions: c, readOnly: l }) {
+function ki({ resource: e, title: t, listPath: n, children: r, defaultValues: i, onSaved: a, stayOnPage: o, permissions: c, readOnly: l }) {
 	let { labels: u, t: d } = Z(), p = Ze(), { id: m } = y(), h = m === "new" || !m, g = Nt(), _ = v();
 	s(() => {
 		c && (Wt(g, c, h ? "add" : "change") || _(n, { replace: !0 }));
@@ -3124,33 +3149,33 @@ function Oi({ resource: e, title: t, listPath: n, children: r, defaultValues: i,
 }
 //#endregion
 //#region src/crud/HiddenSources.tsx
-var ki = t(/* @__PURE__ */ new Set());
-function Ai(e, t, n) {
+var Ai = t(/* @__PURE__ */ new Set());
+function ji(e, t, n) {
 	return !!t || n.has(e);
 }
-function ji() {
-	return o(ki);
+function Mi() {
+	return o(Ai);
 }
-function Mi({ sources: e, children: t }) {
+function Ni({ sources: e, children: t }) {
 	let n = l(() => e instanceof Set ? e : new Set(e), [e]);
-	return n.size === 0 ? t : /* @__PURE__ */ J(ki.Provider, {
+	return n.size === 0 ? t : /* @__PURE__ */ J(Ai.Provider, {
 		value: n,
 		children: t
 	});
 }
 //#endregion
 //#region src/crud/utils/nestedFieldPath.ts
-function Ni(e, t, n) {
+function Pi(e, t, n) {
 	return `${e}.${t}.${n}`;
 }
 //#endregion
 //#region src/crud/InlineFormSet.tsx
-function Pi(e, t) {
+function Fi(e, t) {
 	let n = {};
 	for (let r of e) Xr(n, r, (t ? Yr(t, r) : void 0) ?? null);
 	return n;
 }
-function Fi(e, t, n) {
+function Ii(e, t, n) {
 	let { control: r } = Pe(), { fields: i, append: a, remove: o } = Me({
 		control: r,
 		name: e,
@@ -3159,11 +3184,11 @@ function Fi(e, t, n) {
 	return {
 		fields: i,
 		remove: o,
-		appendEmpty: () => a(Pi(t, n))
+		appendEmpty: () => a(Fi(t, n))
 	};
 }
-function Ii({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, defaultRow: a }) {
-	let { labels: o } = Z(), s = l(() => i.map((e) => e.source), [i]), { fields: c, remove: u, appendEmpty: d } = Fi(e, s, a), f = !!Dr()?.disabled;
+function Li({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, defaultRow: a }) {
+	let { labels: o } = Z(), s = l(() => i.map((e) => e.source), [i]), { fields: c, remove: u, appendEmpty: d } = Ii(e, s, a), f = !!Dr()?.disabled;
 	Pr(e), zr(e, s, n, r);
 	let p = l(() => i.map((t) => ({
 		title: t.label ?? t.source,
@@ -3172,7 +3197,7 @@ function Ii({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 		onHeaderCell: () => t.minWidth == null ? {} : { style: { minWidth: t.minWidth } },
 		onCell: () => t.minWidth == null ? {} : { style: { minWidth: t.minWidth } },
 		render: (n, r, i) => t.cell({
-			name: Ni(e, i, t.source),
+			name: Pi(e, i, t.source),
 			index: i,
 			field: e
 		})
@@ -3214,8 +3239,8 @@ function Ii({ field: e, label: t, payloadKey: n, transformRows: r, columns: i, d
 		]
 	});
 }
-function Li({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, renderRow: a, getCardTitle: o, footer: s, defaultRow: c }) {
-	let { labels: l, t: u } = Z(), { fields: d, remove: f, appendEmpty: p } = Fi(e, i, c), m = !!Dr()?.disabled;
+function Ri({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, renderRow: a, getCardTitle: o, footer: s, defaultRow: c }) {
+	let { labels: l, t: u } = Z(), { fields: d, remove: f, appendEmpty: p } = Ii(e, i, c), m = !!Dr()?.disabled;
 	return Pr(e), zr(e, i, n, r), /* @__PURE__ */ Y("div", {
 		style: { marginTop: 24 },
 		children: [
@@ -3231,7 +3256,7 @@ function Li({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, r
 					let r = {
 						field: e,
 						index: n,
-						name: (t) => Ni(e, n, t)
+						name: (t) => Pi(e, n, t)
 					};
 					return /* @__PURE__ */ J(E, {
 						size: "small",
@@ -3259,22 +3284,22 @@ function Li({ field: e, label: t, payloadKey: n, transformRows: r, sources: i, r
 }
 //#endregion
 //#region src/crud/utils/formSectionErrors.ts
-function Ri(e, t, n) {
+function zi(e, t, n) {
 	for (let r of e) if (t(r, n).invalid) return !0;
 	return !1;
 }
-function zi(e) {
+function Bi(e) {
 	let t = u([]);
 	for (; t.current.length < e;) t.current.push({ current: /* @__PURE__ */ new Set() });
 	return t.current.length > e && (t.current.length = e), t.current;
 }
-function Bi(e, t) {
+function Vi(e, t) {
 	let { control: n, getFieldState: r, setFocus: i } = Pe(), a = Fe({ control: n }), o = u(0), c = u(0);
 	s(() => {
 		if (a.submitCount === 0) return;
 		let n = Object.keys(a.errors).length, s = a.submitCount !== o.current, l = !s && n > 0 && c.current === 0;
 		if (o.current = a.submitCount, c.current = n, !s && !l || n === 0) return;
-		let u = e.findIndex((e) => Ri(e.current, r, a));
+		let u = e.findIndex((e) => zi(e.current, r, a));
 		if (u < 0) return;
 		t(u);
 		let d = [...e[u].current].find((e) => r(e, a).invalid);
@@ -3293,22 +3318,22 @@ function Bi(e, t) {
 }
 //#endregion
 //#region src/crud/FormTabs.tsx
-function Vi(e) {
+function Hi(e) {
 	return null;
 }
-function Hi(e) {
-	return i(e) && e.type === Vi;
+function Ui(e) {
+	return i(e) && e.type === Hi;
 }
-function Ui({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o }) {
-	let { token: s } = K.useToken(), c = l(() => e.toArray(t).filter(Hi).map((e, t) => ({
+function Wi({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o }) {
+	let { token: s } = K.useToken(), c = l(() => e.toArray(t).filter(Ui).map((e, t) => ({
 		key: e.key ?? String(t),
 		label: e.props.label,
 		disabled: e.props.disabled,
 		children: e.props.children
-	})), [t]), u = zi(c.length), f = r !== void 0, [p, m] = d(() => n ?? c[0]?.key ?? "0"), h = f ? r : p, g = a((e) => {
+	})), [t]), u = Bi(c.length), f = r !== void 0, [p, m] = d(() => n ?? c[0]?.key ?? "0"), h = f ? r : p, g = a((e) => {
 		f || m(e), i?.(e);
 	}, [f, i]);
-	Bi(u, a((e) => {
+	Vi(u, a((e) => {
 		let t = c[e]?.key;
 		t != null && g(t);
 	}, [g, c]));
@@ -3316,7 +3341,7 @@ function Ui({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o 
 	return /* @__PURE__ */ J(ce, {
 		destroyOnHidden: !1,
 		items: l(() => c.map((e, t) => {
-			let n = Ri(u[t].current, v, y);
+			let n = zi(u[t].current, v, y);
 			return {
 				key: e.key,
 				label: n ? /* @__PURE__ */ J("span", {
@@ -3343,17 +3368,17 @@ function Ui({ children: t, defaultActiveKey: n, activeKey: r, onChange: i, ...o 
 }
 //#endregion
 //#region src/crud/FormSteps.tsx
-function Wi(e) {
+function Gi(e) {
 	return null;
 }
-function Gi(e) {
-	return i(e) && e.type === Wi;
+function Ki(e) {
+	return i(e) && e.type === Gi;
 }
-function Ki({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStepSelect: i = !1, stepsStyle: o, navigationStyle: s, size: c, direction: u, type: f, status: p }) {
-	let { labels: m } = Z(), h = l(() => e.toArray(t).filter(Gi), [t]), g = zi(h.length), [_, v] = d(n), y = h.length - 1;
-	Bi(g, v);
+function qi({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStepSelect: i = !1, stepsStyle: o, navigationStyle: s, size: c, direction: u, type: f, status: p }) {
+	let { labels: m } = Z(), h = l(() => e.toArray(t).filter(Ki), [t]), g = Bi(h.length), [_, v] = d(n), y = h.length - 1;
+	Vi(g, v);
 	let { control: b, getFieldState: x } = Pe(), S = Fe({ control: b }), C = l(() => h.map((e, t) => {
-		let n = Ri(g[t].current, x, S);
+		let n = zi(g[t].current, x, S);
 		return {
 			title: e.props.title,
 			description: e.props.description,
@@ -3408,13 +3433,13 @@ function Ki({ children: t, initialStep: n = 0, showNavigation: r = !0, allowStep
 }
 //#endregion
 //#region src/crud/utils/shouldRegisterSourceInPayload.ts
-function qi(e, t) {
+function Ji(e, t) {
 	return t == null || t === e;
 }
 //#endregion
 //#region src/crud/fields/FieldWrapper.tsx
 function $({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, children: s }) {
-	let c = t ?? e, l = qi(e, t), u = Ai(e, o, ji()), { control: d } = Pe(), f = Dr(), p = a ? void 0 : n ?? e, m = n ?? e, { t: h } = Z();
+	let c = t ?? e, l = Ji(e, t), u = ji(e, o, Mi()), { control: d } = Pe(), f = Dr(), p = a ? void 0 : n ?? e, m = n ?? e, { t: h } = Z();
 	return Pr(e, l), Fr(e, l), u ? /* @__PURE__ */ J(Ae, {
 		name: c,
 		control: d,
@@ -3444,7 +3469,7 @@ function $({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, 
 }
 //#endregion
 //#region src/crud/fields/TextField.tsx
-function Ji({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c }) {
+function Yi({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3465,7 +3490,7 @@ function Ji({ source: e, name: t, label: n, required: r, rules: i, placeholder: 
 }
 //#endregion
 //#region src/crud/fields/TextAreaField.tsx
-function Yi({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c, rows: l = 4, maxLength: u, showCount: d, autoSize: f }) {
+function Xi({ source: e, name: t, label: n, required: r, rules: i, placeholder: a, inputStyle: o, hideLabel: s, hidden: c, rows: l = 4, maxLength: u, showCount: d, autoSize: f }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3490,7 +3515,7 @@ function Yi({ source: e, name: t, label: n, required: r, rules: i, placeholder: 
 }
 //#endregion
 //#region src/crud/fields/NumberField.tsx
-function Xi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: o, step: s, inputStyle: c, hideLabel: l, hidden: u }) {
+function Zi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: o, step: s, inputStyle: c, hideLabel: l, hidden: u }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3516,7 +3541,7 @@ function Xi({ source: e, name: t, label: n, required: r, rules: i, min: a, max: 
 }
 //#endregion
 //#region src/crud/fields/BooleanField.tsx
-function Zi({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, disabled: s }) {
+function Qi({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, disabled: s }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3534,7 +3559,7 @@ function Zi({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/utils/parseDayjsValue.ts
-var Qi = /* @__PURE__ */ Ke((/* @__PURE__ */ We(((e, t) => {
+var $i = /* @__PURE__ */ Ke((/* @__PURE__ */ We(((e, t) => {
 	(function(n, r) {
 		typeof e == "object" && t !== void 0 ? t.exports = r() : typeof define == "function" && define.amd ? define(r) : (n = typeof globalThis < "u" ? globalThis : n || self).dayjs_plugin_customParseFormat = r();
 	})(e, (function() {
@@ -3691,8 +3716,8 @@ var Qi = /* @__PURE__ */ Ke((/* @__PURE__ */ We(((e, t) => {
 		};
 	}));
 })))(), 1);
-Le.extend(Qi.default);
-function $i(e, t) {
+Le.extend($i.default);
+function ea(e, t) {
 	if (e == null || e === "") return null;
 	if (Le.isDayjs(e)) return e;
 	let n = Le(String(e), t, !0);
@@ -3700,13 +3725,13 @@ function $i(e, t) {
 }
 //#endregion
 //#region src/crud/fields/DateField.tsx
-var ea = "YYYY-MM-DD", ta = `${ea} HH:mm:ss`, na = [
-	ea,
+var ta = "YYYY-MM-DD", na = `${ta} HH:mm:ss`, ra = [
 	ta,
+	na,
 	"YYYY-MM-DDTHH:mm:ss",
 	"YYYY-MM-DDTHH:mm:ssZ"
 ];
-function ra({ source: e, name: t, label: n, required: r, rules: i, showTime: a, hideLabel: o, hidden: s }) {
+function ia({ source: e, name: t, label: n, required: r, rules: i, showTime: a, hideLabel: o, hidden: s }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3716,33 +3741,33 @@ function ra({ source: e, name: t, label: n, required: r, rules: i, showTime: a, 
 		hideLabel: o,
 		hidden: s,
 		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(k, {
-			value: $i(e, a ? [...na, ta] : na),
-			onChange: (e) => t(e ? e.format(a ? ta : ea) : null),
+			value: ea(e, a ? [...ra, na] : ra),
+			onChange: (e) => t(e ? e.format(a ? na : ta) : null),
 			onBlur: n,
 			showTime: a,
 			disabled: r,
-			format: a ? ta : ea,
+			format: a ? na : ta,
 			style: { width: "100%" }
 		})
 	});
 }
 //#endregion
 //#region src/crud/fields/DateTimeField.tsx
-function ia(e) {
-	return /* @__PURE__ */ J(ra, {
+function aa(e) {
+	return /* @__PURE__ */ J(ia, {
 		showTime: !0,
 		...e
 	});
 }
 //#endregion
 //#region src/crud/fields/TimeField.tsx
-var aa = "HH:mm:ss", oa = [
-	aa,
+var oa = "HH:mm:ss", sa = [
+	oa,
 	"HH:mm",
 	"H:mm:ss",
 	"H:mm"
 ];
-function sa({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, format: s = aa }) {
+function ca({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, format: s = oa }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3752,7 +3777,7 @@ function sa({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 		hideLabel: a,
 		hidden: o,
 		children: ({ value: e, onChange: t, onBlur: n, disabled: r }) => /* @__PURE__ */ J(le, {
-			value: $i(e, oa),
+			value: ea(e, sa),
 			onChange: (e) => t(e ? e.format(s) : null),
 			onBlur: n,
 			disabled: r,
@@ -3763,7 +3788,7 @@ function sa({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/fields/SelectField.tsx
-function ca({ source: e, name: t, label: n, required: r, rules: i, choices: a, mode: o, hideLabel: s, hidden: c }) {
+function la({ source: e, name: t, label: n, required: r, rules: i, choices: a, mode: o, hideLabel: s, hidden: c }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3785,7 +3810,7 @@ function ca({ source: e, name: t, label: n, required: r, rules: i, choices: a, m
 }
 //#endregion
 //#region src/crud/fields/PasswordField.tsx
-function la({ source: e, name: t, label: n, required: r, rules: i, autoComplete: a, hideLabel: o, hidden: s }) {
+function ua({ source: e, name: t, label: n, required: r, rules: i, autoComplete: a, hideLabel: o, hidden: s }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -3803,12 +3828,12 @@ function la({ source: e, name: t, label: n, required: r, rules: i, autoComplete:
 		})
 	});
 }
-function ua({ source: e, name: t, label: n, required: r, rules: i, confirmSource: a, confirmLabel: o, autoComplete: s = "new-password", hideLabel: c, hidden: l }) {
+function da({ source: e, name: t, label: n, required: r, rules: i, confirmSource: a, confirmLabel: o, autoComplete: s = "new-password", hideLabel: c, hidden: l }) {
 	let u = Ie({
 		name: t ?? e,
 		disabled: !a
 	}), { labels: d } = Z();
-	return a ? /* @__PURE__ */ Y(q, { children: [/* @__PURE__ */ J(la, {
+	return a ? /* @__PURE__ */ Y(q, { children: [/* @__PURE__ */ J(ua, {
 		source: e,
 		name: t,
 		label: n,
@@ -3817,7 +3842,7 @@ function ua({ source: e, name: t, label: n, required: r, rules: i, confirmSource
 		autoComplete: s,
 		hideLabel: c,
 		hidden: l
-	}), /* @__PURE__ */ J(la, {
+	}), /* @__PURE__ */ J(ua, {
 		source: a,
 		label: o ?? d.confirmPassword,
 		required: r,
@@ -3825,7 +3850,7 @@ function ua({ source: e, name: t, label: n, required: r, rules: i, confirmSource
 		hideLabel: c,
 		rules: { validate: (e) => !u || e === u || d.passwordsDoNotMatch },
 		hidden: l
-	})] }) : /* @__PURE__ */ J(la, {
+	})] }) : /* @__PURE__ */ J(ua, {
 		source: e,
 		name: t,
 		label: n,
@@ -3838,51 +3863,51 @@ function ua({ source: e, name: t, label: n, required: r, rules: i, confirmSource
 }
 //#endregion
 //#region src/crud/utils/choiceSelectionUtils.ts
-function da(e, t) {
+function fa(e, t) {
 	return typeof e == "object" && !!e && !Array.isArray(e) && t in e;
 }
-function fa(e, t) {
+function pa(e, t) {
 	if (!(e == null || e === "")) {
-		if (da(e, t)) {
+		if (fa(e, t)) {
 			let n = e[t];
 			return typeof n == "string" || typeof n == "number" ? n : void 0;
 		}
 		if (typeof e == "string" || typeof e == "number") return e;
 	}
 }
-function pa(e, t) {
-	return Array.isArray(e) ? e.map((e) => fa(e, t)).filter((e) => e != null) : [];
-}
 function ma(e, t) {
-	return e == null ? [] : (Array.isArray(e) ? e : [e]).filter((e) => e != null && e !== "").map((e) => da(e, t) ? e[t] : e);
+	return Array.isArray(e) ? e.map((e) => pa(e, t)).filter((e) => e != null) : [];
 }
-function ha(e, t, n) {
+function ha(e, t) {
+	return e == null ? [] : (Array.isArray(e) ? e : [e]).filter((e) => e != null && e !== "").map((e) => fa(e, t) ? e[t] : e);
+}
+function ga(e, t, n) {
 	let r = [];
-	if (t != null && (Array.isArray(t) ? r.push(...t.filter((e) => da(e, n))) : da(t, n) && r.push(t)), e == null) return r;
+	if (t != null && (Array.isArray(t) ? r.push(...t.filter((e) => fa(e, n))) : fa(t, n) && r.push(t)), e == null) return r;
 	let i = Array.isArray(e) ? e : [e];
-	for (let e of i) da(e, n) && r.push(e);
+	for (let e of i) fa(e, n) && r.push(e);
 	return r;
 }
-function ga(e, t) {
+function _a(e, t) {
 	return typeof t == "function" ? t(e) : String(e[t] ?? "");
 }
-function _a(e, t, n) {
+function va(e, t, n) {
 	return e.map((e) => ({
-		label: ga(e, t),
+		label: _a(e, t),
 		value: e[n],
 		record: e
 	}));
 }
-function va(e, t) {
+function ya(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) n.set(t.value, t);
 	for (let e of t) n.set(e.value, e);
 	return Array.from(n.values());
 }
-function ya(e, t) {
+function ba(e, t) {
 	return e.filter((e) => !t.some((t) => t.value === e));
 }
-function ba(e, t, n) {
+function xa(e, t, n) {
 	if (typeof t == "string") {
 		if (e.length === 1 && t !== "") {
 			let r = new Map(n);
@@ -3900,7 +3925,7 @@ function ba(e, t, n) {
 	}
 	return new Map(n);
 }
-function xa(e, t) {
+function Sa(e, t) {
 	let n = [];
 	for (let r of e) {
 		let e = t.get(r);
@@ -3911,23 +3936,23 @@ function xa(e, t) {
 	}
 	return n;
 }
-function Sa(e, t, n = []) {
-	return va(n, e.filter((e) => t.some((t) => e.value === t)));
+function Ca(e, t, n = []) {
+	return ya(n, e.filter((e) => t.some((t) => e.value === t)));
 }
 //#endregion
 //#region src/crud/utils/resolveLabelSourcePath.ts
-function Ca(e, t, n) {
+function wa(e, t, n) {
 	if (e.includes(".")) return e;
 	let r = t || n, i = r.lastIndexOf(".");
 	return i === -1 ? e : `${r.slice(0, i)}.${e}`;
 }
 //#endregion
 //#region src/crud/utils/useFormPathValue.ts
-function wa(e) {
+function Ta(e) {
 	let { control: t, getValues: n } = Pe(), r = Ie({ control: t });
 	if (e) return Yr(r && Object.keys(r).length > 0 ? r : n(), e);
 }
-function Ta(e = {}) {
+function Ea(e = {}) {
 	let t = e.popupMatchSelectWidth ?? !1;
 	return t === !1 ? {
 		popupMatchSelectWidth: !1,
@@ -3936,27 +3961,27 @@ function Ta(e = {}) {
 }
 //#endregion
 //#region src/crud/utils/referenceSelectNotFoundContent.tsx
-function Ea(e) {
+function Da(e) {
 	return e ? /* @__PURE__ */ J(U, { size: "small" }) : void 0;
 }
 //#endregion
 //#region src/crud/utils/referenceSelectSelectedProps.ts
-function Da(e, t, n) {
+function Oa(e, t, n) {
 	return {
 		loading: e || t,
 		disabled: !!(n || t)
 	};
 }
-function Oa(e, t, n) {
+function ka(e, t, n) {
 	return e ? n : t;
 }
 //#endregion
 //#region src/crud/utils/useChoices.ts
-var ka = 20, Aa = 300, ja = /* @__PURE__ */ new Map(), Ma = /* @__PURE__ */ new Map();
-function Na(e, t) {
+var Aa = 20, ja = 300, Ma = /* @__PURE__ */ new Map(), Na = /* @__PURE__ */ new Map();
+function Pa(e, t) {
 	return typeof e == "function" ? `fn:${t ?? ""}` : Array.isArray(e) ? `static:${e.length}` : `res:${e.resource}:${JSON.stringify(e.filter ?? {})}:${t ?? ""}`;
 }
-async function Pa(e, t, n, r, i) {
+async function Fa(e, t, n, r, i) {
 	return typeof e == "function" ? e({
 		dataProvider: t,
 		search: i
@@ -3967,29 +3992,29 @@ async function Pa(e, t, n, r, i) {
 		},
 		pagination: {
 			page: 1,
-			perPage: ka
+			perPage: Aa
 		}
 	})).data.map((e) => ({
-		label: ga(e, n),
+		label: _a(e, n),
 		value: e[r],
 		record: e
 	}));
 }
-function Fa(e, t, n, r, i, a) {
-	let o = Na(e, i);
+function Ia(e, t, n, r, i, a) {
+	let o = Pa(e, i);
 	if (a) {
-		let e = ja.get(o);
+		let e = Ma.get(o);
 		if (e && !i) return Promise.resolve(e);
 	}
-	let s = Ma.get(o);
+	let s = Na.get(o);
 	if (s) return s;
-	let c = Pa(e, t, n, r, i).then((e) => (a && !i && ja.set(o, e), e)).finally(() => {
-		Ma.delete(o);
+	let c = Fa(e, t, n, r, i).then((e) => (a && !i && Ma.set(o, e), e)).finally(() => {
+		Na.delete(o);
 	});
-	return Ma.set(o, c), c;
+	return Na.set(o, c), c;
 }
-function Ia(e, t, n = "name", r = "id", i, o = {}) {
-	let c = gr(i, i ? Aa : 0), { lazy: f = !1, active: p = !1, selectedValues: m, selectedRecords: h, selectedLabels: g, fetchSelected: _ = !0, cache: v } = o, y = v ?? !f, b = _n(), x = l(() => {
+function La(e, t, n = "name", r = "id", i, o = {}) {
+	let c = gr(i, i ? ja : 0), { lazy: f = !1, active: p = !1, selectedValues: m, selectedRecords: h, selectedLabels: g, fetchSelected: _ = !0, cache: v } = o, y = v ?? !f, b = _n(), x = l(() => {
 		if (e) return e;
 		if (t) return {
 			resource: t,
@@ -3999,18 +4024,18 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 		e,
 		t,
 		c
-	]), S = x ? Na(x, c) : void 0, C = l(() => ma(m, r), [m, r]), w = l(() => _a(ha(m, h, r), n, r), [
+	]), S = x ? Pa(x, c) : void 0, C = l(() => ha(m, r), [m, r]), w = l(() => va(ga(m, h, r), n, r), [
 		m,
 		h,
 		n,
 		r
-	]), T = u(/* @__PURE__ */ new Map()), E = l(() => (T.current = ba(C, g, T.current), xa(C, T.current)), [C, g]), D = l(() => va(w, E), [w, E]), O = !!(x && (!f || p || Array.isArray(x))), [k, A] = d(() => D.length ? D : !S || c || f || !y ? [] : ja.get(S) ?? []), [ee, j] = d(() => O ? !y || !S || c ? !!x : !ja.has(S) : !1), [M, N] = d(() => !!(_ && t && ya(C, D).length)), P = u(k);
+	]), T = u(/* @__PURE__ */ new Map()), E = l(() => (T.current = xa(C, g, T.current), Sa(C, T.current)), [C, g]), D = l(() => ya(w, E), [w, E]), O = !!(x && (!f || p || Array.isArray(x))), [k, A] = d(() => D.length ? D : !S || c || f || !y ? [] : Ma.get(S) ?? []), [ee, j] = d(() => O ? !y || !S || c ? !!x : !Ma.has(S) : !1), [M, N] = d(() => !!(_ && t && ba(C, D).length)), P = u(k);
 	P.current = k;
 	let F = u(C);
 	F.current = C;
 	let I = u(0);
 	s(() => {
-		D.length && A((e) => va(e, D));
+		D.length && A((e) => ya(e, D));
 	}, [D]);
 	let L = a(async () => {
 		let e = ++I.current, t = () => e === I.current;
@@ -4019,20 +4044,20 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 			return;
 		}
 		if (y) {
-			let e = Na(x, c), t = ja.get(e);
+			let e = Pa(x, c), t = Ma.get(e);
 			if (t && !c) {
-				A((e) => va(Sa(e, F.current, D), t)), j(!1);
+				A((e) => ya(Ca(e, F.current, D), t)), j(!1);
 				return;
 			}
 		}
-		j(!0), f && A((e) => Sa(e, F.current, D));
+		j(!0), f && A((e) => Ca(e, F.current, D));
 		try {
-			let e = await Fa(x, b, n, r, c, y);
+			let e = await Ia(x, b, n, r, c, y);
 			if (!t()) return;
-			A((t) => va(Sa(t, F.current, D), e));
+			A((t) => ya(Ca(t, F.current, D), e));
 		} catch {
 			if (!t()) return;
-			!C.length && !D.length ? A([]) : f && A((e) => Sa(e, F.current, D));
+			!C.length && !D.length ? A([]) : f && A((e) => Ca(e, F.current, D));
 		} finally {
 			t() && j(!1);
 		}
@@ -4051,7 +4076,7 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 	s(() => {
 		L();
 	}, [L]), s(() => {
-		f && !p && !i && (A((e) => Sa(e, C, D)), j(!1));
+		f && !p && !i && (A((e) => Ca(e, C, D)), j(!1));
 	}, [
 		f,
 		p,
@@ -4063,7 +4088,7 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 			N(!1);
 			return;
 		}
-		let e = ya(C, va(D, P.current));
+		let e = ba(C, ya(D, P.current));
 		if (!e.length) {
 			N(!1);
 			return;
@@ -4074,7 +4099,7 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 			for (let i of e) try {
 				let e = (await b.getOne(t, i)).data;
 				a.push({
-					label: ga(e, n),
+					label: _a(e, n),
 					value: e[r],
 					record: e
 				});
@@ -4086,7 +4111,7 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 			}
 			i || (a.length && A((e) => {
 				let t = a.filter((t) => !e.some((e) => e.value === t.value));
-				return t.length ? va(e, t) : e;
+				return t.length ? ya(e, t) : e;
 			}), N(!1));
 		})(), () => {
 			i = !0;
@@ -4110,13 +4135,13 @@ function Ia(e, t, n = "name", r = "id", i, o = {}) {
 		optionForValue: a((e) => k.find((t) => t.value === e), [k]),
 		reload: L,
 		upsertOption: a((e) => {
-			A((t) => va(t, [e]));
+			A((t) => ya(t, [e]));
 		}, [])
 	};
 }
 //#endregion
 //#region src/crud/fields/ReferenceInputActions.tsx
-function La({ reference: e, referenceForm: t, referencePermissions: n, referenceTitle: r, referenceDefaultValues: i, referenceModalWidth: a, selectedId: o, disabled: s, onCreated: c, onUpdated: l }) {
+function Ra({ reference: e, referenceForm: t, referencePermissions: n, referenceTitle: r, referenceDefaultValues: i, referenceModalWidth: a, selectedId: o, disabled: s, onCreated: c, onUpdated: l }) {
 	let { labels: u, t: f } = Z(), p = Nt(), m = r ?? e ?? u.record, h = !!(e && t) && Wt(p, n, "add"), g = !!(e && t && o != null && o !== "") && Wt(p, n, "change"), [_, v] = d(null);
 	return !h && !g ? null : /* @__PURE__ */ Y(q, { children: [/* @__PURE__ */ Y(H, {
 		size: 4,
@@ -4156,37 +4181,37 @@ function La({ reference: e, referenceForm: t, referencePermissions: n, reference
 }
 //#endregion
 //#region src/crud/fields/ReferenceField.tsx
-function Ra({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, disabled: a, inputStyle: o, onValueChange: s, lazy: c = !0, fetchSelected: u = !0, value: f, onChange: p, fieldName: m, selectedRecords: h, selectedLabels: g, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
-	let [T, E] = d(), [D, O] = d(!1), k = D || !!T, A = fa(f, r), { options: ee, loading: j, selectedLoading: M, optionForValue: N, upsertOption: P } = Ia(t, e, n, r, i ? T : void 0, {
+function za({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, disabled: a, inputStyle: o, onValueChange: s, lazy: c = !0, fetchSelected: u = !0, value: f, onChange: p, fieldName: m, selectedRecords: h, selectedLabels: g, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
+	let [T, E] = d(), [D, O] = d(!1), k = D || !!T, A = pa(f, r), { options: ee, loading: j, selectedLoading: M, optionForValue: N, upsertOption: P } = La(t, e, n, r, i ? T : void 0, {
 		lazy: c,
 		active: k,
 		selectedValues: f,
 		selectedRecords: h,
 		selectedLabels: g,
 		fetchSelected: u
-	}), F = Da(j, M, a), I = l(() => ee.map((e) => ({
+	}), F = Oa(j, M, a), I = l(() => ee.map((e) => ({
 		label: e.label,
 		value: e.value
 	})), [ee]), L = (e) => ({
-		label: ga(e, n),
+		label: _a(e, n),
 		value: e[r],
 		record: e
 	}), R = (e) => {
 		let t = L(e);
 		P(t), p(t.value), s?.(t.value, t, { name: m });
 	}, z = /* @__PURE__ */ J(V, {
-		...Ta({
+		...Ea({
 			popupMatchSelectWidth: C,
 			popupMinWidth: w
 		}),
-		value: Oa(M, A, void 0),
+		value: ka(M, A, void 0),
 		onChange: (e) => {
 			let t = e ?? null;
 			p(t), s?.(t, N(e), { name: m });
 		},
 		options: I,
 		loading: F.loading,
-		notFoundContent: Ea(F.loading),
+		notFoundContent: Da(F.loading),
 		showSearch: i,
 		filterOption: i ? !1 : void 0,
 		onSearch: i ? E : void 0,
@@ -4215,7 +4240,7 @@ function Ra({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				minWidth: 0
 			},
 			children: z
-		}), /* @__PURE__ */ J(La, {
+		}), /* @__PURE__ */ J(Ra, {
 			reference: e,
 			referenceForm: _,
 			referencePermissions: v,
@@ -4229,8 +4254,8 @@ function Ra({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 		})]
 	}) : z;
 }
-function za({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, disabled: u, hideLabel: d, hidden: f, inputStyle: p, onValueChange: m, lazy: h = !0, recordSource: g, labelSource: _, fetchSelected: v = !0, referenceForm: y, referencePermissions: b, referenceTitle: x, referenceDefaultValues: S, referenceModalWidth: C, referenceActions: w = !0, popupMatchSelectWidth: T, popupMinWidth: E }) {
-	let D = wa(g), O = wa(_ ? Ca(_, t, e) : void 0);
+function Ba({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, disabled: u, hideLabel: d, hidden: f, inputStyle: p, onValueChange: m, lazy: h = !0, recordSource: g, labelSource: _, fetchSelected: v = !0, referenceForm: y, referencePermissions: b, referenceTitle: x, referenceDefaultValues: S, referenceModalWidth: C, referenceActions: w = !0, popupMatchSelectWidth: T, popupMinWidth: E }) {
+	let D = Ta(g), O = Ta(_ ? wa(_, t, e) : void 0);
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4239,7 +4264,7 @@ function za({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 		rules: c,
 		hideLabel: d,
 		hidden: f,
-		children: ({ value: e, onChange: t, disabled: n, name: s }) => /* @__PURE__ */ J(Ra, {
+		children: ({ value: e, onChange: t, disabled: n, name: s }) => /* @__PURE__ */ J(za, {
 			reference: r,
 			choices: i,
 			optionLabel: a,
@@ -4268,28 +4293,28 @@ function za({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 }
 //#endregion
 //#region src/crud/fields/ReferenceManyField.tsx
-function Ba({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, lazy: a = !0, fetchSelected: o = !0, value: s, onChange: c, disabled: u, selectedRecords: f, selectedLabels: p, referenceForm: m, referencePermissions: h, referenceTitle: g, referenceDefaultValues: _, referenceModalWidth: v, referenceActions: y = !0, popupMatchSelectWidth: b, popupMinWidth: x }) {
-	let [S, C] = d(), [w, T] = d(!1), E = w || !!S, D = pa(s, r), { options: O, loading: k, selectedLoading: A, upsertOption: ee } = Ia(t, e, n, r, i ? S : void 0, {
+function Va({ reference: e, choices: t, optionLabel: n = "name", optionValue: r = "id", search: i, lazy: a = !0, fetchSelected: o = !0, value: s, onChange: c, disabled: u, selectedRecords: f, selectedLabels: p, referenceForm: m, referencePermissions: h, referenceTitle: g, referenceDefaultValues: _, referenceModalWidth: v, referenceActions: y = !0, popupMatchSelectWidth: b, popupMinWidth: x }) {
+	let [S, C] = d(), [w, T] = d(!1), E = w || !!S, D = ma(s, r), { options: O, loading: k, selectedLoading: A, upsertOption: ee } = La(t, e, n, r, i ? S : void 0, {
 		lazy: a,
 		active: E,
 		selectedValues: s,
 		selectedRecords: f,
 		selectedLabels: p,
 		fetchSelected: o
-	}), j = Da(k, A, u), M = l(() => O.map((e) => ({
+	}), j = Oa(k, A, u), M = l(() => O.map((e) => ({
 		label: e.label,
 		value: e.value
 	})), [O]), N = /* @__PURE__ */ J(V, {
-		...Ta({
+		...Ea({
 			popupMatchSelectWidth: b,
 			popupMinWidth: x
 		}),
 		mode: "multiple",
-		value: Oa(A, D, []),
+		value: ka(A, D, []),
 		onChange: (e) => c(e ?? []),
 		options: M,
 		loading: j.loading,
-		notFoundContent: Ea(j.loading),
+		notFoundContent: Da(j.loading),
 		showSearch: i,
 		filterOption: i ? !1 : void 0,
 		onSearch: i ? C : void 0,
@@ -4314,7 +4339,7 @@ function Ba({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 				minWidth: 0
 			},
 			children: N
-		}), /* @__PURE__ */ J(La, {
+		}), /* @__PURE__ */ J(Ra, {
 			reference: e,
 			referenceForm: m,
 			referencePermissions: h,
@@ -4325,7 +4350,7 @@ function Ba({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 			onCreated: (e) => {
 				let t = e[r];
 				ee({
-					label: ga(e, n),
+					label: _a(e, n),
 					value: t,
 					record: e
 				});
@@ -4335,8 +4360,8 @@ function Ba({ reference: e, choices: t, optionLabel: n = "name", optionValue: r 
 		})]
 	}) : N;
 }
-function Va({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, hideLabel: u, hidden: d, disabled: f, lazy: p = !0, recordSource: m, labelSource: h, fetchSelected: g = !0, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
-	let T = wa(m), E = wa(h ? Ca(h, t, e) : void 0);
+function Ha({ source: e, name: t, label: n, reference: r, choices: i, optionLabel: a = "name", optionValue: o = "id", required: s, rules: c, search: l, hideLabel: u, hidden: d, disabled: f, lazy: p = !0, recordSource: m, labelSource: h, fetchSelected: g = !0, referenceForm: _, referencePermissions: v, referenceTitle: y, referenceDefaultValues: b, referenceModalWidth: x, referenceActions: S = !0, popupMatchSelectWidth: C, popupMinWidth: w }) {
+	let T = Ta(m), E = Ta(h ? wa(h, t, e) : void 0);
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4345,7 +4370,7 @@ function Va({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 		rules: c,
 		hideLabel: u,
 		hidden: d,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ba, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Va, {
 			reference: r,
 			choices: i,
 			optionLabel: a,
@@ -4371,10 +4396,10 @@ function Va({ source: e, name: t, label: n, reference: r, choices: i, optionLabe
 }
 //#endregion
 //#region src/crud/fields/uploadFieldUtils.ts
-function Ha(e) {
+function Ua(e) {
 	return e instanceof File ? !0 : typeof e == "string" && e.length > 0;
 }
-function Ua(e) {
+function Wa(e) {
 	if (e instanceof File) return e.name;
 	if (typeof e == "string" && e.length > 0) try {
 		return new URL(e, "http://local").pathname.split("/").filter(Boolean).pop() || e;
@@ -4384,7 +4409,7 @@ function Ua(e) {
 }
 //#endregion
 //#region src/crud/fields/useUploadPreviewUrl.ts
-function Wa(e) {
+function Ga(e) {
 	let [t, n] = d();
 	if (s(() => {
 		if (e instanceof File) {
@@ -4397,8 +4422,8 @@ function Wa(e) {
 }
 //#endregion
 //#region src/crud/fields/ImageField.tsx
-function Ga({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "image/*", previewWidth: a = 200 }) {
-	let o = u(null), { labels: s } = Z(), c = Wa(e), l = r && Ha(e);
+function Ka({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "image/*", previewWidth: a = 200 }) {
+	let o = u(null), { labels: s } = Z(), c = Ga(e), l = r && Ua(e);
 	return /* @__PURE__ */ Y(H, {
 		orientation: "vertical",
 		size: "middle",
@@ -4445,7 +4470,7 @@ function Ga({ value: e, onChange: t, disabled: n, clearable: r, accept: i = "ima
 		]
 	});
 }
-function Ka({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c, previewWidth: l }) {
+function qa({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c, previewWidth: l }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4454,7 +4479,7 @@ function Ka({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 		rules: i,
 		hideLabel: a,
 		hidden: o,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ga, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ka, {
 			value: e,
 			onChange: t,
 			disabled: n,
@@ -4466,8 +4491,8 @@ function Ka({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/fields/FileField.tsx
-function qa({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
-	let a = u(null), { labels: o } = Z(), s = Ua(e), c = typeof e == "string" && e.length > 0 ? e : void 0, l = r && Ha(e);
+function Ja({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
+	let a = u(null), { labels: o } = Z(), s = Wa(e), c = typeof e == "string" && e.length > 0 ? e : void 0, l = r && Ua(e);
 	return /* @__PURE__ */ Y(H, {
 		orientation: "vertical",
 		size: "middle",
@@ -4511,7 +4536,7 @@ function qa({ value: e, onChange: t, disabled: n, clearable: r, accept: i }) {
 		]
 	});
 }
-function Ja({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c }) {
+function Ya({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a, hidden: o, clearable: s, accept: c }) {
 	return /* @__PURE__ */ J($, {
 		source: e,
 		name: t,
@@ -4520,7 +4545,7 @@ function Ja({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 		rules: i,
 		hideLabel: a,
 		hidden: o,
-		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(qa, {
+		children: ({ value: e, onChange: t, disabled: n }) => /* @__PURE__ */ J(Ja, {
 			value: e,
 			onChange: t,
 			disabled: n,
@@ -4531,12 +4556,12 @@ function Ja({ source: e, name: t, label: n, required: r, rules: i, hideLabel: a,
 }
 //#endregion
 //#region src/crud/utils/columnDataIndex.ts
-function Ya(e) {
+function Xa(e) {
 	return e.includes(".") ? e.split(".") : e;
 }
 //#endregion
 //#region src/crud/columns/TextColumn.tsx
-function Xa({ source: e, label: t, sortable: n = !0 }) {
+function Za({ source: e, label: t, sortable: n = !0 }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4544,7 +4569,7 @@ function Xa({ source: e, label: t, sortable: n = !0 }) {
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Ya(e),
+			dataIndex: Xa(e),
 			key: e,
 			sorter: n ? !0 : void 0
 		})
@@ -4554,12 +4579,12 @@ function Xa({ source: e, label: t, sortable: n = !0 }) {
 		n
 	])), null;
 }
-function Za(e, t, n) {
+function Qa(e, t, n) {
 	return typeof n == "function" ? n(e) : n ? Yr(e, n) : Yr(e, t);
 }
 //#endregion
 //#region src/crud/columns/NumberColumn.tsx
-function Qa({ source: e, label: t, sortable: n = !0 }) {
+function $a({ source: e, label: t, sortable: n = !0 }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4567,7 +4592,7 @@ function Qa({ source: e, label: t, sortable: n = !0 }) {
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Ya(e),
+			dataIndex: Xa(e),
 			key: e,
 			sorter: n ? !0 : void 0
 		})
@@ -4579,7 +4604,7 @@ function Qa({ source: e, label: t, sortable: n = !0 }) {
 }
 //#endregion
 //#region src/crud/columns/BooleanColumn.tsx
-function $a({ source: e, label: t, sortable: n = !0 }) {
+function eo({ source: e, label: t, sortable: n = !0 }) {
 	let { labels: r } = Z();
 	return hr(l(() => ({
 		key: e,
@@ -4588,7 +4613,7 @@ function $a({ source: e, label: t, sortable: n = !0 }) {
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Ya(e),
+			dataIndex: Xa(e),
 			key: e,
 			sorter: n ? !0 : void 0,
 			render: (e) => e ? r.yes : r.no
@@ -4602,19 +4627,19 @@ function $a({ source: e, label: t, sortable: n = !0 }) {
 }
 //#endregion
 //#region src/crud/utils/formatDateValue.ts
-var eo = /^\d{4}-\d{2}-\d{2}$/;
-function to(e) {
+var to = /^\d{4}-\d{2}-\d{2}$/;
+function no(e) {
 	return String(e).padStart(2, "0");
 }
-function no(e) {
+function ro(e) {
 	if (e == null || e === "") return "—";
-	if (typeof e == "string" && eo.test(e)) return e;
+	if (typeof e == "string" && to.test(e)) return e;
 	let t = e instanceof Date ? e : new Date(String(e));
-	return Number.isNaN(t.getTime()) ? typeof e == "string" ? e.slice(0, 10) : "—" : `${t.getFullYear()}-${to(t.getMonth() + 1)}-${to(t.getDate())}`;
+	return Number.isNaN(t.getTime()) ? typeof e == "string" ? e.slice(0, 10) : "—" : `${t.getFullYear()}-${no(t.getMonth() + 1)}-${no(t.getDate())}`;
 }
 //#endregion
 //#region src/crud/columns/DateColumn.tsx
-function ro({ source: e, label: t, sortable: n = !0 }) {
+function io({ source: e, label: t, sortable: n = !0 }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4622,10 +4647,10 @@ function ro({ source: e, label: t, sortable: n = !0 }) {
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Ya(e),
+			dataIndex: Xa(e),
 			key: e,
 			sorter: n ? !0 : void 0,
-			render: (e) => no(e)
+			render: (e) => ro(e)
 		})
 	}), [
 		e,
@@ -4635,16 +4660,16 @@ function ro({ source: e, label: t, sortable: n = !0 }) {
 }
 //#endregion
 //#region src/crud/columns/ReferenceColumn.tsx
-function io({ record: e, source: t, display: n, reference: r, choices: i, optionLabel: a, optionValue: o }) {
-	let { labelForValue: s } = Ia(i, r, a, o), c = Yr(e, t);
+function ao({ record: e, source: t, display: n, reference: r, choices: i, optionLabel: a, optionValue: o }) {
+	let { labelForValue: s } = La(i, r, a, o), c = Yr(e, t);
 	if (typeof n == "function") return /* @__PURE__ */ J(q, { children: n(e) });
 	if (n && n !== t) {
-		let r = Za(e, t, n);
+		let r = Qa(e, t, n);
 		return /* @__PURE__ */ J(q, { children: r == null ? "—" : String(r) });
 	}
 	return /* @__PURE__ */ J(q, { children: s(c) });
 }
-function ao({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", display: o, sortable: s = !0 }) {
+function oo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", display: o, sortable: s = !0 }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4655,7 +4680,7 @@ function ao({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 			dataIndex: e,
 			key: e,
 			sorter: s ? !0 : void 0,
-			render: (s, c) => /* @__PURE__ */ J(io, {
+			render: (s, c) => /* @__PURE__ */ J(ao, {
 				record: c,
 				source: e,
 				label: t,
@@ -4679,11 +4704,11 @@ function ao({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 }
 //#endregion
 //#region src/crud/columns/ReferenceManyColumn.tsx
-function oo({ record: e, source: t, reference: n, choices: r, optionLabel: i, optionValue: a }) {
-	let { labelsForValues: o } = Ia(r, n, i, a), s = Yr(e, t);
+function so({ record: e, source: t, reference: n, choices: r, optionLabel: i, optionValue: a }) {
+	let { labelsForValues: o } = La(r, n, i, a), s = Yr(e, t);
 	return /* @__PURE__ */ J(q, { children: o(Array.isArray(s) ? s : []) });
 }
-function so({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", sortable: o = !1 }) {
+function co({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", sortable: o = !1 }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4694,7 +4719,7 @@ function so({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 			dataIndex: e,
 			key: e,
 			sorter: o ? !0 : void 0,
-			render: (t, o) => /* @__PURE__ */ J(oo, {
+			render: (t, o) => /* @__PURE__ */ J(so, {
 				record: o,
 				source: e,
 				reference: n,
@@ -4715,7 +4740,7 @@ function so({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 }
 //#endregion
 //#region src/crud/columns/ImageColumn.tsx
-function co({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 40, objectFit: a = "cover", borderRadius: o = 4, alt: s = "" }) {
+function lo({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 40, objectFit: a = "cover", borderRadius: o = 4, alt: s = "" }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4723,7 +4748,7 @@ function co({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 
 		sortable: n,
 		buildColumn: () => ({
 			title: t ?? e,
-			dataIndex: Ya(e),
+			dataIndex: Xa(e),
 			key: e,
 			sorter: n ? !0 : void 0,
 			render: (e) => e == null || e === "" ? null : /* @__PURE__ */ J("img", {
@@ -4750,7 +4775,7 @@ function co({ source: e, label: t, sortable: n = !1, width: r = 40, height: i = 
 }
 //#endregion
 //#region src/crud/columns/CustomColumn.tsx
-function lo({ source: e, label: t, sortable: n = !1, render: r }) {
+function uo({ source: e, label: t, sortable: n = !1, render: r }) {
 	return hr(l(() => ({
 		key: e,
 		source: e,
@@ -4770,7 +4795,7 @@ function lo({ source: e, label: t, sortable: n = !1, render: r }) {
 }
 //#endregion
 //#region src/crud/filters/NumberFilter.tsx
-function uo({ source: e, label: t }) {
+function fo({ source: e, label: t }) {
 	return wr(l(() => ({
 		key: e,
 		source: e,
@@ -4785,7 +4810,7 @@ function uo({ source: e, label: t }) {
 }
 //#endregion
 //#region src/crud/filters/BooleanFilter.tsx
-function fo({ source: e, label: t }) {
+function po({ source: e, label: t }) {
 	let { labels: n } = Z();
 	return wr(l(() => ({
 		key: e,
@@ -4813,7 +4838,7 @@ function fo({ source: e, label: t }) {
 }
 //#endregion
 //#region src/crud/filters/DateFilter.tsx
-function po({ source: e, label: t }) {
+function mo({ source: e, label: t }) {
 	return wr(l(() => ({
 		key: e,
 		source: e,
@@ -4829,26 +4854,26 @@ function po({ source: e, label: t }) {
 }
 //#endregion
 //#region src/crud/filters/DateRangeFilter.tsx
-var mo = (e) => e ? Le(String(e)) : null;
-function ho({ fromSource: e, toSource: t, presets: n }) {
+var ho = (e) => e ? Le(String(e)) : null;
+function go({ fromSource: e, toSource: t, presets: n }) {
 	let r = Cr();
 	return r ? /* @__PURE__ */ J(k.RangePicker, {
 		allowClear: !0,
 		allowEmpty: [!0, !0],
 		presets: n,
-		value: [mo(r.values[e]), mo(r.values[t])],
+		value: [ho(r.values[e]), ho(r.values[t])],
 		onChange: (n) => r.setFilterValues({
 			[e]: n?.[0]?.format("YYYY-MM-DD"),
 			[t]: n?.[1]?.format("YYYY-MM-DD")
 		})
 	}) : null;
 }
-function go({ fromSource: e, toSource: t, label: n, presets: r }) {
+function _o({ fromSource: e, toSource: t, label: n, presets: r }) {
 	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: n,
-		render: () => /* @__PURE__ */ J(ho, {
+		render: () => /* @__PURE__ */ J(go, {
 			fromSource: e,
 			toSource: t,
 			presets: r
@@ -4862,7 +4887,7 @@ function go({ fromSource: e, toSource: t, label: n, presets: r }) {
 }
 //#endregion
 //#region src/crud/filters/SelectFilter.tsx
-function _o({ source: e, label: t, choices: n, multiple: r }) {
+function vo({ source: e, label: t, choices: n, multiple: r }) {
 	return wr(l(() => ({
 		key: e,
 		source: e,
@@ -4885,22 +4910,22 @@ function _o({ source: e, label: t, choices: n, multiple: r }) {
 }
 //#endregion
 //#region src/crud/filters/ReferenceFilter.tsx
-function vo({ source: e, label: t, reference: n, choices: r, optionLabel: i, optionValue: a, multiple: o, search: s, lazy: c = !0, fetchSelected: l = !0, popupMatchSelectWidth: u, popupMinWidth: f, value: p, onChange: m }) {
-	let [h, g] = d(), [_, v] = d(!1), { options: y, loading: b, selectedLoading: x } = Ia(r, n, i, a, s ? h : void 0, {
+function yo({ source: e, label: t, reference: n, choices: r, optionLabel: i, optionValue: a, multiple: o, search: s, lazy: c = !0, fetchSelected: l = !0, popupMatchSelectWidth: u, popupMinWidth: f, value: p, onChange: m }) {
+	let [h, g] = d(), [_, v] = d(!1), { options: y, loading: b, selectedLoading: x } = La(r, n, i, a, s ? h : void 0, {
 		lazy: c,
 		active: _ || !!h,
 		selectedValues: p,
 		fetchSelected: l
-	}), S = Da(b, x), C = p;
+	}), S = Oa(b, x), C = p;
 	return /* @__PURE__ */ J(V, {
-		...Ta({
+		...Ea({
 			popupMatchSelectWidth: u,
 			popupMinWidth: f
 		}),
 		allowClear: !0,
 		mode: o ? "multiple" : void 0,
 		placeholder: t ?? e,
-		value: Oa(x, C, o ? [] : void 0),
+		value: ka(x, C, o ? [] : void 0),
 		onChange: m,
 		options: y.map((e) => ({
 			label: e.label,
@@ -4908,7 +4933,7 @@ function vo({ source: e, label: t, reference: n, choices: r, optionLabel: i, opt
 		})),
 		loading: S.loading,
 		disabled: S.disabled,
-		notFoundContent: Ea(S.loading),
+		notFoundContent: Da(S.loading),
 		showSearch: s,
 		filterOption: s ? !1 : void 0,
 		onSearch: s ? g : void 0,
@@ -4919,12 +4944,12 @@ function vo({ source: e, label: t, reference: n, choices: r, optionLabel: i, opt
 		style: { minWidth: 180 }
 	});
 }
-function yo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", multiple: o, search: s, lazy: c = !0, fetchSelected: u = !0, popupMatchSelectWidth: d, popupMinWidth: f }) {
+function bo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "name", optionValue: a = "id", multiple: o, search: s, lazy: c = !0, fetchSelected: u = !0, popupMatchSelectWidth: d, popupMinWidth: f }) {
 	return wr(l(() => ({
 		key: e,
 		source: e,
 		label: t,
-		render: ({ value: l, onChange: p }) => /* @__PURE__ */ J(vo, {
+		render: ({ value: l, onChange: p }) => /* @__PURE__ */ J(yo, {
 			source: e,
 			label: t,
 			reference: n,
@@ -4955,11 +4980,11 @@ function yo({ source: e, label: t, reference: n, choices: r, optionLabel: i = "n
 		f
 	])), null;
 }
-function bo(e) {
-	return /* @__PURE__ */ J(yo, {
+function xo(e) {
+	return /* @__PURE__ */ J(bo, {
 		...e,
 		multiple: !0
 	});
 }
 //#endregion
-export { mn as AdminApp, tn as AdminLayout, Xe as AdminLocaleProvider, sr as AppHub, cr as AppLauncherButton, it as AppThemeProvider, rr as AuthAlternateLink, ir as AuthPageLayout, Dt as AuthProvider, $a as BooleanColumn, Zi as BooleanField, fo as BooleanFilter, lo as CustomColumn, _r as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, gn as DataProvider, ro as DateColumn, ra as DateField, po as DateFilter, go as DateRangeFilter, ia as DateTimeField, ot as DensitySwitch, Sn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ja as FileField, Di as FilterBar, yt as FilterMemorySwitch, Wi as FormStep, Ki as FormSteps, Vi as FormTab, Ui as FormTabs, nn as Guard, an as GuestOnly, Mi as HiddenSources, co as ImageColumn, Ka as ImageField, Ii as InlineFormSet, Li as InlineFormSetStacked, ar as LoginPage, Qa as NumberColumn, Xi as NumberField, uo as NumberFilter, ua as PasswordField, Mt as PermissionsProvider, or as PlaceholderPage, rn as Protected, ao as ReferenceColumn, za as ReferenceField, yo as ReferenceFilter, so as ReferenceManyColumn, Va as ReferenceManyField, bo as ReferenceManyFilter, on as RequirePermission, Oi as ResourceForm, fi as ResourceFormModal, Ti as ResourceList, ca as SelectField, _o as SelectFilter, Yi as TextAreaField, Xa as TextColumn, Ji as TextField, br as TextFilter, bt as ThemeSwitch, xt as ThemeToolbar, sa as TimeField, Xn as applyInMemoryListParams, Q as asStringMessages, Zr as buildFormPayload, Qr as buildInlineRowsPayload, si as buildResourceFormSubmitBody, Ya as columnDataIndex, bn as combineResourceHandlers, pn as createAdminRouter, Zn as createMemoryResourceHandlers, Pt as createPermissionsChecker, Qn as createRestResourceHandlers, At as createSessionStorageAuthAdapter, qe as defaultAdminLabels, dn as deriveAuthPaths, On as describeNonStandardValidationBody, zt as filterFlatNavItems, Gt as filterNavByPermission, Lt as filterNavItems, Jn as filterRows, In as finalizeFormErrors, Rt as flattenNavLeaves, Fn as flattenNestedArrayErrors, Je as formatLabel, jn as getErrorBody, Yr as getFormValue, It as getNavItemLabel, sn as getRouteAccess, Gn as getRowById, $r as hasUploadValues, xn as isAbortError, Ni as nestedFieldPath, zn as parseDjangoDRFFormErrors, Bn as parseDotNetFormErrors, Vn as parseNodeFormErrors, cn as partitionAdminRoutes, oi as prepareFormSubmitBody, Nn as resolveErrorBody, Ca as resolveLabelSourcePath, Xr as setFormValue, er as toDjangoRestOrdering, ai as toFormData, nr as toJsonApiSort, tr as toODataOrderBy, ci as useAbortableEffect, Z as useAdminLabels, Ot as useAuth, Ft as useCan, Ia as useChoices, _n as useDataProvider, Dr as useFormMetaOptional, Ze as useIsRtl, yi as useListQueryState, Nt as usePermissions, Pr as useRegisterPayloadField, Fr as useRegisterSectionField, xi as useResourceListContext, at as useThemeMode };
+export { mn as AdminApp, tn as AdminLayout, Xe as AdminLocaleProvider, sr as AppHub, cr as AppLauncherButton, it as AppThemeProvider, rr as AuthAlternateLink, ir as AuthPageLayout, Dt as AuthProvider, eo as BooleanColumn, Qi as BooleanField, po as BooleanFilter, uo as CustomColumn, _r as DEFAULT_TEXT_FILTER_DEBOUNCE_MS, gn as DataProvider, io as DateColumn, ia as DateField, mo as DateFilter, _o as DateRangeFilter, aa as DateTimeField, ot as DensitySwitch, Sn as EXPECTED_VALIDATION_BODY_HINT, $ as FieldWrapper, Ya as FileField, Oi as FilterBar, yt as FilterMemorySwitch, Gi as FormStep, qi as FormSteps, Hi as FormTab, Wi as FormTabs, nn as Guard, an as GuestOnly, Ni as HiddenSources, lo as ImageColumn, qa as ImageField, Li as InlineFormSet, Ri as InlineFormSetStacked, ar as LoginPage, $a as NumberColumn, Zi as NumberField, fo as NumberFilter, da as PasswordField, Mt as PermissionsProvider, or as PlaceholderPage, rn as Protected, oo as ReferenceColumn, Ba as ReferenceField, bo as ReferenceFilter, co as ReferenceManyColumn, Ha as ReferenceManyField, xo as ReferenceManyFilter, on as RequirePermission, ki as ResourceForm, fi as ResourceFormModal, Ei as ResourceList, la as SelectField, vo as SelectFilter, Xi as TextAreaField, Za as TextColumn, Yi as TextField, br as TextFilter, bt as ThemeSwitch, xt as ThemeToolbar, ca as TimeField, Xn as applyInMemoryListParams, Q as asStringMessages, Zr as buildFormPayload, Qr as buildInlineRowsPayload, si as buildResourceFormSubmitBody, Xa as columnDataIndex, bn as combineResourceHandlers, pn as createAdminRouter, Zn as createMemoryResourceHandlers, Pt as createPermissionsChecker, Qn as createRestResourceHandlers, At as createSessionStorageAuthAdapter, qe as defaultAdminLabels, dn as deriveAuthPaths, On as describeNonStandardValidationBody, zt as filterFlatNavItems, Gt as filterNavByPermission, Lt as filterNavItems, Jn as filterRows, In as finalizeFormErrors, Rt as flattenNavLeaves, Fn as flattenNestedArrayErrors, Je as formatLabel, jn as getErrorBody, Yr as getFormValue, It as getNavItemLabel, sn as getRouteAccess, Gn as getRowById, $r as hasUploadValues, xn as isAbortError, Pi as nestedFieldPath, zn as parseDjangoDRFFormErrors, Bn as parseDotNetFormErrors, Vn as parseNodeFormErrors, cn as partitionAdminRoutes, oi as prepareFormSubmitBody, Nn as resolveErrorBody, wa as resolveLabelSourcePath, Xr as setFormValue, er as toDjangoRestOrdering, ai as toFormData, nr as toJsonApiSort, tr as toODataOrderBy, ci as useAbortableEffect, Z as useAdminLabels, Ot as useAuth, Ft as useCan, La as useChoices, _n as useDataProvider, Dr as useFormMetaOptional, Ze as useIsRtl, bi as useListQueryState, Nt as usePermissions, Pr as useRegisterPayloadField, Fr as useRegisterSectionField, Si as useResourceListContext, at as useThemeMode };

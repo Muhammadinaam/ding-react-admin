@@ -48,6 +48,7 @@ export declare function useAdminLabels(): {
         deleteSelected: string;
         confirmDeleteSelected: string;
         deletedCount: string;
+        deletedPartial: string;
         confirmDeleteOne: string;
         deleted: string;
         deleteFailed: string;

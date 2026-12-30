@@ -100,6 +100,7 @@ Add actions with `bulkActions`. They appear after built-ins in the dropdown:
 
 - The checkbox column and action bar appear only when at least one action is available.
 - **Delete selected** requires `can("delete", resource)`.
+- **Delete selected** deletes rows one after another. A refused row does not stop the others: the list reloads and the message says how many were deleted, how many were not, and the first reason.
 - Custom actions are always listed when provided — gate them yourself inside `execute` if needed.
 
 ## Playground example
